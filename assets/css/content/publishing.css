@@ -1,0 +1,46 @@
+/* publishing */
+.publishing-title{margin:15rem 0 6rem;font-size:6rem;font-family:var(--font-pretendard);font-weight:700;letter-spacing:.2rem}
+.pub-subtitle{margin-bottom:3rem;font-size:3.2rem;font-weight:700}
+.pub-main,.pub-shorts{margin-bottom:10rem}
+
+/* 홈페이지 메인 퍼블리싱 카드 */
+.pub-cards{display:flex;flex-direction:column;gap:4rem}
+.pub-card{padding:3rem;border:1px solid var(--font-color02);border-radius:1rem;background-color:var(--main-bg-color)}
+.pub-card-title{margin-bottom:2rem;font-size:2.4rem;font-weight:700}
+.pub-compare{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem}
+.pub-figure figcaption{margin-top:1rem;font-size:1.6rem;color:var(--font-color02);text-align:center}
+.pub-img{width:100%;aspect-ratio:16/10;overflow:hidden;border-radius:.8rem;background-color:var(--main-bg-color2)}
+.pub-img img{display:block;width:100%;height:100%;object-fit:cover}
+.pub-desc{margin-top:2rem;font-size:1.8rem;line-height:1.6}
+.pub-tools{display:flex;flex-wrap:wrap;gap:1rem;margin:2rem 0}
+.pub-tools li{padding:.4rem 1.2rem;border:1px solid var(--font-color02);border-radius:2rem;font-size:1.4rem;color:var(--font-color02)}
+
+/* 이미지 자리표시자 (TODO 더미 데이터용) */
+.pub-placeholder{display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:1rem;font-size:1.6rem;color:var(--font-color02);text-align:center}
+
+/* 쇼츠 디자인 : CSS 무한 롤링 */
+.shorts-marquee{width:100%;overflow:hidden}
+/* 목록을 2배로 복제했으므로 -50% 이동 시 처음 위치와 이어짐 (간격은 gap 대신 margin 사용: 정확히 절반이 되도록) */
+.shorts-track{display:flex;width:max-content;animation:shorts-rolling 30s linear infinite}
+.shorts-marquee:hover .shorts-track,
+.shorts-marquee:focus-within .shorts-track{animation-play-state:paused}
+.shorts-item{flex:0 0 auto;margin-right:2rem}
+.shorts-thumb{display:block;width:18rem;aspect-ratio:9/16;overflow:hidden;border-radius:1rem;background-color:var(--main-bg-color2)}
+.shorts-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+
+@keyframes shorts-rolling{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .shorts-track{animation:none}
+  .shorts-marquee{overflow-x:auto}
+}
+
+@media screen and (max-width:768px){
+  .publishing-title{margin:8rem 0 4rem;font-size:4rem}
+  .pub-subtitle{font-size:2.4rem}
+  .pub-compare{grid-template-columns:1fr}
+  .shorts-thumb{width:14rem}
+}
