@@ -1,5 +1,5 @@
 // 개발 학습/프로젝트 카드 목록 (첫 항목은 이 포트폴리오 사이트 자체)
-// detailIndex: 아래 Projects 영역(.portfolio-card)의 카드 순서. 있으면 "자세히 보기" 버튼으로 해당 카드로 이동
+// hasDetail: true 이면 "자세히 보기" 버튼으로 카드 안에서 프로젝트 설명, 기술스택, 문서 링크를 펼쳐 보여줌
 export default [
   {
     id: "dev-aboutme26",
@@ -16,7 +16,7 @@ export default [
     stack: ["Java(Spring Boot)", "Spring Security", "Python", "PostgreSQL", "pgvector", "Hugging Face", "Docker"],
     image: "assets/image/portfolio/faceLogin/faceLogin.jpg",
     links: [{ label: "원격저장소", href: "https://github.com/TaengAndJong/faceLogin.git" }],
-    detailIndex: 0,
+    hasDetail: true,
   },
   {
     id: "dev-thebook",
@@ -25,7 +25,7 @@ export default [
     stack: ["Java(Spring Boot)", "Spring Security", "React", "JavaScript", "Oracle", "PostgreSQL", "MyBatis", "Swiper", "GSAP"],
     image: "assets/image/portfolio/theBook/theBook.jpg",
     links: [{ label: "원격저장소", href: "https://github.com/TaengAndJong/team01.git" }],
-    detailIndex: 1,
+    hasDetail: true,
   },
   {
     id: "dev-ddit",
@@ -34,6 +34,6 @@ export default [
     stack: ["Spring Framework", "Spring Security", "Java Servlet", "JSP", "jQuery", "Oracle", "MyBatis", "Python"],
     image: "assets/image/portfolio/ddit/PMS.jpg",
     links: [{ label: "원격저장소", href: "https://github.com/TaengAndJong/DDit.git" }],
-    detailIndex: 2,
+    hasDetail: true,
   },
 ];

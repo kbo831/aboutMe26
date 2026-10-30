@@ -18,3 +18,8 @@
   .dev-card{flex-direction:column}
   .dev-img{flex:none;width:100%}
 }
+
+/* 카드 안 펼침 영역 (자세히 보기) */
+.dev-card{flex-wrap:wrap}
+.dev-detail{flex:0 0 100%;min-width:0;margin-top:1rem;padding-top:2rem;border-top:1px solid var(--font-color02)}
+.dev-detail .tultip{display:inline-block;margin-right:1rem;border-radius:.5rem}
