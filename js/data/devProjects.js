@@ -1,14 +1,6 @@
-// 개발 학습/프로젝트 카드 목록 (첫 항목은 이 포트폴리오 사이트 자체)
+// 개발 학습/프로젝트 카드 목록
 // hasDetail: true 이면 "자세히 보기" 버튼으로 카드 안에서 프로젝트 설명, 기술스택, 문서 링크를 펼쳐 보여줌
 export default [
-  {
-    id: "dev-aboutme26",
-    title: "포트폴리오 사이트 (aboutMe26)",
-    summary: "Vue 3 CDN(ES Module) 방식으로 만든 개인 포트폴리오 웹사이트",
-    stack: ["Vue 3 (CDN)", "GSAP ScrollTrigger", "Intersection Observer"],
-    image: "", // TODO: 대표 이미지 경로 (비워두면 자리표시자가 표시됨)
-    links: [{ label: "원격저장소", href: "https://github.com/kbo831/aboutMe26" }],
-  },
   {
     id: "dev-facelogin",
     title: "얼굴로그인",
