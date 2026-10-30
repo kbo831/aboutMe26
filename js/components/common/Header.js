@@ -23,6 +23,12 @@ export default {
                 <!-- Header nav -->
                 <nav class="gnb-nav" aria-label="주요 메뉴">
                     <ul class="nav-ul">
+                        <li class="nav-li">
+                            <a class="nav-link" href="#publishing-section"><span>퍼블리싱</span></a>
+                        </li>
+                        <li class="nav-li">
+                            <a class="nav-link" href="#development-section"><span>개발</span></a>
+                        </li>
                     <li class="nav-li contact">
                             <a  class="nav-link" href="https://app.notion.com/p/36f31ef0839480cb9cdfe98d976f5f5f?source=copy_link" target="_blank" rel="noopener noreferrer" title="노션 새창열림"> <span>노션</span></a>
                         </li>

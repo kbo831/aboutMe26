@@ -11,7 +11,7 @@ export default {
         'about-section': AboutSection,
         'publishing-section': PublishingSection,
         'development-section': DevelopmentSection,
-        'timeLine-section' : TimeLineSection,
+        'timeline-section' : TimeLineSection,
         
         //추가할 섹션 작성
     },
@@ -21,9 +21,9 @@ export default {
     template:`
     <div class="content">
         <about-section></about-section>
-        <timeLine-section></timeLine-section>
         <publishing-section></publishing-section>
         <development-section></development-section>
+        <timeline-section></timeline-section>
     </div>
     `
 };
