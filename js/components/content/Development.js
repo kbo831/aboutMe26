@@ -162,8 +162,9 @@ export default {
                     <ul class="dev-stack">
                         <li v-for="tech in item.stack" :key="tech">{{ tech }}</li>
                     </ul>
-                    <div v-if="item.links.length" class="dev-links">
+                    <div v-if="item.links.length || item.detailIndex !== undefined" class="dev-links">
                         <a v-for="link in item.links" :key="link.href" class="btn basic-btn" :href="link.href" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
+                        <button v-if="item.detailIndex !== undefined" type="button" class="btn basic-btn" @click="scrollToCard(item.detailIndex)">자세히 보기</button>
                     </div>
                 </div>
             </li>
