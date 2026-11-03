@@ -29,13 +29,13 @@ export default {
                 <ul class="pub-track" :style="trackStyle">
                     <li class="pub-item" v-for="(item, index) in loop" :key="item.id + '-' + index" :aria-hidden="index >= count ? 'true' : null">
                         <a class="video-thumb" :href="item.link" target="_blank" rel="noopener noreferrer" :title="item.title + ' (새 창 열림)'" :tabindex="index >= count ? -1 : null">
-                            <img v-if="item.poster" :src="item.poster" alt="">
-                            <span v-else class="video-empty">썸네일 준비 중</span>
-                            <span class="video-play" aria-hidden="true"></span>
+                            <span class="video-cover">
+                                <span class="video-name">{{ item.title }}</span>
+                                <span class="video-play" aria-hidden="true"></span>
+                            </span>
                             <span class="video-badge" :class="'is-' + (item.category === '청소' ? 'clean' : 'build')">{{ item.category }}</span>
-                            <span class="sr-only">{{ item.title }} (새 창 열림)</span>
+                            <span class="sr-only">(새 창 열림)</span>
                         </a>
-                        <p class="video-caption" aria-hidden="true">{{ item.title }}</p>
                     </li>
                 </ul>
             </div>
