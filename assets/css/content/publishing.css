@@ -6,7 +6,7 @@
 /* 홈페이지 메인 퍼블리싱 카드 */
 /* 카드는 롤링 슬라이드(.pub-marquee)에 한 장씩 들어감 */
 .pub-item.pub-main-item{width:40rem;margin-right:3rem}
-.pub-card{height:100%;padding:3rem;border:1px solid var(--font-color02);border-radius:1rem;background-color:var(--main-bg-color)}
+.pub-card{display:flex;flex-direction:column;height:100%;padding:3rem;border:1px solid var(--font-color02);border-radius:1rem;background-color:var(--main-bg-color)}
 .pub-card-title{margin-bottom:2rem;font-size:2.4rem;font-weight:700}
 .pub-figure figcaption{margin-top:1rem;font-size:1.6rem;color:var(--font-color02);text-align:center}
 .pub-img{position:relative;display:block;width:100%;aspect-ratio:16/10;padding:0;border:0;overflow:hidden;border-radius:.8rem;background-color:var(--main-bg-color2)}
@@ -15,6 +15,8 @@ button.pub-img{cursor:zoom-in}
 button.pub-img::after{content:"크게 보기";position:absolute;right:1rem;bottom:1rem;padding:.4rem 1.2rem;border-radius:2rem;background-color:rgba(0,0,0,.6);font-size:1.3rem;color:#fff}
 .pub-desc{margin-top:2rem;font-size:1.8rem;line-height:1.6}
 .pub-tools{display:flex;flex-wrap:wrap;gap:1rem;margin:2rem 0}
+.pub-link{align-self:flex-start;margin-top:auto} /* 카드 하단에 고정 (카드마다 설명 길이가 달라도 같은 줄) */
+.pub-link.is-disabled{opacity:.4;cursor:default;pointer-events:none} /* 링크 입력 전에는 비활성 */
 .pub-tools li{padding:.4rem 1.2rem;border:1px solid var(--font-color02);border-radius:2rem;font-size:1.4rem;color:var(--font-color02)}
 
 /* 이미지 자리표시자 (TODO 더미 데이터용) */

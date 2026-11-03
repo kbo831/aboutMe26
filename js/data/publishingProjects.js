@@ -1,7 +1,7 @@
 // 홈페이지 메인 퍼블리싱 목록 (시안 이미지 카드 가로 롤링 슬라이더에 사용)
 // 시안 이미지는 assets/image/publishing/mains/<폴더>/ 아래에 둠 (카드의 시안을 누르면 전체 이미지가 팝업으로 열림)
 // TODO: description, tools를 실제 내용으로 교체
-// TODO: 완성된 페이지를 만들면 link에 주소 입력 (예: "./works/cellBook/index.html") → 카드에 "결과물 보기" 버튼이 새 창 링크로 나타남
+// TODO: 완성된 페이지를 만들면 link에 주소 입력 (예: "./works/cellBook/index.html") → 카드 하단 "보러가기"가 새 창 링크로 활성화됨 (비어 있으면 비활성)
 const BASE = "assets/image/publishing/mains";
 
 export default [

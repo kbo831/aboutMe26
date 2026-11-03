@@ -215,7 +215,7 @@ export default {
                             <ul class="pub-tools">
                                 <li v-for="tool in item.tools" :key="tool">{{ tool }}</li>
                             </ul>
-                            <a v-if="item.link" class="btn basic-btn" :href="item.link" target="_blank" rel="noopener noreferrer" :tabindex="index >= mainCount ? -1 : null">결과물 보기</a>
+                            <a class="btn basic-btn pub-link" :class="{ 'is-disabled': !item.link }" :href="item.link || null" :target="item.link ? '_blank' : null" :rel="item.link ? 'noopener noreferrer' : null" :aria-disabled="item.link ? null : 'true'" :tabindex="index >= mainCount ? -1 : null">보러가기<span v-if="item.link" class="sr-only"> (새 창 열림)</span></a>
                         </article>
                     </li>
                 </ul>
