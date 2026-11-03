@@ -16,7 +16,8 @@ button.pub-img::after{content:"크게 보기";position:absolute;right:1rem;botto
 .pub-badge{position:absolute;top:1rem;left:1rem;padding:.4rem 1.2rem;border-radius:2rem;background-color:#4F6D8A;font-size:1.3rem;font-weight:700;color:#fff}
 .pub-desc{margin-top:2rem;font-size:1.8rem;line-height:1.6}
 .pub-tools{display:flex;flex-wrap:wrap;gap:1rem;margin:2rem 0}
-.pub-link{align-self:flex-start;margin-top:auto} /* 카드 하단에 고정 (카드마다 설명 길이가 달라도 같은 줄) */
+.pub-link{align-self:center;margin-top:auto} /* 카드 하단 가운데에 고정 (카드마다 설명 길이가 달라도 같은 줄) */
+.pub-card .btn.pub-link{margin-right:0} /* 공통 버튼의 오른쪽 여백 때문에 가운데가 어긋나지 않게 */
 .pub-link.is-disabled{opacity:.4;cursor:default;pointer-events:none} /* 링크 입력 전에는 비활성 */
 .pub-tools li{padding:.4rem 1.2rem;border:1px solid var(--font-color02);border-radius:2rem;font-size:1.4rem;color:var(--font-color02)}
 
@@ -34,4 +35,5 @@ button.pub-img::after{content:"크게 보기";position:absolute;right:1rem;botto
 @media screen and (max-width:767px){
   .pub-tools{display:none}
   .pub-tools-btn{display:inline-flex}
+  .pub-link{align-self:flex-start} /* 모바일은 왼쪽 정렬 유지 */
 }
