@@ -3,10 +3,11 @@ import publishingProjects from "../../data/publishingProjects.js";
 import useMarquee from "../../utils/useMarquee.js";
 import loadCss from "../../utils/loadCss.js";
 import ImagePopup from "../common/ImagePopup.js";
+import ToolsPopup from "../common/ToolsPopup.js";
 
 export default {
   name: "PublishingSection", // 컴포넌트 이름
-  components: { "image-popup": ImagePopup },
+  components: { "image-popup": ImagePopup, "tools-popup": ToolsPopup },
   setup() {
     const { box: mainBox, isStatic: mainStatic, isReady: mainReady, loop: mainLoop, trackStyle: mainStyle, count: mainCount, start: startMain, stop: stopMain } = useMarquee(publishingProjects);
 
@@ -17,6 +18,19 @@ export default {
     const openMain = (item, e) => {
       opener = e.currentTarget;
       popup.value = { title: item.title + " 시안", images: [item.designImage] };
+    };
+
+    // 기술스택 팝업 { title, tools } (모바일 767px 이하에서 기술스택 버튼을 눌렀을 때)
+    const toolsPopup = ref(null);
+
+    const openTools = (item, e) => {
+      opener = e.currentTarget;
+      toolsPopup.value = { title: item.title, tools: item.tools };
+    };
+
+    const closeTools = () => {
+      toolsPopup.value = null;
+      if (opener) opener.focus();
     };
 
     const closePopup = () => {
@@ -44,6 +58,9 @@ export default {
       mainStyle,
       mainCount,
       popup,
+      toolsPopup,
+      openTools,
+      closeTools,
       openMain,
       closePopup,
     };
@@ -56,7 +73,7 @@ export default {
 
         <!-- 홈페이지 메인 퍼블리싱 : 시안 카드 가로 롤링 (hover 시 일시정지, 시안을 누르면 전체 이미지 팝업) -->
         <div class="pub-main" role="group" aria-label="홈페이지 메인 퍼블리싱">
-            <div class="pub-marquee" ref="mainBox" :class="{ 'is-static': mainStatic, 'is-ready': mainReady, 'is-paused': popup }">
+            <div class="pub-marquee" ref="mainBox" :class="{ 'is-static': mainStatic, 'is-ready': mainReady, 'is-paused': popup || toolsPopup }">
                 <ul class="pub-track" :style="mainStyle">
                     <li class="pub-item pub-main-item" v-for="(item, index) in mainLoop" :key="item.id + '-' + index" :aria-hidden="index >= mainCount ? 'true' : null">
                         <article class="pub-card">
@@ -73,6 +90,7 @@ export default {
                             <ul class="pub-tools">
                                 <li v-for="tool in item.tools" :key="tool">{{ tool }}</li>
                             </ul>
+                            <button type="button" class="btn basic-btn pub-tools-btn" aria-haspopup="dialog" :tabindex="index >= mainCount ? -1 : null" @click="openTools(item, $event)">기술스택</button>
                             <a class="btn basic-btn pub-link" :class="{ 'is-disabled': !item.link }" :href="item.link || null" :target="item.link ? '_blank' : null" :rel="item.link ? 'noopener noreferrer' : null" :aria-disabled="item.link ? null : 'true'" :tabindex="index >= mainCount ? -1 : null">보러가기<span v-if="item.link" class="sr-only"> (새 창 열림)</span></a>
                         </article>
                     </li>
@@ -83,6 +101,7 @@ export default {
 
     <!-- 이미지 팝업 (여러 장이면 슬라이드, 한 장이면 크게 보기) -->
     <image-popup v-if="popup" :item="popup" @close="closePopup"></image-popup>
+    <tools-popup v-if="toolsPopup" :item="toolsPopup" @close="closeTools"></tools-popup>
 </section>
   `,
 };

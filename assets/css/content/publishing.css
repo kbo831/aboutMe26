@@ -28,3 +28,10 @@ button.pub-img::after{content:"크게 보기";position:absolute;right:1rem;botto
   .pub-item.pub-main-item{width:28rem;margin-right:2rem}
   .pub-card{padding:2rem}
 }
+
+/* 모바일(767px 이하) : 기술스택 목록 대신 버튼을 누르면 팝업으로 표시 */
+.pub-tools-btn{display:none;align-self:flex-start;margin:2rem 0 1rem}
+@media screen and (max-width:767px){
+  .pub-tools{display:none}
+  .pub-tools-btn{display:inline-flex}
+}
