@@ -90,8 +90,10 @@ export default {
                             <ul class="pub-tools">
                                 <li v-for="tool in item.tools" :key="tool">{{ tool }}</li>
                             </ul>
-                            <button type="button" class="btn basic-btn pub-tools-btn" aria-haspopup="dialog" :tabindex="index >= mainCount ? -1 : null" @click="openTools(item, $event)">기술스택</button>
-                            <a class="btn basic-btn pub-link" :class="{ 'is-disabled': !item.link }" :href="item.link || null" :target="item.link ? '_blank' : null" :rel="item.link ? 'noopener noreferrer' : null" :aria-disabled="item.link ? null : 'true'" :tabindex="index >= mainCount ? -1 : null">보러가기<span v-if="item.link" class="sr-only"> (새 창 열림)</span></a>
+                            <div class="pub-actions">
+                                <button type="button" class="btn basic-btn pub-tools-btn" aria-haspopup="dialog" :tabindex="index >= mainCount ? -1 : null" @click="openTools(item, $event)">기술스택</button>
+                                <a class="btn basic-btn pub-link" :class="{ 'is-disabled': !item.link }" :href="item.link || null" :target="item.link ? '_blank' : null" :rel="item.link ? 'noopener noreferrer' : null" :aria-disabled="item.link ? null : 'true'" :tabindex="index >= mainCount ? -1 : null">보러가기<span v-if="item.link" class="sr-only"> (새 창 열림)</span></a>
+                            </div>
                         </article>
                     </li>
                 </ul>
