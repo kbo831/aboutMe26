@@ -1,23 +1,24 @@
-// 홈페이지 메인 퍼블리싱 목록 (시안 이미지 + 완성 결과물)
-// TODO: 실제 작업물로 교체 (title, description, tools, designImage, resultImage, link)
-// TODO: 이미지는 assets/image/publishing/ 아래에 두고 경로를 입력 (비워두면 자리표시자가 표시됨)
+// 홈페이지 메인 퍼블리싱 목록 (시안 이미지 카드 가로 롤링 슬라이더에 사용)
+// 시안 이미지는 assets/image/publishing/mains/<폴더>/ 아래에 둠 (카드의 시안을 누르면 전체 이미지가 팝업으로 열림)
+// TODO: description, tools를 실제 내용으로 교체
+// TODO: 완성된 페이지를 만들면 link에 주소 입력 (예: "./works/cellBook/index.html") → 카드에 "결과물 보기" 버튼이 새 창 링크로 나타남
+const BASE = "assets/image/publishing/mains";
+
 export default [
   {
-    id: "publishing-01",
-    title: "홈페이지 메인 퍼블리싱 01 (TODO)",
+    id: "publishing-cellBook",
+    title: "도서판매",
     description: "TODO: 작업 설명을 입력하세요.",
     tools: ["HTML5", "CSS3", "JavaScript"], // TODO: 실제 사용 기술
-    designImage: "", // TODO: 시안 이미지 경로
-    resultImage: "", // TODO: 완성 결과물 이미지 경로
+    designImage: encodeURI(`${BASE}/cellBook/도서판매시안_전체디자인.jpg`),
     link: "", // TODO: 결과물 링크 (없으면 빈 문자열)
   },
   {
-    id: "publishing-02",
-    title: "홈페이지 메인 퍼블리싱 02 (TODO)",
+    id: "publishing-oaTech",
+    title: "오아테크",
     description: "TODO: 작업 설명을 입력하세요.",
     tools: ["HTML5", "SCSS", "GSAP"], // TODO: 실제 사용 기술
-    designImage: "", // TODO: 시안 이미지 경로
-    resultImage: "", // TODO: 완성 결과물 이미지 경로
+    designImage: encodeURI(`${BASE}/oaTech/오아테크시안_전체디자인시안.jpg`),
     link: "", // TODO: 결과물 링크 (없으면 빈 문자열)
   },
 ];

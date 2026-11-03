@@ -4,26 +4,15 @@
 .pub-main,.pub-shorts{margin-bottom:10rem}
 
 /* 홈페이지 메인 퍼블리싱 카드 */
-/* 카드 슬라이드 : 한 장씩 scroll-snap */
-.pub-slides{position:relative;display:flex;gap:2rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.pub-slides::-webkit-scrollbar{display:none}
-.pub-slides:focus-visible{outline:.2rem solid var(--font-color02);outline-offset:.4rem}
-.pub-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start}
-.pub-ctrl{display:flex;align-items:center;justify-content:center;gap:2rem;margin-top:3rem}
-.pub-nav{position:relative;width:4.4rem;height:4.4rem;border:.1rem solid var(--font-color02);border-radius:50%;background-color:transparent;cursor:pointer}
-.pub-nav::before{content:"";position:absolute;top:50%;left:50%;width:1rem;height:1rem;border:solid var(--font-color);border-width:.2rem .2rem 0 0}
-.pub-nav-prev::before{transform:translate(-30%,-50%) rotate(-135deg)}
-.pub-nav-next::before{transform:translate(-70%,-50%) rotate(45deg)}
-.pub-nav:disabled{opacity:.3;cursor:default}
-.pub-dots{display:flex;align-items:center;gap:1rem}
-.pub-dot{width:1.2rem;height:1.2rem;padding:0;border:0;border-radius:.6rem;background-color:var(--font-color02);opacity:.4;cursor:pointer;transition:width .2s}
-.pub-dot.is-active{width:2.8rem;opacity:1}
-.pub-card{padding:3rem;border:1px solid var(--font-color02);border-radius:1rem;background-color:var(--main-bg-color)}
+/* 카드는 롤링 슬라이드(.pub-marquee)에 한 장씩 들어감 */
+.pub-item.pub-main-item{width:40rem;margin-right:3rem}
+.pub-card{height:100%;padding:3rem;border:1px solid var(--font-color02);border-radius:1rem;background-color:var(--main-bg-color)}
 .pub-card-title{margin-bottom:2rem;font-size:2.4rem;font-weight:700}
-.pub-compare{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem}
 .pub-figure figcaption{margin-top:1rem;font-size:1.6rem;color:var(--font-color02);text-align:center}
-.pub-img{width:100%;aspect-ratio:16/10;overflow:hidden;border-radius:.8rem;background-color:var(--main-bg-color2)}
-.pub-img img{display:block;width:100%;height:100%;object-fit:cover}
+.pub-img{position:relative;display:block;width:100%;aspect-ratio:16/10;padding:0;border:0;overflow:hidden;border-radius:.8rem;background-color:var(--main-bg-color2)}
+.pub-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:top} /* 메인 전체 이미지는 세로로 길어서 맨 위쪽만 보여줌 */
+button.pub-img{cursor:zoom-in}
+button.pub-img::after{content:"크게 보기";position:absolute;right:1rem;bottom:1rem;padding:.4rem 1.2rem;border-radius:2rem;background-color:rgba(0,0,0,.6);font-size:1.3rem;color:#fff}
 .pub-desc{margin-top:2rem;font-size:1.8rem;line-height:1.6}
 .pub-tools{display:flex;flex-wrap:wrap;gap:1rem;margin:2rem 0}
 .pub-tools li{padding:.4rem 1.2rem;border:1px solid var(--font-color02);border-radius:2rem;font-size:1.4rem;color:var(--font-color02)}
@@ -32,23 +21,23 @@
 .pub-placeholder{display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:1rem;font-size:1.6rem;color:var(--font-color02);text-align:center}
 
 /* 쇼츠 디자인 : CSS 무한 롤링 */
-.shorts-marquee{width:100%;overflow:hidden}
-/* 한 세트 너비(--shorts-shift)만큼 이동하면 처음 위치와 이어짐 (JS가 시리즈 개수/화면 너비에 맞춰 계산, 간격은 gap 대신 margin 사용) */
-.shorts-track{display:flex;width:max-content}
-.shorts-marquee.is-ready .shorts-track{animation:shorts-rolling var(--shorts-duration,30s) linear infinite}
-.shorts-marquee:hover .shorts-track,
-.shorts-marquee:focus-within .shorts-track,
-.shorts-marquee.is-paused .shorts-track{animation-play-state:paused}
+.pub-marquee{width:100%;overflow:hidden}
+/* 한 세트 너비(--pub-shift)만큼 이동하면 처음 위치와 이어짐 (JS가 시리즈 개수/화면 너비에 맞춰 계산, 간격은 gap 대신 margin 사용) */
+.pub-track{display:flex;width:max-content}
+.pub-marquee.is-ready .pub-track{animation:pub-rolling var(--pub-duration,30s) linear infinite}
+.pub-marquee:hover .pub-track,
+.pub-marquee:focus-within .pub-track,
+.pub-marquee.is-paused .pub-track{animation-play-state:paused}
 /* 시리즈가 화면에 다 들어가면 롤링 없이 가운데 정렬 */
-.shorts-marquee.is-static .shorts-track{width:auto;justify-content:center;animation:none}
-.shorts-marquee.is-static .shorts-item:last-child{margin-right:0}
-.shorts-item{flex:0 0 auto;margin-right:2rem}
+.pub-marquee.is-static .pub-track{width:auto;justify-content:center;animation:none}
+.pub-marquee.is-static .pub-item:last-child{margin-right:0}
+.pub-item{flex:0 0 auto;margin-right:2rem}
 .shorts-thumb{display:block;width:18rem;aspect-ratio:5/8;padding:0;border:0;overflow:hidden;border-radius:1rem;background-color:var(--main-bg-color2);cursor:pointer}
 .shorts-thumb img{display:block;width:100%;height:100%;object-fit:cover}
 
-@keyframes shorts-rolling{
+@keyframes pub-rolling{
   from{transform:translateX(0)}
-  to{transform:translateX(calc(var(--shorts-shift) * -1))}
+  to{transform:translateX(calc(var(--pub-shift) * -1))}
 }
 
 /* 쇼츠 팝업 : PC/태블릿은 가로 슬라이드(scroll-snap), 모바일은 세로 나열 */
@@ -69,16 +58,23 @@
 .shorts-nav:disabled{opacity:.3;cursor:default}
 .shorts-count{margin-top:1.5rem;font-size:1.6rem;color:#fff}
 
+/* 메인 시안 팝업 : 전체 이미지 한 장을 가로 폭에 맞추고 팝업 안에서 세로 스크롤 */
+.pub-view{justify-content:flex-start}
+.pub-view-scroll{display:flex;justify-content:center;width:100%;height:100%;padding:0 2rem;overflow-y:auto}
+.pub-view-scroll img{display:block;width:100%;max-width:120rem;height:auto;align-self:flex-start}
+
 @media (prefers-reduced-motion:reduce){
-  .shorts-marquee.is-ready .shorts-track{animation:none}
-  .shorts-marquee{overflow-x:auto}
+  .pub-marquee.is-ready .pub-track{animation:none}
+  .pub-marquee{overflow-x:auto}
 }
 
 @media screen and (max-width:768px){
   .publishing-title{margin:8rem 0 4rem;font-size:4rem}
   .pub-subtitle{font-size:2.4rem}
-  .pub-compare{grid-template-columns:1fr}
+  .pub-item.pub-main-item{width:28rem;margin-right:2rem}
+  .pub-card{padding:2rem}
   .shorts-thumb{width:14rem}
+  .pub-view-scroll{padding:0}
 
   /* 모바일 팝업: 전체 화면, 이미지를 세로로 나열 (화살표/쪽 표시 숨김) */
   .shorts-modal{justify-content:flex-start;background-color:#000}
