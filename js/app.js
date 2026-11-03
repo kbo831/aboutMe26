@@ -38,7 +38,7 @@ const App = {
             <!-- 헤더, 프로젝트 등 다른 컴포넌트들도 레이아웃에 배치 -->
             <header-section @open-contact="openContactModal"></header-section>
             <content-section></content-section>
-            <side-nav></side-nav>
+            <side-nav @open-contact="openContactModal"></side-nav>
             <footer-section></footer-section>
             <contact-modal-section 
             :show="showContactModal"

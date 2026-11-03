@@ -2,15 +2,16 @@ import { ref, onMounted, onBeforeUnmount } from "vue";
 
 // 오른쪽 고정 섹션 메뉴 : About 섹션을 지나면 나타나고, 현재 보는 섹션(또는 클릭한 메뉴)이 크게 표시됨
 const menus = [
-  { id: "publishing-section", label: "퍼블리싱" },
-  { id: "design-section", label: "디자인" },
-  { id: "video-section", label: "영상" },
-  { id: "development-section", label: "개발" },
-  { id: "timeline-section", label: "경험/활동" },
+  { id: "publishing-section", label: "Publishing" },
+  { id: "design-section", label: "Design" },
+  { id: "video-section", label: "Video" },
+  { id: "development-section", label: "Development" },
+  { id: "timeline-section", label: "Experience" },
 ];
 
 export default {
   name: "SideNav",
+  emits: ["open-contact"],
   setup() {
     const isVisible = ref(false); // About 섹션을 지나갔는지
     const active = ref(menus[0].id); // 현재 섹션
@@ -72,6 +73,9 @@ export default {
     <ul>
         <li v-for="m in menus" :key="m.id">
             <a :href="'#' + m.id" :class="{ 'is-active': active === m.id }" :aria-current="active === m.id ? 'true' : null" :tabindex="isVisible ? null : -1" @click.prevent="go(m.id)">{{ m.label }}</a>
+        </li>
+        <li>
+            <button type="button" :tabindex="isVisible ? null : -1" @click="$emit('open-contact')">Contact</button>
         </li>
     </ul>
 </nav>
