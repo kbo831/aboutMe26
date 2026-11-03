@@ -1,5 +1,5 @@
 /* 오른쪽 고정 섹션 메뉴 (About 섹션을 지나면 나타남) */
-.side-nav{position:fixed;top:50%;right:2rem;z-index:900;padding:1.6rem 2rem;border-radius:1.2rem;background-color:rgba(252,250,247,.92);box-shadow:0 .2rem 1.2rem rgba(0,0,0,.08);opacity:0;visibility:hidden;transform:translate(1rem,-50%);transition:opacity .3s,transform .3s,visibility .3s}
+.side-nav{position:fixed;top:50%;right:2rem;z-index:900;padding:1.6rem 2rem;opacity:0;visibility:hidden;transform:translate(1rem,-50%);transition:opacity .3s,transform .3s,visibility .3s}
 .side-nav.is-visible{opacity:1;visibility:visible;transform:translate(0,-50%)}
 .side-nav ul{display:flex;flex-direction:column;align-items:flex-end;gap:1.4rem}
 .side-nav a,.side-nav button{display:flex;align-items:center;gap:.6rem;font-family:var(--font-pretendard);font-size:1.6rem;color:var(--font-color02);opacity:.6;white-space:nowrap;transform-origin:right center;transition:transform .25s,opacity .25s}
