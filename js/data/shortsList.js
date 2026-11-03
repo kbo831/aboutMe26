@@ -1,7 +1,7 @@
 // 쇼츠 디자인 시리즈 목록 (가로 롤링 슬라이더 + 클릭 시 팝업)
-// 이미지는 assets/image/publishing/shorts/<폴더>/<폴더> (1).jpg ~ (N).jpg 형태로 둠
+// 이미지는 assets/image/short/<폴더>/<폴더> (1).jpg ~ (N).jpg 형태로 둠
 // 시리즈 추가: 폴더를 만들고 이미지를 넣은 뒤, 아래 series() 한 줄 추가 (폴더명, 화면에 표시할 제목, 이미지 개수)
-const BASE = "assets/image/publishing/shorts";
+const BASE = "assets/image/short";
 
 const series = (folder, title, count) => {
   // 파일명에 공백과 괄호가 있어 encodeURI로 경로 변환
