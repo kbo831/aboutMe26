@@ -38,6 +38,31 @@ export default {
       isReady.value = true;
     };
 
+    // 홈페이지 메인 퍼블리싱 슬라이드 (카드 한 장씩 scroll-snap, 버튼/점/방향키/스와이프)
+    const pubSlides = ref(null);
+    const pubPage = ref(0);
+    let pubSliding = false;
+    let pubTimer = null;
+
+    const goPub = (index) => {
+      const box = pubSlides.value;
+      if (!box) return;
+      const next = Math.min(Math.max(index, 0), publishingProjects.length - 1);
+      pubPage.value = next; // 연속 입력 시에도 바로 반영 (스크롤 애니메이션 중에는 onPubScroll이 덮어쓰지 않음)
+      pubSliding = true;
+      clearTimeout(pubTimer);
+      pubTimer = setTimeout(() => (pubSliding = false), 600);
+      box.scrollTo({ left: box.children[next].offsetLeft - box.children[0].offsetLeft, behavior: scrollBehavior() });
+    };
+
+    // 터치/트랙패드로 직접 넘겼을 때 현재 페이지 갱신
+    const onPubScroll = () => {
+      const box = pubSlides.value;
+      if (pubSliding || !box || box.children.length < 2) return;
+      const step = box.children[1].offsetLeft - box.children[0].offsetLeft;
+      pubPage.value = Math.round(box.scrollLeft / step);
+    };
+
     // 쇼츠 팝업 (PC/태블릿: 한 장씩 슬라이드, 모바일: CSS로 세로 나열)
     const activeShorts = ref(null); // 열려 있는 시리즈
     const activePage = ref(0); // 현재 페이지 (0부터)
@@ -114,6 +139,10 @@ export default {
 
     return {
       publishingProjects,
+      pubSlides,
+      pubPage,
+      goPub,
+      onPubScroll,
       shortsLoop,
       shortsCount,
       marquee,
@@ -140,8 +169,9 @@ export default {
         <!-- 홈페이지 메인 퍼블리싱 : 시안 / 완성 결과물 카드 -->
         <div class="pub-main">
             <h3 class="pub-subtitle">홈페이지 메인 퍼블리싱</h3>
-            <ul class="pub-cards">
-                <li class="pub-card" v-for="item in publishingProjects" :key="item.id">
+            <div class="pub-slider" role="group" aria-roledescription="carousel" aria-label="홈페이지 메인 퍼블리싱">
+                <div class="pub-slides" ref="pubSlides" tabindex="0" @scroll="onPubScroll" @keydown.left.prevent="goPub(pubPage - 1)" @keydown.right.prevent="goPub(pubPage + 1)">
+                <article class="pub-card pub-slide" v-for="(item, index) in publishingProjects" :key="item.id" role="group" aria-roledescription="slide" :aria-label="(index + 1) + ' / ' + publishingProjects.length">
                     <h4 class="pub-card-title">{{ item.title }}</h4>
                     <div class="pub-compare">
                         <figure class="pub-figure">
@@ -164,8 +194,16 @@ export default {
                         <li v-for="tool in item.tools" :key="tool">{{ tool }}</li>
                     </ul>
                     <a v-if="item.link" class="btn basic-btn" :href="item.link" target="_blank" rel="noopener noreferrer">결과물 보기</a>
-                </li>
-            </ul>
+                </article>
+                </div>
+                <div class="pub-ctrl" v-if="publishingProjects.length > 1">
+                    <button type="button" class="pub-nav pub-nav-prev" :disabled="pubPage === 0" @click="goPub(pubPage - 1)"><span class="sr-only">이전 작업</span></button>
+                    <div class="pub-dots">
+                        <button type="button" class="pub-dot" v-for="(item, index) in publishingProjects" :key="item.id" :class="{ 'is-active': index === pubPage }" :aria-current="index === pubPage ? 'true' : null" @click="goPub(index)"><span class="sr-only">{{ index + 1 }}번째 작업 보기</span></button>
+                    </div>
+                    <button type="button" class="pub-nav pub-nav-next" :disabled="pubPage === publishingProjects.length - 1" @click="goPub(pubPage + 1)"><span class="sr-only">다음 작업</span></button>
+                </div>
+            </div>
         </div>
 
         <!-- 쇼츠 디자인 : 시리즈별 대표 이미지 가로 롤링 (hover 시 일시정지, 시리즈가 적으면 정지 상태로 가운데 정렬) -->
