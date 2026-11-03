@@ -36,3 +36,11 @@
 @media screen and (max-width:560px){
   .development-title{font-size:3rem}
 }
+
+/* 767px 이하 : 기술스택 목록 대신 버튼을 누르면 팝업으로 표시 */
+.dev-stack-btn{display:none}
+@media screen and (max-width:767px){
+  .dev-stack{display:none}
+  .dev-links{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
+  .dev-links .btn.basic-btn{display:inline-flex;margin:0}
+}

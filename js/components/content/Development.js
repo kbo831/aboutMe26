@@ -1,8 +1,11 @@
 import { ref, onMounted, nextTick } from "vue";
 import devProjects from "../../data/devProjects.js";
+import loadCss from "../../utils/loadCss.js";
+import ToolsPopup from "../common/ToolsPopup.js";
 
 export default {
   name: "DevelopmentSection", // 컴포넌트 이름
+  components: { "tools-popup": ToolsPopup },
   setup() {
     // 프로젝트 상세보기 버튼 상태 관리
     const isExpanded = ref({});
@@ -16,7 +19,23 @@ export default {
       await nextTick();
     };
 
+    // 기술스택 팝업 { title, tools } (767px 이하에서 기술스택 버튼을 눌렀을 때), 닫을 때 포커스를 돌려줄 버튼
+    const toolsPopup = ref(null);
+    let opener = null;
+
+    const openTools = (item, e) => {
+      opener = e.currentTarget;
+      toolsPopup.value = { title: item.title, tools: item.stack };
+    };
+
+    const closeTools = () => {
+      toolsPopup.value = null;
+      if (opener) opener.focus();
+    };
+
     onMounted(() => {
+      loadCss("slider.css"); // 팝업 공통 스타일
+
       // 개발 카드 리스트 css
       if (!document.querySelector('link[href*="development.css"]')) {
         const link = document.createElement("link"); //태그 생성
@@ -38,6 +57,9 @@ export default {
       devProjects,
       isExpanded,
       toggleExpand,
+      toolsPopup,
+      openTools,
+      closeTools,
     };
   },
 
@@ -59,7 +81,8 @@ export default {
                     <ul class="dev-stack">
                         <li v-for="tech in item.stack" :key="tech">{{ tech }}</li>
                     </ul>
-                    <div v-if="item.links.length || item.hasDetail" class="dev-links">
+                    <div v-if="item.stack.length || item.links.length || item.hasDetail" class="dev-links">
+                        <button v-if="item.stack.length" type="button" class="btn basic-btn dev-stack-btn" aria-haspopup="dialog" @click="openTools(item, $event)">기술스택</button>
                         <a v-for="link in item.links" :key="link.href" class="btn basic-btn" :href="link.href" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
                         <button v-if="item.hasDetail" type="button" class="btn basic-btn" :aria-expanded="!!isExpanded[item.id]" :aria-controls="'detail-' + item.id" @click="toggleExpand(item.id)">{{ isExpanded[item.id] ? '닫기' : '자세히 보기' }}</button>
                     </div>
@@ -283,6 +306,9 @@ export default {
             </li>
         </ul>
     </div>
+
+    <!-- 기술스택 팝업 (767px 이하) -->
+    <tools-popup v-if="toolsPopup" :item="toolsPopup" @close="closeTools"></tools-popup>
 </section>
   `,
 };
