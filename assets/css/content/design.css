@@ -14,6 +14,11 @@
   .design-thumb:hover .design-zoom{opacity:1}
 }
 
+/* 호버가 없는 기기(모바일) : 눌러서 크게 볼 수 있다는 표시로 오른쪽 아래에 작은 돋보기 아이콘 */
+@media (hover:none){
+  .design-thumb::after{content:"";position:absolute;right:.8rem;bottom:.8rem;width:3rem;height:3rem;border-radius:50%;background:rgba(0,0,0,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E") center/1.8rem no-repeat;pointer-events:none}
+}
+
 /* 종류 뱃지 */
 .design-badge{z-index:1;position:absolute;top:1rem;left:1rem;padding:.4rem 1.2rem;border-radius:2rem;background-color:#6F6A66;font-size:1.3rem;font-weight:700;color:#fff}
 .design-badge.is-brochure{background-color:#7D5F4B}
