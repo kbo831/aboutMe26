@@ -9,7 +9,7 @@ export default {
     template: `
             <footer  id="footer" class="main-footer" role="contentinfo">
                 <div class="inner">
-                    <p>&copy; 2025 김태은. All rights reserved.</p>
+                    <p>&copy; 2026 김태은. All rights reserved.</p>
                 </div>
             </footer>
     `
