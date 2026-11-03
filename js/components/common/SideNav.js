@@ -2,8 +2,8 @@ import { ref, onMounted, onBeforeUnmount } from "vue";
 
 // 오른쪽 고정 섹션 메뉴 : About 섹션을 지나면 나타나고, 현재 보는 섹션(또는 클릭한 메뉴)이 크게 표시됨
 const menus = [
-  { id: "publishing-section", label: "Publishing" },
   { id: "design-section", label: "Design" },
+  { id: "publishing-section", label: "Publishing" },
   { id: "video-section", label: "Video" },
   { id: "development-section", label: "Development" },
   { id: "timeline-section", label: "Experience" },

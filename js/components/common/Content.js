@@ -25,8 +25,8 @@ export default {
     template:`
     <div class="content">
         <about-section></about-section>
-        <publishing-section></publishing-section>
         <design-section></design-section>
+        <publishing-section></publishing-section>
         <video-section></video-section>
         <development-section></development-section>
         <timeline-section></timeline-section>

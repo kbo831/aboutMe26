@@ -24,10 +24,10 @@ export default {
                 <nav class="gnb-nav" aria-label="주요 메뉴">
                     <ul class="nav-ul">
                         <li class="nav-li">
-                            <a class="nav-link" href="#publishing-section"><span>퍼블리싱</span></a>
+                            <a class="nav-link" href="#design-section"><span>디자인</span></a>
                         </li>
                         <li class="nav-li">
-                            <a class="nav-link" href="#design-section"><span>디자인</span></a>
+                            <a class="nav-link" href="#publishing-section"><span>퍼블리싱</span></a>
                         </li>
                         <li class="nav-li">
                             <a class="nav-link" href="#video-section"><span>영상</span></a>
