@@ -6,8 +6,16 @@
 .design-thumb{--thumb-h:30rem;position:relative;display:block;width:calc(var(--thumb-h) * 630 / 891);height:var(--thumb-h);padding:0;border:0;overflow:hidden;border-radius:1rem;background-color:var(--main-bg-color2);cursor:pointer}
 .design-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
 
+/* 마우스를 올리거나 키보드로 포커스하면 어두운 투명 배경에 돋보기 아이콘과 "크게 보기" 표시 */
+.design-zoom{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background-color:rgba(0,0,0,.55);font-size:1.6rem;font-weight:700;color:#fff;opacity:0;transition:opacity .2s;pointer-events:none}
+.design-zoom::before{content:"";width:4rem;height:4rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E") center/contain no-repeat}
+.design-thumb:focus-visible .design-zoom{opacity:1}
+@media (hover:hover){
+  .design-thumb:hover .design-zoom{opacity:1}
+}
+
 /* 종류 뱃지 */
-.design-badge{position:absolute;top:1rem;left:1rem;padding:.4rem 1.2rem;border-radius:2rem;background-color:#6F6A66;font-size:1.3rem;font-weight:700;color:#fff}
+.design-badge{z-index:1;position:absolute;top:1rem;left:1rem;padding:.4rem 1.2rem;border-radius:2rem;background-color:#6F6A66;font-size:1.3rem;font-weight:700;color:#fff}
 .design-badge.is-brochure{background-color:#7D5F4B}
 .design-badge.is-poster{background-color:#5F7468}
 

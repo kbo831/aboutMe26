@@ -46,6 +46,7 @@ export default {
                     <li class="pub-item" v-for="(item, index) in loop" :key="item.id + '-' + index" :aria-hidden="index >= count ? 'true' : null">
                         <button type="button" class="design-thumb" :title="item.category + ' ' + item.title" :tabindex="index >= count ? -1 : null" aria-haspopup="dialog" @click="openPopup(item, $event)">
                             <img :src="item.thumb" :alt="index >= count ? '' : item.category + ' ' + item.title">
+                            <span class="design-zoom" aria-hidden="true">크게 보기</span>
                             <span class="design-badge" :class="'is-' + item.type">{{ item.category }}</span>
                         </button>
                     </li>
