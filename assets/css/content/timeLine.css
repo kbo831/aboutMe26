@@ -19,6 +19,9 @@ width: 1px; background-color: var(--main-bg-color2); position: absolute; left:5r
 /* tultip */
 .date{font-size: 1.5rem; font-weight: normal;}
 
+/* 기관명 옆 바로가기 버튼 (예: 블로그) */
+.timeline-item .btn.basic-btn.timeline-link{min-height:0;margin:.25rem 0 .25rem 1rem;padding:.5rem 1.2rem;font-size:1.5rem;vertical-align:top}
+
 
 /* timeline-item animation */
 .timeline-item {

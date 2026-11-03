@@ -73,6 +73,13 @@ export default {
                     <h2>경험/활동</h2>
                     <ul class="desc">
                         <li class="timeline-item">
+                            <span class="place tultip">고구려시스템</span>
+                            <a class="btn basic-btn timeline-link" href="https://blog.naver.com/PostList.naver?blogId=aurajayjay&from=postList&categoryNo=1&parentCategoryNo=1" target="_blank" rel="noopener noreferrer">블로그<span class="sr-only"> (새 창 열림)</span></a>
+                            <strong class="desc-title">SNS 마케팅 (블로그 글 작성, 쇼츠 영상 촬영·편집 및 SNS 업로드·운영)
+                                <span class="date">(26.08 ~ 현재)</span>
+                            </strong>
+                        </li>
+                        <li class="timeline-item">
                             <span class="place tultip">대전정보문화산업진흥원</span>
                             <strong class="desc-title">정보보안 전문교육, 소프트웨어 개발보안 및 취약점관리
                                 <span class="date">(25.12 ~ 25.12)</span>
