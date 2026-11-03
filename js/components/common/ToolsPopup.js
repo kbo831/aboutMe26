@@ -36,12 +36,12 @@ export default {
   template: `
 <teleport to="body">
     <div class="pop-modal pop-tools-modal" role="dialog" aria-modal="true" :aria-label="item.title + ' 기술스택'" @click="onBackdrop">
+        <button type="button" class="pop-close" ref="closeBtn" @click="close"><span class="sr-only">닫기</span></button>
         <div class="pop-tools-box">
             <h4 class="pop-tools-title">{{ item.title }} 기술스택</h4>
             <ul class="pop-stack">
                 <li v-for="tool in item.tools" :key="tool">{{ tool }}</li>
             </ul>
-            <button type="button" class="btn basic-btn pop-tools-close" ref="closeBtn" @click="close">닫기</button>
         </div>
     </div>
 </teleport>

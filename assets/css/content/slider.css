@@ -63,6 +63,5 @@
 .pop-modal.pop-tools-modal{justify-content:center;background-color:rgba(0,0,0,.7)}
 .pop-tools-box{width:calc(100% - 4rem);max-width:40rem;padding:3rem 2.4rem;border-radius:1.2rem;background-color:var(--main-bg-color)}
 .pop-tools-title{margin-bottom:2rem;font-size:2rem;font-weight:700;color:var(--font-color02)}
-.pop-stack{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:2.4rem}
+.pop-stack{display:flex;flex-wrap:wrap;gap:1rem}
 .pop-stack li{padding:.6rem 1.4rem;border:1px solid var(--font-color02);border-radius:2rem;font-size:1.5rem;color:var(--font-color02)}
-.pop-tools-close{margin:0}
