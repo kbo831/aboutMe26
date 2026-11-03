@@ -1,7 +1,7 @@
 /* publishing (롤링 슬라이더와 이미지 팝업 공통 스타일은 slider.css) */
 .publishing-title{margin:15rem 0 6rem;font-size:6rem;font-family:var(--font-pretendard);font-weight:700;letter-spacing:.2rem}
 .pub-subtitle{margin-bottom:3rem;font-size:3.2rem;font-weight:700}
-.pub-main,.pub-shorts{margin-bottom:10rem}
+.pub-main{margin-bottom:10rem}
 
 /* 홈페이지 메인 퍼블리싱 카드 */
 /* 카드는 롤링 슬라이드(.pub-marquee)에 한 장씩 들어감 */
@@ -22,14 +22,9 @@ button.pub-img::after{content:"크게 보기";position:absolute;right:1rem;botto
 /* 이미지 자리표시자 (TODO 더미 데이터용) */
 .pub-placeholder{display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:1rem;font-size:1.6rem;color:var(--font-color02);text-align:center}
 
-/* 쇼츠 디자인 썸네일 */
-.shorts-thumb{display:block;width:18rem;aspect-ratio:5/8;padding:0;border:0;overflow:hidden;border-radius:1rem;background-color:var(--main-bg-color2);cursor:pointer}
-.shorts-thumb img{display:block;width:100%;height:100%;object-fit:cover}
-
 @media screen and (max-width:768px){
   .publishing-title{margin:8rem 0 4rem;font-size:4rem}
   .pub-subtitle{font-size:2.4rem}
   .pub-item.pub-main-item{width:28rem;margin-right:2rem}
   .pub-card{padding:2rem}
-  .shorts-thumb{width:14rem}
 }

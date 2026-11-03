@@ -1,6 +1,5 @@
 import { ref, computed, onMounted, onBeforeUnmount } from "vue";
 import publishingProjects from "../../data/publishingProjects.js";
-import shortsList from "../../data/shortsList.js";
 import useMarquee from "../../utils/useMarquee.js";
 import loadCss from "../../utils/loadCss.js";
 import ImagePopup from "../common/ImagePopup.js";
@@ -10,7 +9,6 @@ export default {
   components: { "image-popup": ImagePopup },
   setup() {
     const { box: mainBox, isStatic: mainStatic, isReady: mainReady, loop: mainLoop, trackStyle: mainStyle, count: mainCount, start: startMain, stop: stopMain } = useMarquee(publishingProjects);
-    const { box: marquee, isStatic, isReady, loop: shortsLoop, trackStyle, count: shortsCount, start: startShorts, stop: stopShorts } = useMarquee(shortsList);
 
     // 열려 있는 팝업 { title, images } (없으면 null), 닫을 때 포커스를 돌려줄 썸네일
     const popup = ref(null);
@@ -19,11 +17,6 @@ export default {
     const openMain = (item, e) => {
       opener = e.currentTarget;
       popup.value = { title: item.title + " 시안", images: [item.designImage] };
-    };
-
-    const openShorts = (item, e) => {
-      opener = e.currentTarget;
-      popup.value = { title: item.title + " 쇼츠 디자인", images: item.images };
     };
 
     const closePopup = () => {
@@ -35,13 +28,11 @@ export default {
     onMounted(() => {
       Promise.all([loadCss("slider.css"), loadCss("publishing.css")]).then(() => {
         startMain();
-        startShorts();
       });
     });
 
     onBeforeUnmount(() => {
       stopMain();
-      stopShorts();
     });
 
     return {
@@ -52,15 +43,8 @@ export default {
       mainLoop,
       mainStyle,
       mainCount,
-      marquee,
-      isStatic,
-      isReady,
-      shortsLoop,
-      shortsCount,
-      trackStyle,
       popup,
       openMain,
-      openShorts,
       closePopup,
     };
   },
@@ -91,20 +75,6 @@ export default {
                             </ul>
                             <a class="btn basic-btn pub-link" :class="{ 'is-disabled': !item.link }" :href="item.link || null" :target="item.link ? '_blank' : null" :rel="item.link ? 'noopener noreferrer' : null" :aria-disabled="item.link ? null : 'true'" :tabindex="index >= mainCount ? -1 : null">보러가기<span v-if="item.link" class="sr-only"> (새 창 열림)</span></a>
                         </article>
-                    </li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- 쇼츠 디자인 : 시리즈별 대표 이미지 가로 롤링 (hover 시 일시정지, 시리즈가 적으면 정지 상태로 가운데 정렬) -->
-        <div class="pub-shorts">
-            <h3 class="pub-subtitle">쇼츠 디자인</h3>
-            <div class="pub-marquee" ref="marquee" :class="{ 'is-static': isStatic, 'is-ready': isReady, 'is-paused': popup }">
-                <ul class="pub-track" :style="trackStyle">
-                    <li class="pub-item" v-for="(item, index) in shortsLoop" :key="item.id + '-' + index" :aria-hidden="index >= shortsCount ? 'true' : null">
-                        <button type="button" class="shorts-thumb" :title="item.title" :tabindex="index >= shortsCount ? -1 : null" aria-haspopup="dialog" @click="openShorts(item, $event)">
-                            <img :src="item.cover" :alt="index >= shortsCount ? '' : item.title + ' 쇼츠 디자인 (대표 이미지)'">
-                        </button>
                     </li>
                 </ul>
             </div>
