@@ -35,9 +35,8 @@ export default {
   },
   //html 마크업
   template: `
-<section id="design-section" class="sc sub-content">
-    <div class="sc-inner">
-        <h2 class="design-title">Design</h2>
+<div class="dv-block">
+        <h3 class="dv-sub">Design</h3>
 
         <!-- 카드뉴스, 브로슈어, 포스터 : 종류 뱃지가 붙은 가로 롤링 (hover 시 일시정지, 항목이 적으면 정지 상태로 가운데 정렬) -->
         <div class="design-wrap">
@@ -53,10 +52,9 @@ export default {
                 </ul>
             </div>
         </div>
-    </div>
 
     <!-- 이미지 팝업 (여러 장이면 슬라이드, 한 장이면 크게 보기) -->
     <image-popup v-if="popup" :item="popup" @close="closePopup"></image-popup>
-</section>
+</div>
   `,
 };

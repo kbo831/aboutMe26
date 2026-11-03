@@ -19,9 +19,8 @@ export default {
   },
   //html 마크업
   template: `
-<section id="video-section" class="sc sub-content">
-    <div class="sc-inner">
-        <h2 class="video-title">Video</h2>
+<div class="dv-block">
+        <h3 class="dv-sub">Video</h3>
 
         <!-- 시공, 청소 영상 : 카테고리 뱃지가 붙은 가로 롤링 (hover 시 일시정지, 항목이 적으면 정지 상태로 가운데 정렬, 클릭하면 영상 링크가 새 창으로 열림) -->
         <div class="video-wrap">
@@ -40,7 +39,6 @@ export default {
                 </ul>
             </div>
         </div>
-    </div>
-</section>
+</div>
   `,
 };
