@@ -31,3 +31,8 @@
 @media screen and (max-width:1024px){
   .dev-cards{margin-bottom:4rem}
 }
+
+/* 560px 이하 : 제목 크기 1rem 축소 */
+@media screen and (max-width:560px){
+  .development-title{font-size:3rem}
+}

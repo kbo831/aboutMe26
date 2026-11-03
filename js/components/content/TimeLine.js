@@ -70,7 +70,7 @@ export default {
         <ul class="activity">
             <li class="li activity-list">
                 <div class="link">
-                    <h2>경험/활동</h2>
+                    <h2>Experience</h2>
                     <ul class="desc">
                         <li class="timeline-item">
                             <span class="place tultip">고구려시스템

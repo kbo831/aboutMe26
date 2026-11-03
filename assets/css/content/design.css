@@ -36,3 +36,8 @@
 @media screen and (max-width:1024px){
   .design-wrap{margin-bottom:4rem}
 }
+
+/* 560px 이하 : 제목 크기 1rem 축소 */
+@media screen and (max-width:560px){
+  .design-title{font-size:3rem}
+}

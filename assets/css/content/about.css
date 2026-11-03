@@ -240,3 +240,7 @@ min-width:none
 font-size:1.5rem
 }
 }
+/* 560px 이하 : 제목 크기 1rem 축소 */
+@media screen and (max-width:560px){
+  .about-slide h2{font-size:4rem}
+}

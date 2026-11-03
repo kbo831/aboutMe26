@@ -95,3 +95,8 @@ width: 1px; background-color: var(--main-bg-color2); position: absolute; left:5r
 @media screen and (max-width:1024px){
   #timeline-section{padding-bottom:8rem}
 }
+
+/* 560px 이하 : 제목 크기 1rem 축소 */
+@media screen and (max-width:560px){
+  .activity h2{font-size:4rem}
+}

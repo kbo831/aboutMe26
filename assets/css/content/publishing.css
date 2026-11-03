@@ -47,3 +47,8 @@ button.pub-img::after{content:"크게 보기";position:absolute;right:1rem;botto
 @media screen and (max-width:1024px){
   .pub-main{margin-bottom:4rem}
 }
+
+/* 560px 이하 : 제목 크기 1rem 축소 */
+@media screen and (max-width:560px){
+  .publishing-title{font-size:3rem}
+}
