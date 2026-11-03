@@ -1,13 +1,42 @@
-import { ref, computed, onMounted } from "vue";
+import { ref, computed, onMounted, onBeforeUnmount } from "vue";
 import publishingProjects from "../../data/publishingProjects.js";
 import shortsList from "../../data/shortsList.js";
+
+const ROLLING_SPEED = 60; // 롤링 속도 (px/초) : 시리즈 개수와 관계없이 같은 속도로 보이게 함
 
 export default {
   name: "PublishingSection", // 컴포넌트 이름
   setup() {
-    // 무한 롤링용: 목록을 2배로 복제 (CSS에서 translateX(-50%)만큼 이동하면 처음 위치와 이어짐)
-    const shortsLoop = computed(() => [...shortsList, ...shortsList]);
     const shortsCount = shortsList.length; // 복제본 구분용 (index >= shortsCount 이면 복제본)
+    const marquee = ref(null);
+    const copies = ref(1); // 목록 반복 횟수
+    const isStatic = ref(false); // 시리즈가 화면에 다 들어가면 롤링 없이 가운데 정렬
+    const shift = ref(0); // 한 세트 너비(px) : 이 거리만큼 이동하면 처음 위치와 이어짐
+    const isReady = ref(false);
+
+    // 화면 너비 안을 채울 만큼 목록을 반복
+    const shortsLoop = computed(() => Array.from({ length: copies.value }, () => shortsList).flat());
+    const trackStyle = computed(() => ({
+      "--shorts-shift": shift.value + "px",
+      "--shorts-duration": Math.max(shift.value / ROLLING_SPEED, 1) + "s",
+    }));
+
+    // 시리즈 개수/화면 너비에 맞춰 반복 횟수와 이동 거리 계산
+    let observer = null;
+    const measure = () => {
+      const box = marquee.value;
+      if (!box) return;
+      const items = box.querySelectorAll(".shorts-item");
+      if (items.length < shortsCount) return;
+      const first = items[0];
+      const last = items[shortsCount - 1];
+      const gap = parseFloat(getComputedStyle(first).marginRight) || 0;
+      const fitWidth = last.offsetLeft + last.offsetWidth - first.offsetLeft; // 한 세트 너비(마지막 간격 제외)
+      isStatic.value = fitWidth <= box.clientWidth;
+      shift.value = fitWidth + gap;
+      copies.value = isStatic.value ? 1 : Math.ceil(box.clientWidth / shift.value) + 1;
+      isReady.value = true;
+    };
 
     // 마운트 될 때 css 태그 생성
     onMounted(() => {
@@ -17,12 +46,23 @@ export default {
         link.href = "./assets/css/content/publishing.css";
         document.head.appendChild(link); //head 태그에 추가
       }
+      measure();
+      observer = new ResizeObserver(measure);
+      observer.observe(marquee.value);
+    });
+
+    onBeforeUnmount(() => {
+      if (observer) observer.disconnect();
     });
 
     return {
       publishingProjects,
       shortsLoop,
       shortsCount,
+      marquee,
+      isStatic,
+      isReady,
+      trackStyle,
     };
   },
   //html 마크업
@@ -62,16 +102,15 @@ export default {
             </ul>
         </div>
 
-        <!-- 쇼츠 디자인 : 썸네일 가로 무한 롤링 (hover 시 일시정지) -->
+        <!-- 쇼츠 디자인 : 시리즈별 대표 이미지 가로 롤링 (hover 시 일시정지, 시리즈가 적으면 정지 상태로 가운데 정렬) -->
         <div class="pub-shorts">
             <h3 class="pub-subtitle">쇼츠 디자인</h3>
-            <div class="shorts-marquee">
-                <ul class="shorts-track">
+            <div class="shorts-marquee" ref="marquee" :class="{ 'is-static': isStatic, 'is-ready': isReady }">
+                <ul class="shorts-track" :style="trackStyle">
                     <li class="shorts-item" v-for="(item, index) in shortsLoop" :key="item.id + '-' + index" :aria-hidden="index >= shortsCount ? 'true' : null">
-                        <component :is="item.link ? 'a' : 'div'" class="shorts-thumb" :href="item.link || null" :target="item.link ? '_blank' : null" :rel="item.link ? 'noopener noreferrer' : null" :tabindex="item.link && index >= shortsCount ? -1 : null">
-                            <img v-if="item.thumbnail" :src="item.thumbnail" :alt="index >= shortsCount ? '' : item.title">
-                            <span v-else class="pub-placeholder">{{ item.title }}</span>
-                        </component>
+                        <button type="button" class="shorts-thumb" :title="item.title" :tabindex="index >= shortsCount ? -1 : null">
+                            <img :src="item.cover" :alt="index >= shortsCount ? '' : item.title + ' 쇼츠 디자인 (대표 이미지)'">
+                        </button>
                     </li>
                 </ul>
             </div>
