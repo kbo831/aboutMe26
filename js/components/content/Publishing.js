@@ -55,8 +55,7 @@ export default {
         <h2 class="publishing-title">Publishing</h2>
 
         <!-- 홈페이지 메인 퍼블리싱 : 시안 카드 가로 롤링 (hover 시 일시정지, 시안을 누르면 전체 이미지 팝업) -->
-        <div class="pub-main">
-            <h3 class="pub-subtitle">홈페이지 메인 퍼블리싱</h3>
+        <div class="pub-main" role="group" aria-label="홈페이지 메인 퍼블리싱">
             <div class="pub-marquee" ref="mainBox" :class="{ 'is-static': mainStatic, 'is-ready': mainReady, 'is-paused': popup }">
                 <ul class="pub-track" :style="mainStyle">
                     <li class="pub-item pub-main-item" v-for="(item, index) in mainLoop" :key="item.id + '-' + index" :aria-hidden="index >= mainCount ? 'true' : null">
@@ -66,6 +65,7 @@ export default {
                                 <component :is="item.designImage ? 'button' : 'div'" class="pub-img" :type="item.designImage ? 'button' : null" :aria-haspopup="item.designImage ? 'dialog' : null" :tabindex="item.designImage && index >= mainCount ? -1 : null" @click="item.designImage && openMain(item, $event)">
                                     <img v-if="item.designImage" :src="item.designImage" :alt="index >= mainCount ? '' : item.title + ' 시안 이미지 (크게 보기)'">
                                     <span v-else class="pub-placeholder">시안 이미지</span>
+                                    <span class="pub-badge">{{ item.category }}</span>
                                 </component>
                                 <figcaption>시안</figcaption>
                             </figure>
