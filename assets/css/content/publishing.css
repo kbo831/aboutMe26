@@ -1,5 +1,5 @@
 /* publishing (롤링 슬라이더와 이미지 팝업 공통 스타일은 slider.css) */
-.publishing-title{margin:15rem 0 6rem;font-size:6rem;font-family:var(--font-pretendard);font-weight:700;letter-spacing:.2rem}
+.publishing-title{margin:15rem 0 6rem;font-size:6rem;font-family:var(--font-pretendard);font-weight:700;letter-spacing:inherit}
 .pub-main{margin-bottom:10rem}
 
 /* 홈페이지 메인 퍼블리싱 카드 */

@@ -1,5 +1,5 @@
 /* design (롤링 슬라이더와 이미지 팝업 공통 스타일은 slider.css) */
-.design-title{margin:15rem 0 6rem;font-size:6rem;font-family:var(--font-pretendard);font-weight:700;letter-spacing:.2rem}
+.design-title{margin:15rem 0 6rem;font-size:6rem;font-family:var(--font-pretendard);font-weight:700;letter-spacing:inherit}
 .design-wrap{margin-bottom:8rem}
 
 /* 썸네일 : 모두 A4 포스터 비율(630:891)로 통일, 가로로 넓은 이미지는 왼쪽부터, 세로로 긴 이미지는 위쪽부터 보여줌 */
