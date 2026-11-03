@@ -73,8 +73,12 @@ export default {
                     <h2>경험/활동</h2>
                     <ul class="desc">
                         <li class="timeline-item">
-                            <span class="place tultip">고구려시스템</span>
-                            <a class="btn basic-btn timeline-link" href="https://blog.naver.com/PostList.naver?blogId=aurajayjay&from=postList&categoryNo=1&parentCategoryNo=1" target="_blank" rel="noopener noreferrer">블로그<span class="sr-only"> (새 창 열림)</span></a>
+                            <span class="place tultip">고구려시스템
+                                <a class="timeline-link" href="https://blog.naver.com/PostList.naver?blogId=aurajayjay&from=postList&categoryNo=1&parentCategoryNo=1" target="_blank" rel="noopener noreferrer" title="블로그 (새 창 열림)">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>
+                                    <span class="sr-only">블로그 (새 창 열림)</span>
+                                </a>
+                            </span>
                             <strong class="desc-title">SNS 마케팅 (블로그 글 작성, 쇼츠 영상 촬영·편집 및 SNS 업로드·운영)
                                 <span class="date">(26.08 ~ 현재)</span>
                             </strong>
