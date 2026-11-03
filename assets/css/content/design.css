@@ -2,9 +2,9 @@
 .design-title{margin:15rem 0 6rem;font-size:6rem;font-family:var(--font-pretendard);font-weight:700;letter-spacing:.2rem}
 .design-wrap{margin-bottom:10rem}
 
-/* 썸네일 : 높이는 모두 같게, 너비는 이미지 비율(--ratio)을 따름 */
-.design-thumb{--thumb-h:30rem;position:relative;display:block;width:min(calc(var(--thumb-h) * var(--ratio)),44rem);height:var(--thumb-h);padding:0;border:0;overflow:hidden;border-radius:1rem;background-color:var(--main-bg-color2);cursor:pointer}
-.design-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top} /* 긴 이미지는 맨 위쪽을 보여줌 */
+/* 썸네일 : 모두 A4 포스터 비율(630:891)로 통일, 가로로 넓은 이미지는 왼쪽부터, 세로로 긴 이미지는 위쪽부터 보여줌 */
+.design-thumb{--thumb-h:30rem;position:relative;display:block;width:calc(var(--thumb-h) * 630 / 891);height:var(--thumb-h);padding:0;border:0;overflow:hidden;border-radius:1rem;background-color:var(--main-bg-color2);cursor:pointer}
+.design-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
 
 /* 종류 뱃지 */
 .design-badge{position:absolute;top:1rem;left:1rem;padding:.4rem 1.2rem;border-radius:2rem;background-color:#6F6A66;font-size:1.3rem;font-weight:700;color:#fff}
@@ -13,5 +13,5 @@
 
 @media screen and (max-width:768px){
   .design-title{margin:8rem 0 4rem;font-size:4rem}
-  .design-thumb{--thumb-h:22rem;width:min(calc(var(--thumb-h) * var(--ratio)),32rem)}
+  .design-thumb{--thumb-h:22rem}
 }

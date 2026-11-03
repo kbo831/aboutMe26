@@ -44,7 +44,7 @@ export default {
             <div class="pub-marquee" ref="box" :class="{ 'is-static': isStatic, 'is-ready': isReady, 'is-paused': popup }">
                 <ul class="pub-track" :style="trackStyle">
                     <li class="pub-item" v-for="(item, index) in loop" :key="item.id + '-' + index" :aria-hidden="index >= count ? 'true' : null">
-                        <button type="button" class="design-thumb" :style="{ '--ratio': item.ratio }" :title="item.category + ' ' + item.title" :tabindex="index >= count ? -1 : null" aria-haspopup="dialog" @click="openPopup(item, $event)">
+                        <button type="button" class="design-thumb" :title="item.category + ' ' + item.title" :tabindex="index >= count ? -1 : null" aria-haspopup="dialog" @click="openPopup(item, $event)">
                             <img :src="item.thumb" :alt="index >= count ? '' : item.category + ' ' + item.title">
                             <span class="design-badge" :class="'is-' + item.type">{{ item.category }}</span>
                         </button>
