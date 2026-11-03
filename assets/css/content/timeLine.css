@@ -91,3 +91,7 @@ width: 1px; background-color: var(--main-bg-color2); position: absolute; left:5r
 
 
 }
+/* 1024px 이하 : 하단 여백 줄임 */
+@media screen and (max-width:1024px){
+  #timeline-section{padding-bottom:8rem}
+}

@@ -28,3 +28,11 @@
   .design-title{margin:8rem 0 4rem;font-size:4rem}
   .design-thumb{--thumb-h:22rem}
 }
+
+/* 1024px 이하 : 섹션 사이 여백 줄임 */
+@media screen and (max-width:1024px){
+  .design-title{margin:5rem 0 4rem}
+}
+@media screen and (max-width:1024px){
+  .design-wrap{margin-bottom:4rem}
+}
