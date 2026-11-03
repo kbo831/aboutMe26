@@ -1,4 +1,4 @@
-/* publishing */
+/* publishing (롤링 슬라이더와 이미지 팝업 공통 스타일은 slider.css) */
 .publishing-title{margin:15rem 0 6rem;font-size:6rem;font-family:var(--font-pretendard);font-weight:700;letter-spacing:.2rem}
 .pub-subtitle{margin-bottom:3rem;font-size:3.2rem;font-weight:700}
 .pub-main,.pub-shorts{margin-bottom:10rem}
@@ -22,53 +22,9 @@ button.pub-img::after{content:"크게 보기";position:absolute;right:1rem;botto
 /* 이미지 자리표시자 (TODO 더미 데이터용) */
 .pub-placeholder{display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:1rem;font-size:1.6rem;color:var(--font-color02);text-align:center}
 
-/* 쇼츠 디자인 : CSS 무한 롤링 */
-.pub-marquee{width:100%;overflow:hidden}
-/* 한 세트 너비(--pub-shift)만큼 이동하면 처음 위치와 이어짐 (JS가 시리즈 개수/화면 너비에 맞춰 계산, 간격은 gap 대신 margin 사용) */
-.pub-track{display:flex;width:max-content}
-.pub-marquee.is-ready .pub-track{animation:pub-rolling var(--pub-duration,30s) linear infinite}
-.pub-marquee:hover .pub-track,
-.pub-marquee:focus-within .pub-track,
-.pub-marquee.is-paused .pub-track{animation-play-state:paused}
-/* 시리즈가 화면에 다 들어가면 롤링 없이 가운데 정렬 */
-.pub-marquee.is-static .pub-track{width:auto;justify-content:center;animation:none}
-.pub-marquee.is-static .pub-item:last-child{margin-right:0}
-.pub-item{flex:0 0 auto;margin-right:2rem}
+/* 쇼츠 디자인 썸네일 */
 .shorts-thumb{display:block;width:18rem;aspect-ratio:5/8;padding:0;border:0;overflow:hidden;border-radius:1rem;background-color:var(--main-bg-color2);cursor:pointer}
 .shorts-thumb img{display:block;width:100%;height:100%;object-fit:cover}
-
-@keyframes pub-rolling{
-  from{transform:translateX(0)}
-  to{transform:translateX(calc(var(--pub-shift) * -1))}
-}
-
-/* 쇼츠 팝업 : PC/태블릿은 가로 슬라이드(scroll-snap), 모바일은 세로 나열 */
-.shorts-modal{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;background-color:rgba(0,0,0,.88)}
-.shorts-close{position:absolute;top:2rem;right:2rem;z-index:2;width:5rem;height:5rem;border:0;border-radius:50%;background-color:rgba(255,255,255,.18);cursor:pointer}
-.shorts-close::before,.shorts-close::after{content:"";position:absolute;top:50%;left:50%;width:2.4rem;height:.2rem;background-color:#fff}
-.shorts-close::before{transform:translate(-50%,-50%) rotate(45deg)}
-.shorts-close::after{transform:translate(-50%,-50%) rotate(-45deg)}
-.shorts-viewer{display:flex;align-items:center;gap:2rem;width:100%;max-width:110rem;padding:0 2rem}
-.shorts-pages{display:flex;flex:1;min-width:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.shorts-pages::-webkit-scrollbar{display:none}
-.shorts-page{display:flex;flex:0 0 100%;justify-content:center;scroll-snap-align:center}
-.shorts-page img{display:block;width:auto;max-width:100%;height:calc(100vh - 14rem);aspect-ratio:auto 5/8;object-fit:contain}
-.shorts-nav{position:relative;flex:0 0 5rem;width:5rem;height:5rem;border:0;border-radius:50%;background-color:rgba(255,255,255,.18);cursor:pointer}
-.shorts-nav::before{content:"";position:absolute;top:50%;left:50%;width:1.2rem;height:1.2rem;border:solid #fff;border-width:.2rem .2rem 0 0}
-.shorts-prev::before{transform:translate(-30%,-50%) rotate(-135deg)}
-.shorts-next::before{transform:translate(-70%,-50%) rotate(45deg)}
-.shorts-nav:disabled{opacity:.3;cursor:default}
-.shorts-count{margin-top:1.5rem;font-size:1.6rem;color:#fff}
-
-/* 메인 시안 팝업 : 전체 이미지 한 장을 가로 폭에 맞추고 팝업 안에서 세로 스크롤 */
-.pub-view{justify-content:flex-start}
-.pub-view-scroll{display:flex;justify-content:center;width:100%;height:100%;padding:0 2rem;overflow-y:auto}
-.pub-view-scroll img{display:block;width:100%;max-width:120rem;height:auto;align-self:flex-start}
-
-@media (prefers-reduced-motion:reduce){
-  .pub-marquee.is-ready .pub-track{animation:none}
-  .pub-marquee{overflow-x:auto}
-}
 
 @media screen and (max-width:768px){
   .publishing-title{margin:8rem 0 4rem;font-size:4rem}
@@ -76,14 +32,4 @@ button.pub-img::after{content:"크게 보기";position:absolute;right:1rem;botto
   .pub-item.pub-main-item{width:28rem;margin-right:2rem}
   .pub-card{padding:2rem}
   .shorts-thumb{width:14rem}
-  .pub-view-scroll{padding:0}
-
-  /* 모바일 팝업: 전체 화면, 이미지를 세로로 나열 (화살표/쪽 표시 숨김) */
-  .shorts-modal{justify-content:flex-start;background-color:#000}
-  .shorts-close{position:fixed;top:1rem;right:1rem;width:4.4rem;height:4.4rem;background-color:rgba(0,0,0,.6);border:.1rem solid rgba(255,255,255,.5)}
-  .shorts-viewer{flex:1;min-height:0;max-width:none;padding:0}
-  .shorts-nav,.shorts-count{display:none}
-  .shorts-pages{flex-direction:column;height:100%;overflow-x:hidden;overflow-y:auto;scroll-snap-type:none}
-  .shorts-page{flex:none;scroll-snap-align:none}
-  .shorts-page img{width:100%;height:auto}
 }
