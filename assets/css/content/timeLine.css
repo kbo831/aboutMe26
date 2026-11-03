@@ -21,6 +21,7 @@ width: 1px; background-color: var(--main-bg-color2); position: absolute; left:5r
 
 /* 기관명 뱃지 안의 바로가기 아이콘 (예: 블로그) */
 .place .timeline-link{display:inline-flex;align-items:center;margin-left:.8rem;padding-left:.8rem;border-left:1px solid rgba(255,255,255,.5);color:#fff;vertical-align:middle;transition:opacity .2s}
+.place .blog-logo-b{stroke:var(--main-bg-color2)} /* 흰색 네모 안의 "b"는 뱃지 배경색 */
 .place .timeline-link:hover,.place .timeline-link:focus-visible{opacity:.7}
 
 
