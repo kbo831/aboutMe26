@@ -65,3 +65,4 @@
 .pop-tools-title{margin-bottom:2rem;font-size:2rem;font-weight:700;color:var(--font-color02)}
 .pop-stack{display:flex;flex-wrap:wrap;gap:1rem}
 .pop-stack li{padding:.6rem 1.4rem;border:1px solid var(--font-color02);border-radius:2rem;font-size:1.5rem;color:var(--font-color02)}
+.pop-tools-box .btn.pop-tools-close{display:flex;margin:2.4rem auto 0} /* 팝업 상자 안 가운데 */
