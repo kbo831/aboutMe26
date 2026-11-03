@@ -30,6 +30,9 @@ export default {
                             <a class="nav-link" href="#design-section"><span>디자인</span></a>
                         </li>
                         <li class="nav-li">
+                            <a class="nav-link" href="#video-section"><span>영상</span></a>
+                        </li>
+                        <li class="nav-li">
                             <a class="nav-link" href="#development-section"><span>개발</span></a>
                         </li>
                     <li class="nav-li contact">

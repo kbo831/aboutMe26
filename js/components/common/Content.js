@@ -2,6 +2,7 @@ import {ref}  from 'vue';
 import AboutSection from '../../components/content/About.js';
 import PublishingSection from '../../components/content/Publishing.js';
 import DesignSection from '../../components/content/Design.js';
+import VideoSection from '../../components/content/Video.js';
 import DevelopmentSection from '../../components/content/Development.js';
 import TimeLineSection from '../../components/content/TimeLine.js';
 import JobFitSection from '../../components/content/JobFit.js';
@@ -12,6 +13,7 @@ export default {
         'about-section': AboutSection,
         'publishing-section': PublishingSection,
         'design-section': DesignSection,
+        'video-section': VideoSection,
         'development-section': DevelopmentSection,
         'timeline-section' : TimeLineSection,
         
@@ -25,6 +27,7 @@ export default {
         <about-section></about-section>
         <publishing-section></publishing-section>
         <design-section></design-section>
+        <video-section></video-section>
         <development-section></development-section>
         <timeline-section></timeline-section>
     </div>
