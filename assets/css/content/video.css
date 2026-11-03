@@ -1,11 +1,12 @@
-/* video (롤링 슬라이더와 팝업 공통 스타일은 slider.css) */
+/* video (롤링 슬라이더 공통 스타일은 slider.css) */
 .video-title{margin:15rem 0 6rem;font-size:6rem;font-family:var(--font-pretendard);font-weight:700;letter-spacing:.2rem}
 .video-wrap{margin-bottom:10rem}
 .video-wrap .pub-track{align-items:flex-start}
 
-/* 썸네일 : 가로형, 세로형 모두 세로형(9:16)으로 통일 (가로형 영상은 가운데 부분이 보이고, 팝업에서는 원래 비율로 재생) */
-.video-thumb{--thumb-h:30rem;position:relative;display:block;width:calc(var(--thumb-h) * 9 / 16);height:var(--thumb-h);padding:0;border:0;overflow:hidden;border-radius:1rem;background-color:#000;cursor:pointer}
-.video-thumb img,.video-thumb video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+/* 썸네일 : 세로형(9:16)으로 통일 */
+.video-thumb{--thumb-h:30rem;position:relative;display:block;width:calc(var(--thumb-h) * 9 / 16);height:var(--thumb-h);overflow:hidden;border-radius:1rem;background-color:var(--main-bg-color2)}
+.video-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.video-empty{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:1rem 1rem 2rem;font-size:1.4rem;color:var(--font-color02);text-align:center}
 
 /* 재생 표시 : 항상 보이고, 마우스를 올리면 배경이 어두워짐 */
 .video-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background-color:rgba(0,0,0,.15);transition:background-color .2s}
@@ -15,16 +16,15 @@
   .video-thumb:hover .video-play{background-color:rgba(0,0,0,.4)}
 }
 
-/* 형태 뱃지 */
+/* 종류 뱃지 */
 .video-badge{z-index:1;position:absolute;top:1rem;left:1rem;padding:.4rem 1.2rem;border-radius:2rem;background-color:#5F6B8A;font-size:1.3rem;font-weight:700;color:#fff}
-.video-badge.is-horizontal{background-color:#7A5F8A}
+.video-badge.is-clean{background-color:#5F8A86}
 
-/* 영상 제목 : 썸네일 너비 안에서 한 줄 */
-.video-caption{margin-top:1rem;font-size:1.6rem;color:var(--font-color02);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.video-caption{width:calc(30rem * 9 / 16)}
+/* 영상 제목 : 썸네일 너비 안에서 최대 두 줄 */
+.video-caption{width:calc(30rem * 9 / 16);margin-top:1rem;font-size:1.6rem;line-height:1.4;color:var(--font-color02);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:calc(1.6rem * 1.4 * 2)}
 
 @media screen and (max-width:768px){
   .video-title{margin:8rem 0 4rem;font-size:4rem}
   .video-thumb{--thumb-h:22rem}
-  .video-caption{width:calc(22rem * 9 / 16)}
+  .video-caption{width:calc(22rem * 9 / 16);font-size:1.4rem;min-height:calc(1.4rem * 1.4 * 2)}
 }

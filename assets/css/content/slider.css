@@ -66,15 +66,3 @@
 .pop-stack{display:flex;flex-wrap:wrap;gap:1rem}
 .pop-stack li{padding:.6rem 1.4rem;border:1px solid var(--font-color02);border-radius:2rem;font-size:1.5rem;color:var(--font-color02)}
 .pop-tools-box .btn.pop-tools-close{display:flex;margin:2.4rem auto 0} /* 팝업 상자 안 가운데 */
-
-/* 영상 팝업 : 화면 가운데에 영상 (가로형, 세로형 모두 화면 안에 들어오게 크기 제한) */
-.pop-modal.pop-video-modal{justify-content:center;padding:0 2rem}
-.pop-video-title{margin-bottom:1.5rem;max-width:100%;font-size:1.8rem;color:#fff;text-align:center}
-.pop-video{display:block;max-width:100%;max-height:calc(100vh - 14rem);background-color:#000}
-.pop-video.is-horizontal{width:min(100%,120rem)}
-.pop-video.is-vertical{height:calc(100vh - 14rem)}
-@media screen and (max-width:768px){
-  .pop-modal.pop-video-modal{padding:0}
-  .pop-video-title{padding:0 6rem}
-  .pop-video.is-vertical{height:auto;width:100%;max-height:calc(100vh - 12rem)}
-}
