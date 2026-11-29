@@ -22,7 +22,7 @@ const single = (id, type, category, title, path, thumbPath) => {
 export default [
   cardNews("prusio", "prusio", 6),
   single("groupbuy", "poster", "포스터", "유리난간 공동구매", "04/공도구매_A5_600DPI.jpg", "04/thumb.jpg"),
-  cardNews("safeChild", "safeChild", 8),
+  cardNews("safeChild", "safeChild", 7),
   single("cafe", "poster", "포스터", "카페 홍보자료", "01/카페홍보자료_전체.jpg", "01/thumb.jpg"),
   single("brochure", "brochure", "브로슈어", "속표지", "02/브로슈어속표지.jpg"),
   single("groupbuyAutumn", "poster", "포스터", "유리난간 공동구매 가을", "05/공동구매A5_600DPI.jpg", "05/thumb.jpg"),
