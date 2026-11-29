@@ -1,0 +1,46 @@
+/* development */
+.development-title{margin:15rem 0 6rem;font-size:6rem;font-family:var(--font-pretendard);font-weight:700;letter-spacing:inherit}
+
+.dev-cards{display:flex;flex-direction:column;gap:4rem;margin-bottom:10rem}
+.dev-card{display:flex;gap:3rem;padding:3rem;border:1px solid var(--font-color02);border-radius:1rem;background-color:var(--main-bg-color)}
+.dev-img{flex:0 0 36rem;aspect-ratio:16/10;overflow:hidden;border-radius:.8rem;background-color:var(--main-bg-color2)}
+.dev-img img{display:block;width:100%;height:100%;object-fit:cover}
+.dev-placeholder{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:1.6rem;color:var(--font-color02)}
+.dev-info{flex:1;min-width:0}
+.dev-card-title{margin-bottom:1.5rem;font-size:2.4rem;font-weight:700}
+.dev-summary{font-size:1.8rem;line-height:1.6}
+.dev-stack{display:flex;flex-wrap:wrap;gap:1rem;margin:2rem 0}
+.dev-stack li{padding:.4rem 1.2rem;border:1px solid var(--font-color02);border-radius:2rem;font-size:1.4rem;color:var(--font-color02)}
+.dev-links .btn.basic-btn{margin-right:1rem}
+
+@media screen and (max-width:768px){
+  .development-title{margin:8rem 0 4rem;font-size:4rem}
+  .dev-card{flex-direction:column}
+  .dev-img{flex:none;width:100%}
+}
+
+/* 카드 안 펼침 영역 (자세히 보기) */
+.dev-card{flex-wrap:wrap}
+.dev-detail{flex:0 0 100%;min-width:0;margin-top:1rem;padding-top:2rem;border-top:1px solid var(--font-color02)}
+.dev-detail .tultip{display:inline-block;margin-right:1rem;border-radius:.5rem}
+
+/* 1024px 이하 : 섹션 사이 여백 줄임 */
+@media screen and (max-width:1024px){
+  .development-title{margin:5rem 0 4rem}
+}
+@media screen and (max-width:1024px){
+  .dev-cards{margin-bottom:4rem}
+}
+
+/* 560px 이하 : 제목 크기 1rem 축소 */
+@media screen and (max-width:560px){
+  .development-title{font-size:3rem}
+}
+
+/* 767px 이하 : 기술스택 목록 대신 버튼을 누르면 팝업으로 표시 */
+.dev-stack-btn{display:none}
+@media screen and (max-width:767px){
+  .dev-stack{display:none}
+  .dev-links{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
+  .dev-links .btn.basic-btn{display:inline-flex;margin:0}
+}

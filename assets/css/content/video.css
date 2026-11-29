@@ -1,0 +1,41 @@
+/* video (롤링 슬라이더 공통 스타일은 slider.css) */
+.video-wrap{margin-bottom:10rem}
+
+/* 카드 : 세로형(9:16), 검은색 투명 배경 위에 영상 제목(흰색)과 그 아래 재생 아이콘 */
+.video-thumb{--thumb-h:30rem;position:relative;display:block;width:calc(var(--thumb-h) * 9 / 16);height:var(--thumb-h);overflow:hidden;border-radius:1rem;background-color:var(--main-bg-color2)}
+.video-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;padding:0 1.6rem;background-color:rgba(0,0,0,.6);transition:background-color .2s}
+.video-name{display:flex;align-items:center;justify-content:center;min-height:calc(1.8rem * 1.3 * 3);font-size:1.8rem;font-weight:700;line-height:1.3;color:#fff;text-align:center;word-break:keep-all}
+.video-play{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:5.6rem;height:5.6rem;border-radius:50%;background:rgba(255,255,255,.2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center/2.8rem no-repeat;transition:width .2s}
+.video-go{display:none;font-size:1.5rem;font-weight:700;color:#fff;white-space:nowrap}
+/* 마우스를 올리거나 키보드로 포커스하면 재생 아이콘이 "보러가기" 문구로 바뀜 */
+.video-thumb:focus-visible .video-cover{background-color:rgba(0,0,0,.75)}
+.video-thumb:focus-visible .video-play{width:11rem;border-radius:2.8rem;background-image:none}
+.video-thumb:focus-visible .video-go{display:block}
+@media (hover:hover){
+  .video-thumb:hover .video-cover{background-color:rgba(0,0,0,.75)}
+  .video-thumb:hover .video-play{width:11rem;border-radius:2.8rem;background-image:none}
+  .video-thumb:hover .video-go{display:block}
+}
+
+/* 종류 뱃지 */
+.video-badge{z-index:1;position:absolute;top:1rem;left:1rem;padding:.4rem 1.2rem;border-radius:2rem;background-color:#5F6B8A;font-size:1.3rem;font-weight:700;color:#fff}
+.video-badge.is-clean{background-color:#5F8A86}
+
+@media screen and (max-width:768px){
+  .video-thumb{--thumb-h:22rem}
+  .video-cover{gap:1.6rem;padding:3rem .8rem 0}
+  .video-name{min-height:calc(1.4rem * 1.3 * 3);font-size:1.4rem}
+  .video-play{width:4.4rem;height:4.4rem;background-size:2.2rem}
+}
+
+/* 호버가 없는 기기(모바일) : 재생 아이콘 대신 감싸는 배경 없이 "▶ 보러가기"만 항상 표시 */
+@media (hover:none){
+  .video-play{width:auto;height:4.4rem;padding:0;border-radius:0;background:none}
+  .video-go{display:flex;align-items:center;gap:.6rem;font-size:1.4rem}
+  .video-go::before{content:"";width:1.6rem;height:1.6rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M7 4.5v15l13-7.5z'/%3E%3C/svg%3E") center/contain no-repeat}
+}
+
+/* 1024px 이하 : 섹션 사이 여백 줄임 */
+@media screen and (max-width:1024px){
+  .video-wrap{margin-bottom:4rem}
+}

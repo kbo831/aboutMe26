@@ -19,6 +19,11 @@ width: 1px; background-color: var(--main-bg-color2); position: absolute; left:5r
 /* tultip */
 .date{font-size: 1.5rem; font-weight: normal;}
 
+/* 기관명 뱃지 안의 바로가기 아이콘 (예: 블로그) */
+.place .timeline-link{display:inline-flex;align-items:center;margin-left:.8rem;padding-left:.8rem;border-left:1px solid rgba(255,255,255,.5);color:#fff;vertical-align:middle;transition:opacity .2s}
+.place .blog-logo-b{stroke:var(--main-bg-color2)} /* 흰색 네모 안의 "b"는 뱃지 배경색 */
+.place .timeline-link:hover,.place .timeline-link:focus-visible{opacity:.7}
+
 
 /* timeline-item animation */
 .timeline-item {
@@ -85,4 +90,13 @@ width: 1px; background-color: var(--main-bg-color2); position: absolute; left:5r
      [class *="-list"].activity-list li{font-size: 1.5rem;}
 
 
+}
+/* 1024px 이하 : 하단 여백 줄임 */
+@media screen and (max-width:1024px){
+  #timeline-section{padding-bottom:8rem}
+}
+
+/* 560px 이하 : 제목 크기 1rem 축소 */
+@media screen and (max-width:560px){
+  .activity h2{font-size:4rem}
 }
