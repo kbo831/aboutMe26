@@ -99,7 +99,7 @@ export default {
                     <ul class="nav-ul nav-extra">
                         <!-- 아이콘 메뉴 : 글자는 sr-only 로 숨기고, 마우스 오버/키보드 포커스 때 말풍선으로 표시 (Esc 로 닫기) -->
                         <li class="nav-li contact">
-                            <a class="nav-link nav-icon-link" :class="{ 'is-tip-closed': isTipClosed }" href="https://app.notion.com/p/36f31ef0839480cb9cdfe98d976f5f5f?source=copy_link" target="_blank" rel="noopener noreferrer" @mouseenter="showTip" @focus="showTip">
+                            <a class="nav-link nav-icon-link" :class="{ 'is-tip-closed': isTipClosed }" href="https://pricey-pot-e94.notion.site/42731ef0839481139bcfd99f384ff479?v=42731ef083948197a5cb000c9f58aa03&source=copy_link" target="_blank" rel="noopener noreferrer" @mouseenter="showTip" @focus="showTip">
                                 <span class="nav-icon is-notion" aria-hidden="true"></span>
                                 <span class="sr-only nav-tip">노션</span>
                                 <span class="sr-only">(새 창 열림)</span>
