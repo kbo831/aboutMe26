@@ -13,6 +13,7 @@ const video = (id, category, title, link) => ({
 export default [
   video("panorama", "시공", "프리미엄 파노라마 유리난간 안전시공", "https://naver.me/xjYQm9MY"),
   video("splitWindow", "시공", "입면분할창", "https://naver.me/FbV15pfI"),
+  video("desianRailing", "시공", "데시앙 아파트 유리난간 시공", "https://blog.naver.com/aurajayjay/224490079267"),
   video("oGrande", "청소", "익산제일 오투그란데 유리창청소", "https://naver.me/GXFWte9M"),
   video("desianRoom", "청소", "익산 부송동 데시앙 유리창청소 (안방)", "https://blog.naver.com/aurajayjay/224404476077"),
   video("desianLiving", "청소", "익산 부송동 데시앙 유리창청소 (거실)", "https://blog.naver.com/aurajayjay/224403730926"),
