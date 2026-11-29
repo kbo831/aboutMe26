@@ -157,3 +157,10 @@ h5,.h5{font-size: 2rem;}
         --layout-padding:0 2rem;
     }
 }
+
+
+/* 1024px 이하 : 섹션 사이 여백 줄임 (제목 위 여백, 슬라이더/카드 아래 여백은 각 섹션 css) */
+@media (max-width: 1024px) {
+    .sc.sub-content{padding-top:0;padding-bottom:6rem;min-height:auto}
+    .sc.sub-content .sc-inner{min-height:auto}
+}

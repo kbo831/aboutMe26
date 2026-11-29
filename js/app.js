@@ -3,6 +3,7 @@ import HeaderSection from './components/common/Header.js';
 import ContentSection from './components/common/Content.js';
 import FooterSection from './components/common/Footer.js';
 import ContactModalSection from './components/common/ContactModal.js';
+import SideNav from './components/common/SideNav.js';
 // 여기에 Header, Projects 등도 똑같이 import
 
 
@@ -13,6 +14,7 @@ const App = {
         'header-section': HeaderSection,
         'content-section': ContentSection,
         'footer-section': FooterSection,
+        'side-nav': SideNav,
         'contact-modal-section': ContactModalSection
         //추가할 섹션 작성
     },
@@ -36,6 +38,7 @@ const App = {
             <!-- 헤더, 프로젝트 등 다른 컴포넌트들도 레이아웃에 배치 -->
             <header-section @open-contact="openContactModal"></header-section>
             <content-section></content-section>
+            <side-nav @open-contact="openContactModal"></side-nav>
             <footer-section></footer-section>
             <contact-modal-section 
             :show="showContactModal"

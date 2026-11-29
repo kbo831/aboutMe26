@@ -1,0 +1,43 @@
+/* design (롤링 슬라이더와 이미지 팝업 공통 스타일은 slider.css) */
+.design-title{margin:15rem 0 6rem;font-size:6rem;font-family:var(--font-pretendard);font-weight:700;letter-spacing:inherit}
+.design-wrap{margin-bottom:8rem}
+
+/* 썸네일 : 모두 A4 포스터 비율(630:891)로 통일, 가로로 넓은 이미지는 왼쪽부터, 세로로 긴 이미지는 위쪽부터 보여줌 */
+.design-thumb{--thumb-h:30rem;position:relative;display:block;width:calc(var(--thumb-h) * 630 / 891);height:var(--thumb-h);padding:0;border:0;overflow:hidden;border-radius:1rem;background-color:var(--main-bg-color2);cursor:pointer}
+.design-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
+
+/* 마우스를 올리거나 키보드로 포커스하면 어두운 투명 배경에 돋보기 아이콘과 "크게 보기" 표시 */
+.design-zoom{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background-color:rgba(0,0,0,.55);font-size:1.6rem;font-weight:700;color:#fff;opacity:0;transition:opacity .2s;pointer-events:none}
+.design-zoom::before{content:"";width:4rem;height:4rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E") center/contain no-repeat}
+.design-thumb:focus-visible .design-zoom{opacity:1}
+@media (hover:hover){
+  .design-thumb:hover .design-zoom{opacity:1}
+}
+
+/* 호버가 없는 기기(모바일) : 눌러서 크게 볼 수 있다는 표시로 오른쪽 아래에 작은 돋보기 아이콘 */
+@media (hover:none){
+  .design-thumb::after{content:"";position:absolute;right:.8rem;bottom:.8rem;width:3rem;height:3rem;border-radius:50%;background:rgba(0,0,0,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E") center/1.8rem no-repeat;pointer-events:none}
+}
+
+/* 종류 뱃지 */
+.design-badge{z-index:1;position:absolute;top:1rem;left:1rem;padding:.4rem 1.2rem;border-radius:2rem;background-color:#6F6A66;font-size:1.3rem;font-weight:700;color:#fff}
+.design-badge.is-brochure{background-color:#7D5F4B}
+.design-badge.is-poster{background-color:#5F7468}
+
+@media screen and (max-width:768px){
+  .design-title{margin:8rem 0 4rem;font-size:4rem}
+  .design-thumb{--thumb-h:22rem}
+}
+
+/* 1024px 이하 : 섹션 사이 여백 줄임 */
+@media screen and (max-width:1024px){
+  .design-title{margin:5rem 0 4rem}
+}
+@media screen and (max-width:1024px){
+  .design-wrap{margin-bottom:4rem}
+}
+
+/* 560px 이하 : 제목 크기 1rem 축소 */
+@media screen and (max-width:560px){
+  .design-title{font-size:3rem}
+}
