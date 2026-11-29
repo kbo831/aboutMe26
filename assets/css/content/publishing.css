@@ -15,12 +15,10 @@ button.pub-img::after{content:"크게 보기";position:absolute;right:1rem;botto
 /* 작업 종류 뱃지 */
 .pub-badge{position:absolute;top:1rem;left:1rem;padding:.4rem 1.2rem;border-radius:2rem;background-color:#4F6D8A;font-size:1.3rem;font-weight:700;color:#fff}
 .pub-desc{margin-top:2rem;font-size:1.8rem;line-height:1.6}
-.pub-tools{display:flex;flex-wrap:wrap;gap:1rem;margin:2rem 0}
-/* 카드 하단 버튼 영역 : PC는 "보러가기"만 가운데, 767px 이하는 "기술스택"과 "보러가기"를 5:5로 나란히 */
-.pub-actions{display:flex;justify-content:center;margin-top:auto;padding-top:2rem}
+/* 카드 하단 버튼 영역 : 버전별 "보기" 버튼을 가운데, 767px 이하는 같은 너비로 */
+.pub-actions{display:flex;justify-content:center;gap:1rem;margin-top:auto;padding-top:2rem}
 .pub-card .pub-actions .btn{margin:0} /* 공통 버튼의 오른쪽 여백 제거 */
 .pub-link.is-disabled{opacity:.4;cursor:default;pointer-events:none} /* 링크 입력 전에는 비활성 */
-.pub-tools li{padding:.4rem 1.2rem;border:1px solid var(--font-color02);border-radius:2rem;font-size:1.4rem;color:var(--font-color02)}
 
 /* 이미지 자리표시자 (TODO 더미 데이터용) */
 .pub-placeholder{display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:1rem;font-size:1.6rem;color:var(--font-color02);text-align:center}
@@ -31,13 +29,9 @@ button.pub-img::after{content:"크게 보기";position:absolute;right:1rem;botto
   .pub-card{padding:2rem}
 }
 
-/* 모바일(767px 이하) : 기술스택 목록 대신 버튼을 누르면 팝업으로 표시 */
-.pub-tools-btn{display:none}
+/* 모바일(767px 이하) : "보기" 버튼이 카드 너비를 나눠 씀 */
 @media screen and (max-width:767px){
-  .pub-tools{display:none}
-  .pub-tools-btn{display:inline-flex}
-  .pub-actions{gap:1rem}
-  .pub-card .pub-actions .btn{flex:1 1 0;min-width:0;border:0;justify-content:center} /* button 기본 테두리 때문에 5:5가 어긋나지 않게 border 제거 */
+  .pub-card .pub-actions .btn{flex:1 1 0;min-width:0;border:0;justify-content:center} /* button 기본 테두리 때문에 너비가 어긋나지 않게 border 제거 */
 }
 
 /* 1024px 이하 : 섹션 사이 여백 줄임 */
