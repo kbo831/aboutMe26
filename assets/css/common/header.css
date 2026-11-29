@@ -152,12 +152,13 @@ cubic-bezier(0.42, 0, 0, 1);}
 .nav-ul .nav-icon-link{display:flex;align-items:center;justify-content:center;width:4.4rem;height:4.4rem;padding:0;background:none;color:var(--font-color02);cursor:pointer}
 .nav-icon{flex:0 0 auto;width:2.6rem;height:2.6rem;background-color:currentColor;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
 .nav-icon.is-notion{--icon:url("../../image/common/notion.svg")}
-.nav-icon.is-phone{--icon:url("../../image/common/phone.svg");width:2.4rem;height:2.4rem}
+.nav-icon.is-phone{--icon:url("../../image/common/phone.svg")}
 .nav-icon-link:focus-visible{outline:.2rem solid var(--font-color02);outline-offset:.2rem;border-radius:.8rem}
 
 /* PC : 아이콘 메뉴를 가깝게 두고, 본문보다 위에 말풍선 표시 */
 @media screen and (min-width:1025px){
     .nav-ul.nav-extra{position:relative;z-index:900;gap:1.2rem}
+    .nav-icon{width:4rem;height:4rem}
     /* 마우스를 올리거나 키보드로 포커스하면 sr-only 글자를 아이콘 아래에 말풍선으로 표시 (.sr-only 의 !important 를 덮어씀) */
     .nav-icon-link:hover:not(.is-tip-closed) .nav-tip.sr-only,
     .nav-icon-link:focus-visible:not(.is-tip-closed) .nav-tip.sr-only{position:absolute!important;top:100%;left:50%;transform:translateX(-50%);width:auto;height:auto;margin:0;padding:.6rem 1rem;overflow:visible;clip:auto;border-radius:.6rem;background-color:var(--font-color02);font-family:var(--font-pretendard);font-size:1.3rem;font-weight:500;line-height:1.2;color:#fff;white-space:nowrap}
