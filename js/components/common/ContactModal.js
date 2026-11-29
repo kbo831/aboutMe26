@@ -11,13 +11,6 @@ export default{
         copyCall() {
             navigator.clipboard.writeText('010-2747-6924');
             alert('전화번호 복사 완료');
-        },
-        openChat(){
-            window.open(
-            'https://open.kakao.com/o/sBqsDE4h',
-            '_blank',
-            'noopener,noreferrer'
-            );
         }
     },
     emits: ['close'],
@@ -28,14 +21,6 @@ export default{
             <h2>연락</h2>
                         <!-- skip-card -->
             <div class="skip-card">
-                <a href="#" class="link first-card" target="_blank" title="카카오 1대1 오픈채팅연결" @click="openChat">
-                    <div class="link-inner">
-                        <h3 class="bold ">
-                           카카오톡
-                        </h3>
-                        <span class="bg bg01"></span>
-                    </div>
-                </a>
                 <button href="#" class="link second-card" title="전화번호 복사"  @click="copyCall">
                     <div class="link-inner">
                         <h3 class="bold ">
