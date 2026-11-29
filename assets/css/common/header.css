@@ -148,6 +148,21 @@ cubic-bezier(0.42, 0, 0, 1);}
 }
 
 
+/* 노션·연락 아이콘 메뉴 : 누르기 쉬운 44px 크기, 아이콘 색은 배경과 구분되게 진한 색 */
+.nav-ul .nav-icon-link{display:flex;align-items:center;justify-content:center;width:4.4rem;height:4.4rem;padding:0;background:none;color:var(--font-color02);cursor:pointer}
+.nav-icon{flex:0 0 auto;width:2.6rem;height:2.6rem;background-color:currentColor;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
+.nav-icon.is-notion{--icon:url("../../image/common/notion.svg")}
+.nav-icon.is-phone{--icon:url("../../image/common/phone.svg");width:2.4rem;height:2.4rem}
+.nav-icon-link:focus-visible{outline:.2rem solid var(--font-color02);outline-offset:.2rem;border-radius:.8rem}
+
+/* PC : 아이콘 메뉴를 가깝게 두고, 본문보다 위에 말풍선 표시 */
+@media screen and (min-width:1025px){
+    .nav-ul.nav-extra{position:relative;z-index:900;gap:1.2rem}
+    /* 마우스를 올리거나 키보드로 포커스하면 sr-only 글자를 아이콘 아래에 말풍선으로 표시 (.sr-only 의 !important 를 덮어씀) */
+    .nav-icon-link:hover:not(.is-tip-closed) .nav-tip.sr-only,
+    .nav-icon-link:focus-visible:not(.is-tip-closed) .nav-tip.sr-only{position:absolute!important;top:100%;left:50%;transform:translateX(-50%);width:auto;height:auto;margin:0;padding:.6rem 1rem;overflow:visible;clip:auto;border-radius:.6rem;background-color:var(--font-color02);font-family:var(--font-pretendard);font-size:1.3rem;font-weight:500;line-height:1.2;color:#fff;white-space:nowrap}
+}
+
 /* PC : 섹션 메뉴만 헤더 정가운데에 배치 (로고와 바로가기 메뉴의 너비에 영향받지 않게 absolute 사용) */
 @media screen and (min-width:1025px){
     .header-inner{position:relative}
@@ -178,6 +193,10 @@ cubic-bezier(0.42, 0, 0, 1);}
     .gnb .nav-extra{margin-top:1.6rem}
     .nav-link span[data-text]{align-items:flex-start}
     .nav-ul .nav-link{font-size:2rem;color:var(--font-color02)}
+    /* 햄버거 메뉴 : 마우스를 올릴 수 없으므로 아이콘 옆에 글자를 항상 표시 */
+    .gnb .nav-ul.nav-extra{gap:.4rem}
+    .nav-ul .nav-icon-link{justify-content:flex-start;gap:1rem;width:auto}
+    .nav-icon-link .nav-tip.sr-only{position:static!important;width:auto;height:auto;margin:0;overflow:visible;clip:auto}
 }
 @media (prefers-reduced-motion:reduce){
     .gnb,.gnb-bar,.gnb-bar::before,.gnb-bar::after{transition:none}
