@@ -148,11 +148,17 @@ cubic-bezier(0.42, 0, 0, 1);}
 }
 
 
+/* PC : 섹션 메뉴만 헤더 정가운데에 배치 (로고와 바로가기 메뉴의 너비에 영향받지 않게 absolute 사용) */
+@media screen and (min-width:1025px){
+    .header-inner{position:relative}
+    .nav-section{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap}
+}
+
 /* 1024px 이하 : 상단 메뉴(gnb)를 토글 버튼으로 여닫는 드롭다운으로 변경 */
 .gnb-toggle{display:none}
 
 @media screen and (max-width:1024px){
-    .header-inner{position:relative}
+    .header-inner{position:relative;z-index:900} /* 맨 위에서 메뉴를 열어도 본문에 가려지지 않게 */
     .gnb-toggle{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;width:4.4rem;height:4.4rem;padding:0;border:0;background:none;cursor:pointer}
     .gnb-bar,.gnb-bar::before,.gnb-bar::after{display:block;width:2.4rem;height:.2rem;background-color:var(--font-color02);transition:transform .3s,background-color .3s}
     .gnb-bar{position:relative}
@@ -166,7 +172,10 @@ cubic-bezier(0.42, 0, 0, 1);}
 
     .gnb{position:absolute;top:100%;right:6rem;z-index:1;min-width:20rem;padding:2rem 3rem;border-radius:1rem;background-color:var(--main-bg-color);box-shadow:0 .2rem 1.6rem rgba(0,0,0,.12);opacity:0;visibility:hidden;transform:translateY(-1rem);transition:opacity .25s,transform .25s,visibility .25s}
     .gnb.is-open{opacity:1;visibility:visible;transform:translateY(0)}
+    /* 화면 높이가 낮으면(가로 모드) 메뉴 안에서 스크롤 */
+    .gnb{max-height:calc(100vh - var(--header-height) - 1rem);overflow-y:auto}
     .gnb .nav-ul{flex-direction:column;align-items:flex-start;gap:1.6rem}
+    .gnb .nav-extra{margin-top:1.6rem}
     .nav-link span[data-text]{align-items:flex-start}
     .nav-ul .nav-link{font-size:2rem;color:var(--font-color02)}
 }
