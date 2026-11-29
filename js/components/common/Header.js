@@ -81,11 +81,15 @@ export default {
             <div class="gnb" id="gnb" :class="{ 'is-open': isOpen }" @click="closeMenu">
                 <!-- Header nav -->
                 <nav class="gnb-nav" aria-label="주요 메뉴">
-                    <ul class="nav-ul">
+                    <!-- 섹션 메뉴 : PC에서는 헤더 가운데 -->
+                    <ul class="nav-ul nav-section">
                         <li class="nav-li" v-for="menu in sectionMenus" :key="menu.id">
                             <a class="nav-link" :class="{ 'is-active': activeId === menu.id }" :href="'#' + menu.id" :aria-current="activeId === menu.id ? 'location' : null"><span :data-text="menu.label">{{ menu.label }}</span></a>
                         </li>
-                    <li class="nav-li contact">
+                    </ul>
+                    <!-- 바로가기 메뉴 : PC에서는 헤더 오른쪽 -->
+                    <ul class="nav-ul nav-extra">
+                        <li class="nav-li contact">
                             <a  class="nav-link" href="https://app.notion.com/p/36f31ef0839480cb9cdfe98d976f5f5f?source=copy_link" target="_blank" rel="noopener noreferrer" title="노션 새창열림"> <span>노션</span></a>
                         </li>
                         <li class="nav-li contact">
