@@ -3,15 +3,14 @@ import publishingProjects from "../../data/publishingProjects.js";
 import useMarquee from "../../utils/useMarquee.js";
 import loadCss from "../../utils/loadCss.js";
 import ImagePopup from "../common/ImagePopup.js";
-import ToolsPopup from "../common/ToolsPopup.js";
 import SliderControls from "../common/SliderControls.js";
 
 export default {
   name: "PublishingSection", // 컴포넌트 이름
-  components: { "image-popup": ImagePopup, "tools-popup": ToolsPopup, "slider-controls": SliderControls },
+  components: { "image-popup": ImagePopup, "slider-controls": SliderControls },
   setup() {
     // 팝업이 열려 있는 동안은 롤링 정지
-    const { box: mainBox, isStatic: mainStatic, isReady: mainReady, loop: mainLoop, count: mainCount, playing: mainPlaying, prev: mainPrev, next: mainNext, toggle: mainToggle, start: startMain, stop: stopMain } = useMarquee(publishingProjects, () => !!(popup.value || toolsPopup.value));
+    const { box: mainBox, isStatic: mainStatic, isReady: mainReady, loop: mainLoop, count: mainCount, playing: mainPlaying, prev: mainPrev, next: mainNext, toggle: mainToggle, start: startMain, stop: stopMain } = useMarquee(publishingProjects, () => !!popup.value);
 
     // 열려 있는 팝업 { title, images } (없으면 null), 닫을 때 포커스를 돌려줄 썸네일
     const popup = ref(null);
@@ -20,19 +19,6 @@ export default {
     const openMain = (item, e) => {
       opener = e.currentTarget;
       popup.value = { title: item.title + " 시안", images: [item.designImage] };
-    };
-
-    // 기술스택 팝업 { title, tools } (모바일 767px 이하에서 기술스택 버튼을 눌렀을 때)
-    const toolsPopup = ref(null);
-
-    const openTools = (item, e) => {
-      opener = e.currentTarget;
-      toolsPopup.value = { title: item.title, tools: item.tools };
-    };
-
-    const closeTools = () => {
-      toolsPopup.value = null;
-      if (opener) opener.focus();
     };
 
     const closePopup = () => {
@@ -63,9 +49,6 @@ export default {
       mainToggle,
       mainCount,
       popup,
-      toolsPopup,
-      openTools,
-      closeTools,
       openMain,
       closePopup,
     };
@@ -93,12 +76,8 @@ export default {
                                 <figcaption>시안</figcaption>
                             </figure>
                             <p class="pub-desc">{{ item.description }}</p>
-                            <ul class="pub-tools">
-                                <li v-for="tool in item.tools" :key="tool">{{ tool }}</li>
-                            </ul>
                             <div class="pub-actions">
-                                <button type="button" class="btn basic-btn pub-tools-btn" aria-haspopup="dialog" :tabindex="index >= mainCount ? -1 : null" @click="openTools(item, $event)">기술스택</button>
-                                <a class="btn basic-btn pub-link" :class="{ 'is-disabled': !item.link }" :href="item.link || null" :target="item.link ? '_blank' : null" :rel="item.link ? 'noopener noreferrer' : null" :aria-disabled="item.link ? null : 'true'" :tabindex="index >= mainCount ? -1 : null">보러가기<span v-if="item.link" class="sr-only"> (새 창 열림)</span></a>
+                                <a v-for="version in item.versions" :key="version.label" class="btn basic-btn pub-link" :class="{ 'is-disabled': !version.link }" :href="version.link || null" :target="version.link ? '_blank' : null" :rel="version.link ? 'noopener noreferrer' : null" :aria-disabled="version.link ? null : 'true'" :tabindex="index >= mainCount ? -1 : null">{{ version.label }} 보기<span class="sr-only">{{ version.link ? ' (새 창 열림)' : ' (준비 중)' }}</span></a>
                             </div>
                         </article>
                     </li>
@@ -109,7 +88,6 @@ export default {
 
     <!-- 이미지 팝업 (여러 장이면 슬라이드, 한 장이면 크게 보기) -->
     <image-popup v-if="popup" :item="popup" @close="closePopup"></image-popup>
-    <tools-popup v-if="toolsPopup" :item="toolsPopup" @close="closeTools"></tools-popup>
 </section>
   `,
 };
