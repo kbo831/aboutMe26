@@ -188,12 +188,13 @@ export default {
                     </ul>
                     <!-- tileline content li end -->
                 </div>
-                <div class="more-btn-container" v-if="!isExpanded">
-                    <button @click="toggleTimeline" class="btn-more">과거 활동 더보기</button>
-                </div>
                 <!-- link end-->
             </li>
         </ul>
+        <!-- 타임라인 목록(.activity, 너비 80%) 밖에 두어 섹션 전체의 가운데에 정렬 -->
+        <div class="more-btn-container" v-if="!isExpanded">
+            <button type="button" @click="toggleTimeline" class="btn-more">과거 활동 더보기</button>
+        </div>
     </div>
 </section>
 
