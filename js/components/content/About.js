@@ -46,8 +46,8 @@ export default {
                         <h4 class="con-title">경력</h4>
                         <ul class="desc">
                             <li>
-                                <strong class="desc-title">지오넷</strong>
-                                <span>전략사업팀 · 사원/팀원 2년차· UI/UX개발 </span>
+                                <strong class="desc-title">퍼블리셔</strong>
+                                <span>전략사업팀 · 사원/팀원 2년· UI/UX개발 </span>
                                 <span>(21.05.03 ~ 23.05.12)</span>
                             </li>
                         </ul>
