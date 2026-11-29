@@ -19,7 +19,15 @@ export default {
         const toggleMenu = () => { isOpen.value = !isOpen.value; };
         const closeMenu = () => { isOpen.value = false; };
 
-        const onKeydown = (e) => { if (e.key === 'Escape') closeMenu(); };
+        // 아이콘 메뉴의 말풍선 : Esc 를 누르면 닫고, 다시 마우스를 올리거나 포커스하면 표시
+        const isTipClosed = ref(false);
+        const showTip = () => { isTipClosed.value = false; };
+
+        const onKeydown = (e) => {
+            if (e.key !== 'Escape') return;
+            closeMenu();
+            isTipClosed.value = true;
+        };
         const onResize = () => { if (window.innerWidth > 1024) closeMenu(); }; // PC 크기로 돌아가면 닫기
 
         // 스크롤을 시작하면 헤더를 화면 위에 고정 (첫 화면을 지나도 메뉴를 사용할 수 있게)
@@ -60,7 +68,7 @@ export default {
             window.removeEventListener('scroll', onScroll);
         });
 
-        return { isOpen, isFixed, sectionMenus, activeId, toggleMenu, closeMenu };
+        return { isOpen, isFixed, sectionMenus, activeId, isTipClosed, showTip, toggleMenu, closeMenu };
     },
     //html 마크업
     template: `
@@ -89,12 +97,18 @@ export default {
                     </ul>
                     <!-- 바로가기 메뉴 : PC에서는 헤더 오른쪽 -->
                     <ul class="nav-ul nav-extra">
+                        <!-- 아이콘 메뉴 : 글자는 sr-only 로 숨기고, 마우스 오버/키보드 포커스 때 말풍선으로 표시 (Esc 로 닫기) -->
                         <li class="nav-li contact">
-                            <a  class="nav-link" href="https://app.notion.com/p/36f31ef0839480cb9cdfe98d976f5f5f?source=copy_link" target="_blank" rel="noopener noreferrer" title="노션 새창열림"> <span>노션</span></a>
+                            <a class="nav-link nav-icon-link" :class="{ 'is-tip-closed': isTipClosed }" href="https://app.notion.com/p/36f31ef0839480cb9cdfe98d976f5f5f?source=copy_link" target="_blank" rel="noopener noreferrer" @mouseenter="showTip" @focus="showTip">
+                                <span class="nav-icon is-notion" aria-hidden="true"></span>
+                                <span class="sr-only nav-tip">노션</span>
+                                <span class="sr-only">(새 창 열림)</span>
+                            </a>
                         </li>
                         <li class="nav-li contact">
-                            <button type="button" @click="$emit('open-contact')" class="nav-link">
-                                <span>연락</span>
+                            <button type="button" @click="$emit('open-contact')" class="nav-link nav-icon-link" :class="{ 'is-tip-closed': isTipClosed }" aria-haspopup="dialog" @mouseenter="showTip" @focus="showTip">
+                                <span class="nav-icon is-phone" aria-hidden="true"></span>
+                                <span class="sr-only nav-tip">연락</span>
                             </button>
                         </li>
                     </ul>
