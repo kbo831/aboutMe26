@@ -4,12 +4,14 @@ import useMarquee from "../../utils/useMarquee.js";
 import loadCss from "../../utils/loadCss.js";
 import ImagePopup from "../common/ImagePopup.js";
 import ToolsPopup from "../common/ToolsPopup.js";
+import SliderControls from "../common/SliderControls.js";
 
 export default {
   name: "PublishingSection", // 컴포넌트 이름
-  components: { "image-popup": ImagePopup, "tools-popup": ToolsPopup },
+  components: { "image-popup": ImagePopup, "tools-popup": ToolsPopup, "slider-controls": SliderControls },
   setup() {
-    const { box: mainBox, isStatic: mainStatic, isReady: mainReady, loop: mainLoop, trackStyle: mainStyle, count: mainCount, start: startMain, stop: stopMain } = useMarquee(publishingProjects);
+    // 팝업이 열려 있는 동안은 롤링 정지
+    const { box: mainBox, isStatic: mainStatic, isReady: mainReady, loop: mainLoop, count: mainCount, playing: mainPlaying, prev: mainPrev, next: mainNext, toggle: mainToggle, start: startMain, stop: stopMain } = useMarquee(publishingProjects, () => !!(popup.value || toolsPopup.value));
 
     // 열려 있는 팝업 { title, images } (없으면 null), 닫을 때 포커스를 돌려줄 썸네일
     const popup = ref(null);
@@ -55,7 +57,10 @@ export default {
       mainStatic,
       mainReady,
       mainLoop,
-      mainStyle,
+      mainPlaying,
+      mainPrev,
+      mainNext,
+      mainToggle,
       mainCount,
       popup,
       toolsPopup,
@@ -73,8 +78,9 @@ export default {
 
         <!-- 홈페이지 메인 퍼블리싱 : 시안 카드 가로 롤링 (hover 시 일시정지, 시안을 누르면 전체 이미지 팝업) -->
         <div class="pub-main" role="group" aria-label="홈페이지 메인 퍼블리싱">
-            <div class="pub-marquee" ref="mainBox" :class="{ 'is-static': mainStatic, 'is-ready': mainReady, 'is-paused': popup || toolsPopup }">
-                <ul class="pub-track" :style="mainStyle">
+            <slider-controls v-if="mainReady && !mainStatic" label="Publishing" controls="publishing-track" :playing="mainPlaying" @prev="mainPrev" @toggle="mainToggle" @next="mainNext"></slider-controls>
+            <div class="pub-marquee" ref="mainBox" :class="{ 'is-static': mainStatic }">
+                <ul class="pub-track" id="publishing-track">
                     <li class="pub-item pub-main-item" v-for="(item, index) in mainLoop" :key="item.id + '-' + index" :aria-hidden="index >= mainCount ? 'true' : null">
                         <article class="pub-card">
                             <h4 class="pub-card-title">{{ item.title }}</h4>

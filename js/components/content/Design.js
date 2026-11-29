@@ -3,12 +3,14 @@ import designList from "../../data/designList.js";
 import useMarquee from "../../utils/useMarquee.js";
 import loadCss from "../../utils/loadCss.js";
 import ImagePopup from "../common/ImagePopup.js";
+import SliderControls from "../common/SliderControls.js";
 
 export default {
   name: "DesignSection", // 컴포넌트 이름
-  components: { "image-popup": ImagePopup },
+  components: { "image-popup": ImagePopup, "slider-controls": SliderControls },
   setup() {
-    const { box, isStatic, isReady, loop, trackStyle, count, start, stop } = useMarquee(designList);
+    // 팝업이 열려 있는 동안은 롤링 정지
+    const { box, isStatic, isReady, loop, count, playing, prev, next, toggle, start, stop } = useMarquee(designList, () => !!popup.value);
 
     // 열려 있는 팝업 { title, images } (없으면 null), 닫을 때 포커스를 돌려줄 썸네일
     const popup = ref(null);
@@ -31,7 +33,7 @@ export default {
 
     onBeforeUnmount(stop);
 
-    return { box, isStatic, isReady, loop, trackStyle, count, popup, openPopup, closePopup };
+    return { box, isStatic, isReady, loop, count, playing, prev, next, toggle, popup, openPopup, closePopup };
   },
   //html 마크업
   template: `
@@ -40,8 +42,9 @@ export default {
 
         <!-- 카드뉴스, 브로슈어, 포스터 : 종류 뱃지가 붙은 가로 롤링 (hover 시 일시정지, 항목이 적으면 정지 상태로 가운데 정렬) -->
         <div class="design-wrap">
-            <div class="pub-marquee" ref="box" :class="{ 'is-static': isStatic, 'is-ready': isReady, 'is-paused': popup }">
-                <ul class="pub-track" :style="trackStyle">
+            <slider-controls v-if="isReady && !isStatic" label="Design" controls="design-track" :playing="playing" @prev="prev" @toggle="toggle" @next="next"></slider-controls>
+            <div class="pub-marquee" ref="box" :class="{ 'is-static': isStatic }">
+                <ul class="pub-track" id="design-track">
                     <li class="pub-item" v-for="(item, index) in loop" :key="item.id + '-' + index" :aria-hidden="index >= count ? 'true' : null">
                         <button type="button" class="design-thumb" :title="item.category + ' ' + item.title" :tabindex="index >= count ? -1 : null" aria-haspopup="dialog" @click="openPopup(item, $event)">
                             <img :src="item.thumb" :alt="index >= count ? '' : item.category + ' ' + item.title">
