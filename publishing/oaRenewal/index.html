@@ -5,8 +5,132 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>오아테크리뉴얼</title>
     <link rel="stylesheet" href="../common/css/reset.css">
-    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/oatech.css">
+    <link rel="stylesheet" href="./css/header.css">
+    <link rel="stylesheet" href="./css/footer.css">
+    <!-- 첫 화면이 깜빡이지 않도록 head에서 바로 실행한다 -->
+    <script src="./js/loading.js"></script>
 </head>
 <body>
+    <!-- ===== loading ===== -->
+    <!-- 이미지 파일이 없으면 onerror가 alt 글자로 바꿔 보여준다 -->
+    <div id="loading" class="loading">
+        <div class="loading-layer loading-base">
+            <span class="loading-logo"><img src="./images/logo-green.svg" alt="OAtech" onerror="this.replaceWith(this.alt)"></span>
+        </div>
+        <div class="loading-layer loading-fill" aria-hidden="true">
+            <span class="loading-logo"><img src="./images/logo-white.svg" alt="" onerror="this.replaceWith('OAtech')"></span>
+        </div>
+    </div>
+    <!-- ===== //loading ===== -->
+
+    <!-- ===== header ===== -->
+    <header class="header">
+        <a class="header-logo" href="#"><img src="./images/logo-green.svg" alt="OAtech" onerror="this.replaceWith(this.alt)"></a>
+        <nav class="gnb">
+            <ul class="gnb-list">
+                <li><a class="gnb-link is-current" href="#">회사소개</a></li>
+                <li><a class="gnb-link" href="#">운영현황</a></li>
+                <li><a class="gnb-link" href="#">파트너</a></li>
+                <li><a class="gnb-link" href="#">상담문의</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- ===== //header ===== -->
+
+    <!-- ===== main ===== -->
+    <main>
+        <!-- section1 : hero -->
+        <section id="section1" class="sec sec1" data-anchor="hero" aria-labelledby="section1-title">
+            <div class="section-inner">
+                <h1 id="section1-title" class="sr-only">국내 유일 최다 판매 채널 OA 통합 솔루션</h1>
+            </div>
+        </section>
+        <!-- //section1 -->
+
+        <!-- section2 : technology -->
+        <section id="section2" class="sec sec2" data-anchor="technology" aria-labelledby="section2-title">
+            <div class="section-inner">
+                <h2 id="section2-title" class="sec-title">TECHNOLOGY</h2>
+            </div>
+        </section>
+        <!-- //section2 -->
+
+        <!-- section3 : development -->
+        <section id="section3" class="sec sec3" data-anchor="development" aria-labelledby="section3-title">
+            <div class="section-inner">
+                <h2 id="section3-title" class="sec-title">DEVELOPMENT</h2>
+            </div>
+        </section>
+        <!-- //section3 -->
+
+        <!-- section4 : work-with -->
+        <section id="section4" class="sec sec4" data-anchor="work-with" aria-labelledby="section4-title">
+            <div class="section-inner">
+                <h2 id="section4-title" class="sec-title">WORK WITH</h2>
+            </div>
+        </section>
+        <!-- //section4 -->
+
+        <!-- section5 : news (자유 스크롤) -->
+        <section id="section5" class="sec sec5 sec-free" data-anchor="news" aria-labelledby="section5-title">
+            <div class="section-inner">
+                <h2 id="section5-title" class="sr-only">NEWS &amp; REVIEW</h2>
+            </div>
+        </section>
+        <!-- //section5 -->
+    </main>
+    <!-- ===== //main ===== -->
+
+    <!-- ===== footer ===== -->
+    <footer class="footer">
+        <div class="footer-body">
+            <a class="footer-privacy" href="#">개인정보처리방침</a>
+
+            <div class="footer-company">
+                <strong class="footer-company-name">오아테크(주)</strong>
+                <dl class="footer-biz">
+                    <dt>사업자등록번호</dt>
+                    <dd>830 - 87- 02453</dd>
+                </dl>
+            </div>
+
+            <dl class="footer-address">
+                <div class="footer-address-item">
+                    <dt>본사 주소</dt>
+                    <dd>대전 서구 문예로 11소천빌딩 2층 3호</dd>
+                </div>
+                <div class="footer-address-item">
+                    <dt>서울 사무실</dt>
+                    <dd>서울 강남구 테헤란로 83번길 1층</dd>
+                </div>
+            </dl>
+
+            <dl class="footer-contact">
+                <div class="footer-contact-item">
+                    <dt>EMAIL</dt>
+                    <dd><a href="mailto:info@oapms.com">info@oapms.com</a></dd>
+                </div>
+                <div class="footer-contact-item">
+                    <dt>TEL</dt>
+                    <dd><a href="tel:830-87-02453">830.87.02453</a></dd>
+                </div>
+                <div class="footer-contact-item">
+                    <dt>FAX</dt>
+                    <dd>0505.300.4702</dd>
+                </div>
+            </dl>
+
+            <p class="footer-copyright">Copyright 2024 OATECH.ALL RIGHTS RESERVED</p>
+        </div>
+
+        <span class="footer-logo"><img src="./images/logo-white.svg" alt="OAtech" onerror="this.replaceWith(this.alt)"></span>
+
+        <a class="btn-top" href="#section1">
+            <span class="btn-top-icon" aria-hidden="true"><img src="./images/ico-top.svg" alt="" onerror="this.replaceWith('↑')"></span>
+            <span class="sr-only">맨 위로 이동</span>
+        </a>
+    </footer>
+    <!-- ===== //footer ===== -->
 </body>
 </html>
