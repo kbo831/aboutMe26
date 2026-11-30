@@ -37,6 +37,10 @@ const App = {
             <header-section @open-contact="openContactModal"></header-section>
             <content-section></content-section>
             <footer-section></footer-section>
+            <!-- 오른쪽 하단 고정 버튼 : 프로그램가이드 새 창 열기 -->
+            <a class="guide-fix-btn" href="./programGuide/" target="_blank" rel="noopener noreferrer" aria-label="프로그램가이드 (새 창 열림)" title="프로그램가이드 (새 창 열림)">
+                <span class="nav-icon is-guide" aria-hidden="true"></span>
+            </a>
             <contact-modal-section 
             :show="showContactModal"
     @close="closeContactModal"></contact-modal-section>
