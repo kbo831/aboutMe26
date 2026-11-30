@@ -1,0 +1,182 @@
+/* ===== 공통 변수 ===== */
+:root {
+    /* 색상 (시안에서 추출) */
+    --color-main: #147f51;
+    --color-main-light: #cceeb1; /* 현재 메뉴 밑줄 */
+    --color-white: #fff;
+    --color-black: #000;
+    --color-footer-bg: #0e0e0e;
+
+    /* 크기 */
+    --header-height: 104px;
+    --footer-height: 521px;
+
+    /* 로딩 연출 시간 */
+    --load-in: 0.5s;
+    --load-fill: 1.2s;
+    --load-out: 0.5s;
+}
+
+/* ===== 기본 ===== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-snap-type: y mandatory;
+}
+
+body {
+    background-color: var(--color-white);
+    font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.4;
+    word-break: keep-all;
+}
+
+/* 화면에는 숨기고 스크린 리더에는 읽힌다 */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ===== 로딩 연출 ===== */
+/* js가 html에 is-loading을 붙였을 때만 보인다 (js가 없으면 바로 본문) */
+.loading {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000; /* header보다 위 */
+}
+
+.is-loading .loading {
+    display: block;
+    animation: loading-fade-out var(--load-out) linear calc(var(--load-in) + var(--load-fill)) forwards;
+}
+
+.is-loading body {
+    overflow: hidden;
+}
+
+.loading-layer {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 아래 레이어 : 흰 배경 + 초록 글자 */
+.loading-base {
+    background-color: var(--color-white);
+    color: var(--color-main);
+}
+
+/* 위 레이어 : 초록 배경 + 흰 글자 */
+.loading-fill {
+    background-color: var(--color-main);
+    color: var(--color-white);
+    clip-path: inset(100% 0 0 0);
+}
+
+/* 두 레이어의 로고는 크기와 위치가 같아야 한다 */
+.loading-logo {
+    width: 380px;
+    font-size: 114px;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+}
+
+.loading-logo img {
+    display: block;
+    width: 100%;
+}
+
+.is-loading .loading-base .loading-logo {
+    animation: loading-fade-in var(--load-in) ease both;
+}
+
+.is-loading .loading-fill {
+    animation: loading-fill-up var(--load-fill) ease-in-out var(--load-in) both;
+}
+
+@keyframes loading-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes loading-fill-up {
+    from { clip-path: inset(100% 0 0 0); }
+    to { clip-path: inset(0); }
+}
+
+@keyframes loading-fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .is-loading .loading {
+        display: none;
+    }
+
+    .is-loading body {
+        overflow: visible;
+    }
+}
+
+/* ===== 섹션 높이·스냅 ===== */
+.sec {
+    position: relative;
+    height: 100vh; /* dvh 미지원 브라우저용 */
+    height: 100dvh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+.section-inner {
+    height: 100%;
+    padding-top: var(--header-height); /* 고정 header에 가려지지 않게 */
+}
+
+/* section5 : 스냅 제외, 자유 스크롤 */
+.sec-free {
+    height: auto;
+    min-height: 1690px; /* 내용 작업 전 임시 높이 (시안 기준) */
+    scroll-snap-align: none;
+    scroll-snap-stop: normal;
+}
+
+/*
+ * mandatory 스냅은 항상 스냅 지점에 멈추므로, 위 설정만으로는 section4 아래로 내려갈 수 없다.
+ * section5 시작 ~ footer 끝을 덮는 투명한 스냅 영역을 둔다.
+ * 스냅 영역이 화면보다 크면 그 안에서는 자유롭게 스크롤된다.
+ */
+.sec-free::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: calc(100% + var(--footer-height));
+    scroll-snap-align: start;
+    pointer-events: none;
+}
+
+/* ===== 섹션 제목 ===== */
+.sec-title {
+    padding-top: 56px;
+    color: var(--color-black);
+    font-size: 64px;
+    font-weight: 700;
+    text-align: center;
+}

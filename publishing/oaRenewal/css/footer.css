@@ -1,0 +1,137 @@
+/* ===== footer ===== */
+.footer {
+    position: relative;
+    height: var(--footer-height); /* section5 스냅 영역 계산에도 쓴다 */
+    padding: 94px 0 74px 95px;
+    background-color: var(--color-footer-bg);
+    color: var(--color-white);
+    font-size: 23px;
+}
+
+.footer a {
+    color: var(--color-white);
+}
+
+.footer-privacy {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.footer-company {
+    display: flex;
+    align-items: center;
+    margin-top: 32px;
+}
+
+.footer-company-name {
+    margin-right: 22px;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.footer-biz,
+.footer-address-item,
+.footer-contact,
+.footer-contact-item {
+    display: flex;
+    align-items: center;
+}
+
+.footer-address {
+    margin-top: 28px;
+}
+
+.footer-address-item {
+    margin-top: 11px;
+}
+
+.footer-address-item:first-child {
+    margin-top: 0;
+}
+
+.footer-address-item dt {
+    width: 175px;
+}
+
+.footer-contact {
+    margin-top: 28px;
+}
+
+.footer-contact-item dt {
+    margin-right: 12px;
+}
+
+.footer-contact-item:first-child dt {
+    margin-right: 30px;
+}
+
+/* 세로 구분선 "|" */
+.footer-biz::before,
+.footer-biz dd::before,
+.footer-address-item dd::before,
+.footer-contact-item + .footer-contact-item::before {
+    content: "";
+    display: inline-block;
+    width: 1px;
+    height: 22px;
+    background-color: currentColor;
+    vertical-align: -4px;
+}
+
+.footer-biz::before {
+    margin-right: 22px;
+}
+
+.footer-biz dd::before {
+    margin: 0 17px 0 14px;
+}
+
+.footer-address-item dd::before {
+    margin-right: 17px;
+}
+
+.footer-contact-item + .footer-contact-item::before {
+    margin: 0 22px;
+}
+
+.footer-copyright {
+    margin-top: 35px;
+}
+
+/* 우측 : 흰색 로고 */
+.footer-logo {
+    position: absolute;
+    top: 305px;
+    right: 112px;
+    width: 507px;
+    font-size: 152px;
+    font-weight: 700;
+    line-height: 1;
+    text-align: right;
+}
+
+.footer-logo img {
+    display: block;
+    width: 100%;
+}
+
+/* 우측 : TOP 버튼 */
+.footer .btn-top {
+    position: absolute;
+    top: 42px;
+    right: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 126px;
+    height: 126px;
+    border-radius: 50%;
+    background-color: var(--color-main);
+    font-size: 56px;
+    line-height: 1;
+}
+
+.btn-top-icon img {
+    display: block;
+    width: 38px;
+}
