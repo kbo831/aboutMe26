@@ -24,7 +24,7 @@ export default [
     description: "오아테크 리뉴얼",
     designImage: encodeURI(`${BASE}/oaTech/오아테크시안_전체디자인시안.jpg`),
     versions: [
-      { label: "HTML", link: "" }, // TODO: 결과물 링크 (없으면 빈 문자열)
+      { label: "HTML", link: "./publishing/oaRenewal/index.html" },
       { label: "Vue", link: "" }, // TODO: 결과물 링크
     ],
   },
