@@ -1,0 +1,177 @@
+/* ==========================================================
+ * GNB 로고 (OAtech) : 호버 · 키보드 포커스 애니메이션
+ * ----------------------------------------------------------
+ * [튜닝 포인트]
+ *  크기        --logo-w              (이것 하나로 전체가 비례해서 바뀐다. px 같은 길이값)
+ *
+ *  1단계 O 진동
+ *    속도      --logo-shake-time
+ *    기울기    --logo-shake-tilt
+ *    이동량    --logo-shake-x
+ *
+ *  2단계 오른쪽 도미노 (A → t → e → c → h)
+ *    시작      --logo-right-start    (실제 시작 = 시작 + i * 시차, A는 i = 1)
+ *    시차      --logo-right-gap
+ *    속도      --logo-right-time
+ *    기울기    --logo-right-tilt
+ *
+ *  3·4단계 왼쪽 복귀 + 바운스 (h → c → e → t → A)
+ *    시작      --logo-left-start     (실제 시작 = 시작 + (5 - i) * 시차)
+ *    시차      --logo-left-gap
+ *    속도      --logo-left-time
+ *    기울기    --logo-left-tilt
+ *    바운스    --logo-bounce-y       (튀어 오르는 높이)
+ *    여운      --logo-rebound-y      (착지 후 출렁임, 0으로 두면 없어진다)
+ *
+ *  전체 길이 = left-start + 4 * left-gap + left-time = 1.2 + 0.4 + 0.8 = 2.4s
+ * ========================================================== */
+
+:root {
+    --logo-w: 215px;
+}
+
+.logo {
+    /* 시간 */
+    --logo-shake-time: 0.4s;
+    --logo-right-start: 0.25s;
+    --logo-right-gap: 0.1s;
+    --logo-right-time: 0.45s;
+    --logo-left-start: 1.2s;
+    --logo-left-gap: 0.1s;
+    --logo-left-time: 0.8s;
+
+    /* 기울기 */
+    --logo-shake-tilt: 3deg;
+    --logo-right-tilt: 7deg;
+    --logo-left-tilt: -8deg;
+
+    /* 이동량 : 폭 215px일 때의 px값을 로고 크기에 비례시킨다 */
+    --logo-shake-x: calc(var(--logo-w) * 2 / 215);
+    --logo-bounce-y: calc(var(--logo-w) * 14 / 215);
+    --logo-rebound-y: calc(var(--logo-w) * 2 / 215);
+
+    position: relative;
+    display: block;
+    flex-shrink: 0;
+    width: var(--logo-w);
+    aspect-ratio: 215 / 70; /* 글자 위아래 여백은 바운스 공간 */
+}
+
+/* ===== 글자 배치 =====
+ * 좌표 단위는 SVG 원본 크기. img/gnb_OAtech_logo.png와 겹쳐서 맞춘 값이다.
+ *  글자 전체          : 1028 x 218
+ *  컨테이너 높이      : 1028 * 70 / 215 = 334.7
+ *  위 여백(세로 중앙) : (334.7 - 218) / 2 = 58.35
+ *  --x, --y : 글자 위치 / --gw, --gh : 글자 SVG 크기
+ */
+.logo-letter {
+    position: absolute;
+    left: calc(var(--x) / 1028 * 100%);
+    top: calc((58.35 + var(--y)) / 334.7 * 100%);
+    width: calc(var(--gw) / 1028 * 100%);
+    height: calc(var(--gh) / 334.7 * 100%);
+    transform-origin: left bottom; /* 2단계 축 */
+}
+
+.logo-letter-o { --x: 0;     --y: 0;    --gw: 199; --gh: 218; transform-origin: center bottom; }
+.logo-letter-a { --x: 207.8; --y: 3.3;  --gw: 204; --gh: 213; }
+.logo-letter-t { --x: 414.4; --y: 17.6; --gw: 98;  --gh: 200; }
+.logo-letter-e { --x: 530.8; --y: 53.3; --gw: 152; --gh: 165; }
+.logo-letter-c { --x: 704.7; --y: 53.3; --gw: 149; --gh: 165; }
+.logo-letter-h { --x: 881.4; --y: 3.3;  --gw: 147; --gh: 213; }
+
+.logo-inner {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-origin: right bottom; /* 3·4단계 축 */
+}
+
+.logo-inner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* ===== 색상 전환 : 기본 흰색, .logo--green이면 초록 ===== */
+.logo-inner .logo-img-green,
+.logo--green .logo-img-white {
+    display: none;
+}
+
+.logo--green .logo-img-green {
+    display: block;
+}
+
+/* ===== 재생 (호버와 키보드 포커스 동일) ===== */
+/* 1단계 */
+.logo:hover .logo-letter-o,
+.logo:focus-visible .logo-letter-o {
+    animation: logo-shake var(--logo-shake-time) ease-in-out both;
+}
+
+/* 2단계 : i가 클수록 늦게 */
+.logo:hover .logo-letter:not(.logo-letter-o),
+.logo:focus-visible .logo-letter:not(.logo-letter-o) {
+    animation: logo-lean-right var(--logo-right-time) cubic-bezier(0.45, 0, 0.35, 1)
+        calc(var(--logo-right-start) + var(--i) * var(--logo-right-gap)) both;
+}
+
+/* 3·4단계 : h(i = 5)부터 */
+.logo:hover .logo-letter:not(.logo-letter-o) .logo-inner,
+.logo:focus-visible .logo-letter:not(.logo-letter-o) .logo-inner {
+    animation: logo-return-bounce var(--logo-left-time) linear
+        calc(var(--logo-left-start) + (5 - var(--i)) * var(--logo-left-gap)) both;
+}
+
+@keyframes logo-shake {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    15% { transform: translateX(calc(var(--logo-shake-x) * -1)) rotate(calc(var(--logo-shake-tilt) * -1)); }
+    35% { transform: translateX(var(--logo-shake-x)) rotate(var(--logo-shake-tilt)); }
+    55% { transform: translateX(calc(var(--logo-shake-x) * -1)) rotate(calc(var(--logo-shake-tilt) * -1)); }
+    75% { transform: translateX(var(--logo-shake-x)) rotate(var(--logo-shake-tilt)); }
+}
+
+@keyframes logo-lean-right {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(var(--logo-right-tilt)); }
+}
+
+/* 구간마다 이징이 달라서 keyframe 안에서 지정한다 */
+@keyframes logo-return-bounce {
+    /* 왼쪽으로 기울기 */
+    0% {
+        transform: translateY(0) rotate(0deg);
+        animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+    }
+    /* 옆 글자에 닿고, 튀어 오르기 */
+    30% {
+        transform: translateY(0) rotate(var(--logo-left-tilt));
+        animation-timing-function: cubic-bezier(0.3, 0.6, 0.4, 1);
+    }
+    /* 꼭대기 → 떨어지기 */
+    58% {
+        transform: translateY(calc(var(--logo-bounce-y) * -1)) rotate(calc(var(--logo-left-tilt) * 0.25));
+        animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.5);
+    }
+    /* 착지 */
+    80% {
+        transform: translateY(0) rotate(0deg);
+        animation-timing-function: ease-out;
+    }
+    /* 여운 */
+    90% {
+        transform: translateY(calc(var(--logo-rebound-y) * -1)) rotate(0deg);
+        animation-timing-function: ease-in;
+    }
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .logo .logo-letter,
+    .logo .logo-letter .logo-inner {
+        animation: none !important;
+    }
+}
