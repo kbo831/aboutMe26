@@ -11,10 +11,25 @@
     --header-height: 104px;
     --footer-height: 521px;
 
+    --color-main-wave: #8fc9a9; /* 로딩 뒤 물결 */
+
     /* 로딩 연출 시간 */
     --load-in: 0.5s;
-    --load-fill: 1.2s;
+    --load-fill: 1.6s;
     --load-out: 0.5s;
+}
+
+/* 물결 위치. 가로(흐름)와 세로(차오름)에 서로 다른 이징을 주려고 등록한다 */
+@property --wave-x {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+@property --wave-y {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
 }
 
 /* ===== 기본 ===== */
@@ -84,7 +99,47 @@ body {
 .loading-fill {
     background-color: var(--color-main);
     color: var(--color-white);
-    clip-path: inset(100% 0 0 0);
+}
+
+/*
+ * 이중 물결 : 레이어를 마스크로 잘라 아래에서부터 드러낸다.
+ *  마스크 1 = 물결 모양 띠 (가로로 반복)
+ *  마스크 2 = 띠 아래를 채우는 사각형
+ * [튜닝] --wave-width  물결 한 개의 폭 (클수록 완만)
+ *        --wave-height 물결 띠 높이   (클수록 파도가 크다)
+ *        --wave-travel 차오르는 동안 옆으로 흐르는 거리 (부호 = 방향)
+ */
+.loading-fill,
+.loading-wave-back {
+    --wave-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M0 10C33 0 67 0 100 10S167 20 200 10V20H0Z'/%3E%3C/svg%3E");
+    --wave-solid: linear-gradient(#000, #000);
+    --wave-y: 100vh; /* 시작 : 화면 아래에 숨김 */
+    -webkit-mask-image: var(--wave-shape), var(--wave-solid);
+    mask-image: var(--wave-shape), var(--wave-solid);
+    -webkit-mask-repeat: repeat-x, no-repeat;
+    mask-repeat: repeat-x, no-repeat;
+    -webkit-mask-size: var(--wave-width) var(--wave-height), 100% calc(100% + 2px);
+    mask-size: var(--wave-width) var(--wave-height), 100% calc(100% + 2px);
+    /* 사각형은 띠와 1px 겹쳐서 틈이 보이지 않게 한다 */
+    -webkit-mask-position:
+        var(--wave-x) var(--wave-y),
+        0 calc(var(--wave-y) + var(--wave-height) - 1px);
+    mask-position:
+        var(--wave-x) var(--wave-y),
+        0 calc(var(--wave-y) + var(--wave-height) - 1px);
+}
+
+.loading-fill {
+    --wave-width: 960px;
+    --wave-height: 110px;
+    --wave-travel: -1440px;
+}
+
+.loading-wave-back {
+    --wave-width: 760px;
+    --wave-height: 130px;
+    --wave-travel: 1300px;
+    background-color: var(--color-main-wave);
 }
 
 /* 두 레이어의 로고는 크기와 위치가 같아야 한다 */
@@ -106,7 +161,16 @@ body {
 }
 
 .is-loading .loading-fill {
-    animation: loading-fill-up var(--load-fill) ease-in-out var(--load-in) both;
+    animation:
+        loading-wave-rise var(--load-fill) ease-in-out var(--load-in) both,
+        loading-wave-flow var(--load-fill) linear var(--load-in) both;
+}
+
+/* 뒤 물결은 조금 먼저 올라가서 앞 물결 위로 비친다 */
+.is-loading .loading-wave-back {
+    animation:
+        loading-wave-rise calc(var(--load-fill) * 0.89) ease-in-out var(--load-in) both,
+        loading-wave-flow var(--load-fill) linear var(--load-in) both;
 }
 
 @keyframes loading-fade-in {
@@ -114,9 +178,15 @@ body {
     to { opacity: 1; }
 }
 
-@keyframes loading-fill-up {
-    from { clip-path: inset(100% 0 0 0); }
-    to { clip-path: inset(0); }
+/* 끝 : 물결 띠가 화면 위로 완전히 빠져나가 전체가 채워진다 */
+@keyframes loading-wave-rise {
+    from { --wave-y: 100vh; }
+    to { --wave-y: calc(-1 * var(--wave-height)); }
+}
+
+@keyframes loading-wave-flow {
+    from { --wave-x: 0px; }
+    to { --wave-x: var(--wave-travel); }
 }
 
 @keyframes loading-fade-out {
