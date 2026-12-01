@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="../common/css/reset.css">
     <link rel="stylesheet" href="./css/oatech.css">
     <link rel="stylesheet" href="./css/header.css">
+    <link rel="stylesheet" href="./css/logo.css">
     <link rel="stylesheet" href="./css/footer.css">
     <!-- 첫 화면이 깜빡이지 않도록 head에서 바로 실행한다 -->
     <script src="./js/loading.js"></script>
@@ -26,7 +27,32 @@
 
     <!-- ===== header ===== -->
     <header class="header">
-        <a class="header-logo" href="#"><img src="./images/logo-green.svg" alt="OAtech" onerror="this.replaceWith(this.alt)"></a>
+        <a class="logo logo--green" href="#" aria-label="OAtech">
+            <span class="logo-letter logo-letter-o" style="--i: 0"><span class="logo-inner">
+                <img class="logo-img-white" src="./img/logo/O.svg" alt="" aria-hidden="true">
+                <img class="logo-img-green" src="./img/logo/O_green.svg" alt="" aria-hidden="true">
+            </span></span>
+            <span class="logo-letter logo-letter-a" style="--i: 1"><span class="logo-inner">
+                <img class="logo-img-white" src="./img/logo/A.svg" alt="" aria-hidden="true">
+                <img class="logo-img-green" src="./img/logo/A_green.svg" alt="" aria-hidden="true">
+            </span></span>
+            <span class="logo-letter logo-letter-t" style="--i: 2"><span class="logo-inner">
+                <img class="logo-img-white" src="./img/logo/t.svg" alt="" aria-hidden="true">
+                <img class="logo-img-green" src="./img/logo/t_green.svg" alt="" aria-hidden="true">
+            </span></span>
+            <span class="logo-letter logo-letter-e" style="--i: 3"><span class="logo-inner">
+                <img class="logo-img-white" src="./img/logo/e.svg" alt="" aria-hidden="true">
+                <img class="logo-img-green" src="./img/logo/e_green.svg" alt="" aria-hidden="true">
+            </span></span>
+            <span class="logo-letter logo-letter-c" style="--i: 4"><span class="logo-inner">
+                <img class="logo-img-white" src="./img/logo/c.svg" alt="" aria-hidden="true">
+                <img class="logo-img-green" src="./img/logo/c_green.svg" alt="" aria-hidden="true">
+            </span></span>
+            <span class="logo-letter logo-letter-h" style="--i: 5"><span class="logo-inner">
+                <img class="logo-img-white" src="./img/logo/h.svg" alt="" aria-hidden="true">
+                <img class="logo-img-green" src="./img/logo/h_green.svg" alt="" aria-hidden="true">
+            </span></span>
+        </a>
         <nav class="gnb">
             <ul class="gnb-list">
                 <li><a class="gnb-link is-current" href="#">회사소개</a></li>

@@ -12,18 +12,9 @@
     background-color: var(--color-white);
 }
 
-.header-logo {
-    width: 173px;
-    margin-right: 164px;
-    color: var(--color-main);
-    font-size: 50px;
-    font-weight: 700;
-    line-height: 1;
-}
-
-.header-logo img {
-    display: block;
-    width: 100%;
+/* 로고 모양·애니메이션은 logo.css, 여기서는 위치만 */
+.header .logo {
+    margin-right: 122px; /* 메뉴 시작 위치를 시안(429px)에 맞춘다 */
 }
 
 .gnb-list {
