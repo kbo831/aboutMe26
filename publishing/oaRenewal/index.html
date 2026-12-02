@@ -5,24 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>오아테크리뉴얼</title>
     <link rel="stylesheet" href="../common/css/reset.css">
+    <link rel="stylesheet" href="../common/font/pretendard.css">
     <link rel="stylesheet" href="./css/oatech.css">
     <link rel="stylesheet" href="./css/header.css">
     <link rel="stylesheet" href="./css/logo.css">
+    <link rel="stylesheet" href="./css/hero.css">
     <link rel="stylesheet" href="./css/footer.css">
     <!-- 첫 화면이 깜빡이지 않도록 head에서 바로 실행한다 -->
     <script src="./js/loading.js"></script>
 </head>
 <body>
     <!-- ===== loading ===== -->
-    <!-- 이미지 파일이 없으면 onerror가 alt 글자로 바꿔 보여준다 -->
+    <!-- 로고 : img/logo의 글자 SVG를 원본 간격대로 합친 파일 -->
     <div id="loading" class="loading">
         <div class="loading-layer loading-base">
-            <span class="loading-logo"><img src="./images/logo-green.svg" alt="OAtech" onerror="this.replaceWith(this.alt)"></span>
+            <span class="loading-logo"><img src="./img/logo/OAtech_green.svg" alt="OAtech"></span>
         </div>
         <!-- 뒤 물결 (연한 초록) -->
         <div class="loading-layer loading-wave-back" aria-hidden="true"></div>
         <div class="loading-layer loading-fill" aria-hidden="true">
-            <span class="loading-logo"><img src="./images/logo-white.svg" alt="" onerror="this.replaceWith('OAtech')"></span>
+            <span class="loading-logo"><img src="./img/logo/OAtech.svg" alt=""></span>
         </div>
     </div>
     <!-- ===== //loading ===== -->
@@ -71,7 +73,17 @@
         <!-- section1 : hero -->
         <section id="section1" class="sec sec1" data-anchor="hero" aria-labelledby="section1-title">
             <div class="section-inner">
-                <h1 id="section1-title" class="sr-only">국내 유일 최다 판매 채널 OA 통합 솔루션</h1>
+                <!-- 읽는 순서는 문장 그대로, 화면 배치는 hero.css -->
+                <h1 id="section1-title" class="hero-title">
+                    <span class="hero-sub">국내 유일 최다 판매 채널</span>
+                    <span class="hero-oa">OA</span>
+                    <span class="hero-main">통합 솔루션</span>
+                </h1>
+                <ul class="hero-features">
+                    <li class="hero-feature hero-feature-support">365일<br>AS 지원</li>
+                    <li class="hero-feature hero-feature-consulting">위탁<br>컨설팅</li>
+                    <li class="hero-feature hero-feature-custom">맞춤형<br>기능</li>
+                </ul>
             </div>
         </section>
         <!-- //section1 -->
