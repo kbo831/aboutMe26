@@ -2,6 +2,7 @@
 .footer {
     position: relative;
     height: var(--footer-height); /* section5 스냅 영역 계산에도 쓴다 */
+    overflow: hidden; /* 모바일 작업 전 : 넘치는 내용이 페이지 폭을 늘리지 않게 */
     padding: 94px 0 74px 95px;
     background-color: var(--color-footer-bg);
     color: var(--color-white);
