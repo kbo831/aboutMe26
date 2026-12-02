@@ -1,4 +1,9 @@
 /* ===== header ===== */
+/*
+ * 크기 단위 : clamp(최소, 화면 폭 비례, 시안값)
+ *  - 1920px 화면에서 시안 크기가 되고, 화면이 좁아지면 비례해서 줄어든다.
+ *  - 768px 미만은 아래 모바일 규칙 (로고 / 메뉴 두 줄)
+ */
 .header {
     position: fixed;
     top: 0;
@@ -6,39 +11,79 @@
     z-index: 100;
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
     width: 100%;
     height: var(--header-height);
-    padding-left: 92px;
+    padding: 0 clamp(1rem, 5.94vw, 7.125rem) 0 var(--page-side); /* 오른쪽 114px */
     background-color: var(--color-white);
 }
 
-/* 로고 모양·애니메이션은 logo.css, 여기서는 위치만 */
+/* 로고 모양·애니메이션은 logo.css, 여기서는 크기만 */
 .header .logo {
-    margin-right: 122px; /* 메뉴 시작 위치를 시안(429px)에 맞춘다 */
+    --logo-w: clamp(7.5rem, 11.2vw, 13.4375rem); /* 120px ~ 215px */
 }
 
 .gnb-list {
     display: flex;
-    gap: 120px;
+    gap: clamp(1.5rem, 6.56vw, 7.875rem); /* 시안 126px */
 }
 
 .gnb-link {
     position: relative;
-    z-index: 0;
     color: var(--color-black);
-    font-size: 31px;
+    /*
+     * 글자 크기 : 375px 화면 15px → 1920px 화면 35px
+     * rem을 섞어서 브라우저 글자 크기 설정도 반영된다.
+     */
+    font-size: clamp(0.9375rem, 0.634rem + 1.295vw, 2.1875rem);
     font-weight: 700;
+    line-height: 1.4;
     white-space: nowrap;
 }
 
-/* 현재 메뉴 밑줄 (글자 뒤에 깔린다) */
+/* 현재 메뉴 : 글자 오른쪽 위 초록 점 (크기는 글자에 비례) */
 .gnb-link.is-current::after {
     content: "";
     position: absolute;
-    left: 0;
-    right: -16px;
-    bottom: 3px;
-    z-index: -1;
-    height: 12px;
-    background-color: var(--color-main-light);
+    top: 0;
+    left: calc(100% + 0.03em);
+    width: 0.37em;
+    height: 0.37em;
+    border-radius: 50%;
+    background-color: var(--color-main);
+}
+
+/* ===== 모바일 : 로고 아래에 메뉴 ===== */
+@media (max-width: 767px) {
+    .header {
+        flex-direction: column;
+        justify-content: center;
+        gap: 0;
+        padding: 0 var(--page-side);
+    }
+
+    .header .logo {
+        --logo-w: 8.75rem; /* 140px */
+        align-self: flex-start;
+    }
+
+    .gnb {
+        width: 100%;
+    }
+
+    .gnb-list {
+        justify-content: space-between;
+        gap: 0.5rem;
+    }
+
+    .gnb-link {
+        display: block;
+        padding: 0.625rem 0.25rem; /* 손가락으로 누를 높이 확보 */
+    }
+
+    .gnb-link.is-current::after {
+        top: 0.5rem;
+        left: calc(100% - 0.25rem);
+    }
 }

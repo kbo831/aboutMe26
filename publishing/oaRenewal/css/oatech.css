@@ -7,8 +7,11 @@
     --color-black: #000;
     --color-footer-bg: #0e0e0e;
 
+    --color-mint: #55d19b; /* hero의 OA */
+
     /* 크기 */
-    --header-height: 104px;
+    --header-height: clamp(4rem, 5.42vw, 6.5rem); /* 64px ~ 104px */
+    --page-side: clamp(1rem, 4.8vw, 5.75rem); /* 좌우 기준 여백, 시안 92px */
     --footer-height: 521px;
 
     --color-main-wave: #8fc9a9; /* 로딩 뒤 물결 */
@@ -30,6 +33,12 @@
     syntax: "<length>";
     inherits: false;
     initial-value: 0px;
+}
+
+@media (max-width: 767px) {
+    :root {
+        --header-height: 6rem; /* 로고 + 메뉴 두 줄 */
+    }
 }
 
 /* ===== 기본 ===== */
@@ -144,8 +153,8 @@ body {
 
 /* 두 레이어의 로고는 크기와 위치가 같아야 한다 */
 .loading-logo {
-    width: 380px;
-    font-size: 114px;
+    width: min(380px, 70vw);
+    font-size: min(114px, 21vw);
     font-weight: 700;
     line-height: 1;
     text-align: center;
@@ -246,7 +255,7 @@ body {
 .sec-title {
     padding-top: 56px;
     color: var(--color-black);
-    font-size: 64px;
+    font-size: clamp(2rem, 3.34vw, 4rem); /* 32px ~ 64px */
     font-weight: 700;
     text-align: center;
 }

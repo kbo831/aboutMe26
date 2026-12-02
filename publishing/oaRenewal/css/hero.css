@@ -1,0 +1,110 @@
+/* ===== section1 : hero ===== */
+/*
+ * --u : 시안(1920 x 1080)의 1px에 해당하는 길이.
+ *       아래 크기는 모두 "시안 px * --u"라서 비율이 유지된다.
+ *       PC·태블릿은 화면 폭과 높이 중 작은 쪽을 따르고 0.6px ~ 1px로 제한한다.
+ */
+.sec1 {
+    --u: clamp(0.6px, min(0.0521vw, 0.0926vh), 1px);
+
+    color: var(--color-white);
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.1)), /* 시안 밝기 */
+        url("../img/mainvs01.jpg") 65% center / cover no-repeat,
+        #1c1512;
+}
+
+.sec1 .section-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: calc(var(--header-height) + var(--u) * 45) var(--page-side) 0;
+}
+
+/* ===== 제목 : OA + 두 줄 ===== */
+.hero-title {
+    position: relative;
+    width: calc(var(--u) * 659);
+    height: calc(var(--u) * 158);
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+/* 회색 띠 : OA 위, 한글 아래에 깔린다 */
+.hero-title::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: 1;
+    width: 100%;
+    height: calc(var(--u) * 69);
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.hero-title span {
+    position: absolute;
+}
+
+.hero-title .hero-oa {
+    top: calc(var(--u) * -8);
+    left: calc(var(--u) * 33);
+    color: var(--color-mint);
+    font-size: calc(var(--u) * 152);
+    letter-spacing: -0.01em;
+}
+
+.hero-title .hero-sub {
+    z-index: 2;
+    top: calc(var(--u) * 18);
+    left: calc(var(--u) * 275);
+    font-size: calc(var(--u) * 31.5);
+}
+
+.hero-title .hero-main {
+    z-index: 2;
+    top: calc(var(--u) * 57);
+    left: calc(var(--u) * 268);
+    font-size: calc(var(--u) * 66);
+}
+
+/* ===== 특징 카드 3개 ===== */
+.hero-features {
+    display: flex;
+    gap: calc(var(--u) * 29);
+    margin-top: calc(var(--u) * 31);
+}
+
+.hero-feature {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--u) * 200);
+    aspect-ratio: 1;
+    border-radius: calc(var(--u) * 30);
+    font-size: calc(var(--u) * 30);
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.hero-feature-support { background-color: #e5a244; }
+.hero-feature-consulting { background-color: #df7779; }
+.hero-feature-custom { background-color: #6071d8; }
+
+/* ===== 모바일 · 세로 태블릿 : 화면 폭에 맞추고, 손 사진이 보이도록 아래에 배치 ===== */
+@media (max-width: 767px), (max-width: 1199px) and (orientation: portrait) {
+    .sec1 {
+        --u: min(0.65px, calc((100vw - 2 * var(--page-side)) / 659));
+
+        background-position: center, 66% center, center;
+    }
+
+    .sec1 .section-inner {
+        align-items: center;
+        justify-content: flex-end;
+        padding-bottom: clamp(2rem, 9vh, 5rem);
+    }
+}
