@@ -9,10 +9,23 @@
     const count = slider.querySelector(".work-with-count");
     const status = slider.querySelector(".work-with-status");
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    // PC의 네 칸을 채우고 마지막 카드에서 처음 카드로 부드럽게 넘긴다.
+    const loopCards = cards.slice(0, 4).map((card) => {
+        const clone = card.cloneNode(true);
+        clone.inert = true;
+        clone.setAttribute("aria-hidden", "true");
+        return clone;
+    });
+    track.append(...loopCards);
+    const visualCards = [...cards, ...loopCards];
+
     let current = 0;
     let timer;
     let scrollTimer;
     let destination = null;
+    let playing = !motion.matches;
+    let visible = false;
+    let hovered = false;
 
     function cardLeft(card) {
         return card.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
@@ -35,11 +48,19 @@
         if (announce) status.textContent = `${current + 1} / ${cards.length} · ${cards[current].querySelector("h3").textContent}`;
     }
 
+    function jumpToCurrent() {
+        destination = current;
+        track.scrollTo({ left: cardLeft(cards[current]), behavior: "instant" });
+    }
+
     function moveTo(index, announce = true, immediate = false) {
+        const forwardWrap = index === cards.length && !immediate && !motion.matches;
         setCurrent((index + cards.length) % cards.length, announce);
-        const left = cardLeft(cards[current]);
-        const max = track.scrollWidth - track.clientWidth;
-        const target = Math.min(left, max);
+        const visualIndex = forwardWrap ? cards.length : current;
+        const target = cardLeft(visualCards[visualIndex]);
+
+        if (forwardWrap) loopCards[0].classList.add("is-loop-current");
+        else loopCards[0].classList.remove("is-loop-current");
 
         if (Math.abs(target - track.scrollLeft) < 2) {
             destination = null;
@@ -47,15 +68,23 @@
             return;
         }
 
-        destination = target;
-        track.scrollTo({ left: target, behavior: immediate || motion.matches ? "instant" : "smooth" });
+        destination = visualIndex;
+        const backwardWrap = index < 0;
+        track.scrollTo({ left: target, behavior: immediate || backwardWrap || motion.matches ? "instant" : "smooth" });
     }
 
-    function setPlaying(playing) {
+    function syncTimer() {
         window.clearInterval(timer);
-        timer = playing ? window.setInterval(() => moveTo(current + 1, false), 4500) : undefined;
+        if (playing && visible && !hovered && !document.hidden) {
+            timer = window.setInterval(() => moveTo(current + 1, false), 4500);
+        }
+    }
+
+    function setPlaying(value) {
+        playing = value;
         play.classList.toggle("is-playing", playing);
         play.setAttribute("aria-label", playing ? "자동 재생 일시정지" : "자동 재생");
+        syncTimer();
     }
 
     function interrupt() {
@@ -66,14 +95,22 @@
     track.addEventListener("scroll", () => {
         window.clearTimeout(scrollTimer);
         scrollTimer = window.setTimeout(() => {
-            if (destination === null) {
-                const closest = cards.reduce((best, card, index) => {
+            let visualIndex = destination;
+            if (visualIndex === null) {
+                const closest = visualCards.reduce((best, card, index) => {
                     const difference = Math.abs(cardLeft(card) - track.scrollLeft);
                     return difference < best.difference ? { index, difference } : best;
                 }, { index: current, difference: Infinity });
-                if (closest.index !== current) setCurrent(closest.index, true);
+                visualIndex = closest.index;
+                const index = visualIndex % cards.length;
+                if (index !== current) setCurrent(index, true);
             }
-            destination = null;
+            if (visualIndex >= cards.length) {
+                loopCards[0].classList.remove("is-loop-current");
+                jumpToCurrent();
+            } else {
+                destination = null;
+            }
             updateTabStops();
         }, 160);
     }, { passive: true });
@@ -82,8 +119,18 @@
     track.addEventListener("wheel", (event) => {
         if (event.deltaX || event.shiftKey) interrupt();
     }, { passive: true });
-    slider.addEventListener("pointerenter", () => setPlaying(false));
-    slider.addEventListener("focusin", () => setPlaying(false));
+    track.addEventListener("pointerenter", (event) => {
+        if (event.pointerType !== "mouse") return;
+        hovered = true;
+        syncTimer();
+    });
+    track.addEventListener("pointerleave", () => {
+        hovered = false;
+        syncTimer();
+    });
+    slider.addEventListener("focusin", (event) => {
+        if (event.target.matches(":focus-visible")) setPlaying(false);
+    });
     slider.addEventListener("keydown", (event) => {
         if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
         event.preventDefault();
@@ -101,15 +148,18 @@
         setPlaying(false);
         moveTo(current + 1);
     });
-    play.addEventListener("click", () => setPlaying(!play.classList.contains("is-playing")));
-    document.addEventListener("visibilitychange", () => {
-        if (document.hidden) setPlaying(false);
-    });
+    play.addEventListener("click", () => setPlaying(!playing));
+    document.addEventListener("visibilitychange", syncTimer);
     motion.addEventListener("change", () => setPlaying(false));
     new ResizeObserver(() => moveTo(current, false, true)).observe(track);
+    new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        syncTimer();
+    }, { threshold: 0.2 }).observe(slider);
 
     controls.hidden = false;
     slider.classList.add("is-ready");
     setCurrent(0, false);
     updateTabStops();
+    setPlaying(playing);
 })();
