@@ -258,7 +258,7 @@
 
 @media (max-width: 1023px) {
     .solutions-card {
-        aspect-ratio: 6 / 5;
+        aspect-ratio: 2 / 1;
     }
 }
 
