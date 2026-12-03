@@ -5,7 +5,7 @@
 }
 
 .work-with-inner {
-    --work-with-lift: clamp(1.125rem, 3.6vw, 4rem);
+    --work-with-card-rest-height: 76%;
     --work-with-gap: clamp(0.75rem, 1.5vw, 1.875rem);
     --work-with-ease: cubic-bezier(0.22, 1, 0.36, 1);
     width: 100%;
@@ -188,29 +188,35 @@
 
 .work-with-card {
     position: relative;
+    min-width: 0;
+    aspect-ratio: 4 / 5;
+    scroll-snap-align: start;
+}
+
+.work-with-card-surface {
+    position: absolute;
+    inset: auto 0 0;
     isolation: isolate;
     display: flex;
     flex-direction: column;
     justify-content: end;
-    min-width: 0;
-    aspect-ratio: 4 / 5;
+    height: 100%;
     overflow: hidden;
     border-radius: clamp(0.625rem, 1vw, 1.25rem);
     padding: clamp(0.875rem, 1.5vw, 1.75rem);
     color: var(--color-white);
     background: #163b31;
-    scroll-snap-align: start;
 }
 
-.work-with-card img,
-.work-with-card::after {
+.work-with-card-surface img,
+.work-with-card-surface::after {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
 }
 
-.work-with-card img {
+.work-with-card-surface img {
     z-index: -2;
     object-fit: cover;
 }
@@ -219,7 +225,7 @@
     object-position: 40% center;
 }
 
-.work-with-card::after {
+.work-with-card-surface::after {
     z-index: -1;
     background: linear-gradient(transparent 45%, rgb(0 0 0 / 78%));
     content: "";
@@ -236,14 +242,17 @@
     font-size: 1rem;
 }
 
-.work-with-control:focus-visible,
-.work-with-card:focus-visible {
+.work-with-control:focus-visible {
     outline: 3px solid var(--color-main);
     outline-offset: 2px;
 }
 
 .work-with-card:focus-visible {
-    outline-color: var(--color-white);
+    outline: none;
+}
+
+.work-with-card:focus-visible .work-with-card-surface {
+    outline: 3px solid var(--color-white);
     outline-offset: -6px;
 }
 
@@ -259,27 +268,36 @@
 
     .work-with-slides {
         grid-auto-columns: calc((100% - var(--work-with-gap)) / 2);
-        padding-top: var(--work-with-lift);
     }
 
-    .work-with-card {
-        transition: transform 280ms var(--work-with-ease);
+    .work-with-slider.is-ready .work-with-card-surface {
+        height: var(--work-with-card-rest-height);
+        transition: height 320ms var(--work-with-ease);
     }
 
-    .work-with-slides:not(:has(.work-with-card:focus-visible)) .work-with-card[aria-current="true"],
-    .work-with-slides:not(:has(.work-with-card:focus-visible)) .work-with-card.is-loop-current,
-    .work-with-card:focus-visible {
-        transform: translateY(calc(-1 * var(--work-with-lift)));
+    .work-with-slider.is-ready .work-with-card:is([aria-current="true"], .is-loop-current, :focus-visible) .work-with-card-surface {
+        height: 100%;
     }
 }
 
 @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
-    .work-with-slides:not(:has(.work-with-card:focus-visible)):has(.work-with-card:hover) .work-with-card:is([aria-current="true"], .is-loop-current):not(:hover) {
-        transform: none;
+    .work-with-slider.is-ready .work-with-card-surface:hover {
+        height: 100%;
     }
 
-    .work-with-slides:not(:has(.work-with-card:focus-visible)) .work-with-card:hover {
-        transform: translateY(calc(-1 * var(--work-with-lift)));
+    .work-with-slider.is-ready .work-with-card-surface:not(:hover)::after,
+    .work-with-slider.is-ready .work-with-card-surface:not(:hover) > :is(h3, p) {
+        opacity: 0;
+    }
+
+    .work-with-slider.is-ready .work-with-card-surface::after,
+    .work-with-slider.is-ready .work-with-card-surface > :is(h3, p) {
+        transition: opacity 220ms ease;
+    }
+
+    .work-with-slider.is-ready .work-with-card:is([aria-current="true"], .is-loop-current, :focus-visible) .work-with-card-surface::after,
+    .work-with-slider.is-ready .work-with-card:is([aria-current="true"], .is-loop-current, :focus-visible) .work-with-card-surface > :is(h3, p) {
+        opacity: 1;
     }
 }
 
@@ -287,14 +305,19 @@
     .work-with-slides {
         grid-auto-columns: calc((100% - 3 * var(--work-with-gap)) / 4);
     }
+
+    .work-with-slider.is-ready .work-with-card {
+        scroll-snap-align: center;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .work-with-card,
+    .work-with-slider.is-ready .work-with-card-surface,
+    .work-with-slider.is-ready .work-with-card-surface::after,
+    .work-with-slider.is-ready .work-with-card-surface > :is(h3, p),
     .work-with-blob,
     .work-with-shape {
         transition: none;
-        transform: none !important;
         animation: none !important;
     }
 }

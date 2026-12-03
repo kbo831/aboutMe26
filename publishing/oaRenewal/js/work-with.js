@@ -9,15 +9,23 @@
     const count = slider.querySelector(".work-with-count");
     const status = slider.querySelector(".work-with-status");
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    // PC의 네 칸을 채우고 마지막 카드에서 처음 카드로 부드럽게 넘긴다.
-    const loopCards = cards.slice(0, 4).map((card) => {
+    const centered = window.matchMedia("(min-width: 1024px)");
+
+    function cloneCard(card) {
         const clone = card.cloneNode(true);
         clone.inert = true;
         clone.setAttribute("aria-hidden", "true");
         return clone;
-    });
+    }
+
+    // 가운데 정렬과 순환 시 화면 밖에도 앞뒤 카드가 이어지도록 둔다.
+    const leadingCards = cards.slice(-2).map(cloneCard);
+    const loopCards = cards.slice(0, 4).map(cloneCard);
+    const firstOriginal = leadingCards.length;
+    const firstLoop = firstOriginal + cards.length;
+    track.prepend(...leadingCards);
     track.append(...loopCards);
-    const visualCards = [...cards, ...loopCards];
+    const visualCards = [...leadingCards, ...cards, ...loopCards];
 
     let current = 0;
     let timer;
@@ -29,6 +37,11 @@
 
     function cardLeft(card) {
         return card.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
+    }
+
+    function scrollTarget(card) {
+        const centerOffset = centered.matches ? (track.clientWidth - card.getBoundingClientRect().width) / 2 : 0;
+        return cardLeft(card) - centerOffset;
     }
 
     function updateTabStops() {
@@ -49,15 +62,15 @@
     }
 
     function jumpToCurrent() {
-        destination = current;
-        track.scrollTo({ left: cardLeft(cards[current]), behavior: "instant" });
+        destination = firstOriginal + current;
+        track.scrollTo({ left: scrollTarget(cards[current]), behavior: "instant" });
     }
 
     function moveTo(index, announce = true, immediate = false) {
         const forwardWrap = index === cards.length && !immediate && !motion.matches;
         setCurrent((index + cards.length) % cards.length, announce);
-        const visualIndex = forwardWrap ? cards.length : current;
-        const target = cardLeft(visualCards[visualIndex]);
+        const visualIndex = forwardWrap ? firstLoop : firstOriginal + current;
+        const target = scrollTarget(visualCards[visualIndex]);
 
         if (forwardWrap) loopCards[0].classList.add("is-loop-current");
         else loopCards[0].classList.remove("is-loop-current");
@@ -98,14 +111,14 @@
             let visualIndex = destination;
             if (visualIndex === null) {
                 const closest = visualCards.reduce((best, card, index) => {
-                    const difference = Math.abs(cardLeft(card) - track.scrollLeft);
+                    const difference = Math.abs(scrollTarget(card) - track.scrollLeft);
                     return difference < best.difference ? { index, difference } : best;
-                }, { index: current, difference: Infinity });
+                }, { index: firstOriginal + current, difference: Infinity });
                 visualIndex = closest.index;
-                const index = visualIndex % cards.length;
+                const index = (visualIndex - firstOriginal + cards.length) % cards.length;
                 if (index !== current) setCurrent(index, true);
             }
-            if (visualIndex >= cards.length) {
+            if (visualIndex < firstOriginal || visualIndex >= firstLoop) {
                 loopCards[0].classList.remove("is-loop-current");
                 jumpToCurrent();
             } else {
@@ -159,7 +172,6 @@
 
     controls.hidden = false;
     slider.classList.add("is-ready");
-    setCurrent(0, false);
-    updateTabStops();
+    moveTo(0, false, true);
     setPlaying(playing);
 })();
