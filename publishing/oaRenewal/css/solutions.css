@@ -249,13 +249,20 @@
 }
 
 .solutions-card:focus-visible {
-    z-index: 1;
+    z-index: 2;
     outline: none;
 }
 
 .solutions-card:focus-visible .solutions-card-surface {
     outline: 3px solid var(--color-white);
     outline-offset: -6px;
+}
+
+.solutions-card:is([aria-current="true"], .is-loop-current) {
+    z-index: 1;
+}
+
+.solutions-card:is([aria-current="true"], .is-loop-current, :focus-visible) .solutions-card-surface {
     box-shadow: 10px -8px 3px rgb(0 0 0 / 37%);
 }
 
@@ -306,7 +313,7 @@
 
 @media (hover: hover) and (pointer: fine) {
     .solutions-card:has(.solutions-card-surface:hover) {
-        z-index: 1;
+        z-index: 2;
     }
 
     .solutions-card-surface:hover {
