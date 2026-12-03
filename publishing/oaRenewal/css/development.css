@@ -114,6 +114,8 @@
     width: clamp(1.125rem, 2.7vw, 3.25rem);
     height: auto;
     filter: brightness(0) saturate(100%) invert(13%) sepia(33%) saturate(1165%) hue-rotate(121deg);
+    transition: filter var(--development-overlay-time) var(--development-ease),
+                transform var(--development-overlay-time) var(--development-ease);
 }
 
 a.development-brochure {
@@ -130,6 +132,7 @@ a.development-brochure:focus-visible {
 
 a.development-brochure:focus-visible .development-brochure-arrow {
     filter: none;
+    transform: translateX(4px);
 }
 
 @media (min-width: 360px) {
@@ -166,6 +169,9 @@ a.development-brochure:focus-visible .development-brochure-arrow {
         transform: none;
     }
 
+}
+
+@media (hover: hover) and (pointer: fine) {
     a.development-brochure:hover {
         background: var(--color-main);
         color: var(--color-white);
@@ -173,17 +179,20 @@ a.development-brochure:focus-visible .development-brochure-arrow {
 
     a.development-brochure:hover .development-brochure-arrow {
         filter: none;
+        transform: translateX(4px);
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .development-card::after,
     .development-card-title,
-    a.development-brochure {
+    a.development-brochure,
+    .development-brochure-arrow {
         transition: none;
     }
 
-    .development-card .development-card-title {
+    .development-card .development-card-title,
+    a.development-brochure:is(:hover, :focus-visible) .development-brochure-arrow {
         transform: none;
     }
 }
