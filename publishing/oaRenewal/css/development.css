@@ -47,6 +47,7 @@
     background: var(--development-brochure-text);
     color: var(--color-white);
     cursor: default;
+    scroll-margin-block-start: calc(var(--header-height) + 1rem);
 }
 
 .development-card:focus-visible {
@@ -156,15 +157,23 @@ a.development-brochure:focus-visible .development-brochure-arrow {
                     transform var(--development-title-time) var(--development-ease);
     }
 
-    .development-card:is(:hover, :focus-visible)::after,
-    .development-card:is(:hover, :focus-visible) .development-card-title {
+    .development-card:hover::after,
+    .development-card:hover .development-card-title {
         opacity: 1;
     }
 
-    .development-card:is(:hover, :focus-visible) .development-card-title {
+    .development-card:hover .development-card-title {
         transform: none;
     }
+}
 
+.development-card:focus::after,
+.development-card:focus .development-card-title {
+    opacity: 1;
+}
+
+.development-card:focus .development-card-title {
+    transform: none;
 }
 
 @media (hover: hover) and (pointer: fine) {

@@ -1,13 +1,13 @@
 (() => {
-    const slider = document.querySelector(".work-with-slider");
+    const slider = document.querySelector(".solutions-slider");
     if (!slider) return;
 
-    const track = slider.querySelector(".work-with-slides");
+    const track = slider.querySelector(".solutions-slides");
     const cards = [...track.children];
-    const controls = slider.querySelector(".work-with-controls");
-    const play = slider.querySelector(".work-with-play");
-    const count = slider.querySelector(".work-with-count");
-    const status = slider.querySelector(".work-with-status");
+    const controls = slider.querySelector(".solutions-controls");
+    const play = slider.querySelector(".solutions-play");
+    const count = slider.querySelector(".solutions-count");
+    const status = slider.querySelector(".solutions-status");
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const autoplayDelay = 3000;
     const centered = window.matchMedia("(min-width: 1024px)");
@@ -154,11 +154,11 @@
         if (cardIndex >= 0) cards[current].focus({ preventScroll: true });
     });
 
-    slider.querySelector(".work-with-prev").addEventListener("click", () => {
+    slider.querySelector(".solutions-prev").addEventListener("click", () => {
         setPlaying(false);
         moveTo(current - 1);
     });
-    slider.querySelector(".work-with-next").addEventListener("click", () => {
+    slider.querySelector(".solutions-next").addEventListener("click", () => {
         setPlaying(false);
         moveTo(current + 1);
     });
