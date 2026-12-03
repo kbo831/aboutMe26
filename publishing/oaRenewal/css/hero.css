@@ -94,7 +94,7 @@
 .hero-feature-consulting { background-color: #df7779; }
 .hero-feature-custom { background-color: #6071d8; }
 
-/* ===== 모바일 · 세로 태블릿 : 화면 폭에 맞추고, 손 사진이 보이도록 아래에 배치 ===== */
+/* ===== 모바일 · 세로 태블릿 : 콘텐츠 크기를 화면 폭에 맞춘다 ===== */
 @media (max-width: 767px), (max-width: 1199px) and (orientation: portrait) {
     .sec1 {
         --u: min(0.65px, calc((100vw - 2 * var(--page-side)) / 659));
@@ -106,5 +106,22 @@
         align-items: center;
         justify-content: flex-end;
         padding-bottom: clamp(2rem, 9vh, 5rem);
+    }
+}
+
+@media (max-width: 767px) {
+    .sec1 {
+        --u: min(0.65px, calc((100vw - 2 * var(--page-side)) / 659), max(0.25px, calc((100dvh - 2 * var(--header-height)) / 389)));
+        --hero-hand-line: calc(50dvh + 194.5 * var(--u) - 0.75rem);
+        --hero-background-height: calc(var(--hero-hand-line) / 0.42);
+
+        /* 원본에서 약 42% 높이에 있는 손 윗선을 카드 하단 부근에 맞춘다. */
+        background-position: center, 66% top, center;
+        background-size: auto, max(100%, calc(var(--hero-background-height) * 16 / 9)) auto, auto;
+    }
+
+    .sec1 .section-inner {
+        justify-content: center;
+        padding-block: var(--header-height);
     }
 }
