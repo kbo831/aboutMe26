@@ -2,7 +2,7 @@
 /*
  * 크기 단위 : clamp(최소, 화면 폭 비례, 시안값)
  *  - 1920px 화면에서 시안 크기가 되고, 화면이 좁아지면 비례해서 줄어든다.
- *  - 768px 미만은 아래 모바일 규칙 (로고 / 메뉴 두 줄)
+ *  - 767px 이하는 로고와 모바일 메뉴 버튼을 한 줄에 표시한다.
  */
 .header {
     position: fixed;
@@ -27,6 +27,10 @@
 .gnb-list {
     display: flex;
     gap: clamp(1.5rem, 6.56vw, 7.875rem); /* 시안 126px */
+}
+
+.gnb-toggle {
+    display: none;
 }
 
 .gnb-link {
@@ -69,7 +73,8 @@
     --gnb-dot-scale: 1;
 }
 
-.gnb-link:focus-visible {
+.gnb-link:focus-visible,
+.gnb-toggle:focus-visible {
     outline: 2px solid var(--color-main);
     outline-offset: 3px;
 }
@@ -88,37 +93,100 @@
     }
 }
 
-/* ===== 모바일 : 로고 아래에 메뉴 ===== */
+/* ===== 모바일 메뉴 ===== */
 @media (max-width: 767px) {
     .header {
-        flex-direction: column;
-        justify-content: center;
-        gap: 0;
         padding: 0 var(--page-side);
     }
 
     .header .logo {
-        --logo-w: 8.75rem; /* 140px */
-        align-self: flex-start;
+        --logo-w: 8.75rem;
+    }
+
+    .gnb-toggle:not([hidden]) {
+        display: grid;
+        flex: none;
+        width: 44px;
+        height: 44px;
+        place-items: center;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--color-main);
+    }
+
+    .gnb-toggle span {
+        position: relative;
+        display: block;
+        width: 24px;
+        height: 2px;
+        background-color: currentColor;
+    }
+
+    .gnb-toggle span::before,
+    .gnb-toggle span::after {
+        position: absolute;
+        inset: 0;
+        background-color: currentColor;
+        content: "";
+    }
+
+    .gnb-toggle span::before {
+        transform: translateY(-7px);
+    }
+
+    .gnb-toggle span::after {
+        transform: translateY(7px);
+    }
+
+    .gnb-toggle[aria-expanded="true"] span {
+        background-color: transparent;
+    }
+
+    .gnb-toggle[aria-expanded="true"] span::before {
+        transform: rotate(45deg);
+    }
+
+    .gnb-toggle[aria-expanded="true"] span::after {
+        transform: rotate(-45deg);
     }
 
     .gnb {
-        width: 100%;
+        position: absolute;
+        inset-block-start: 100%;
+        inset-inline: 0;
+        max-height: calc(100dvh - var(--header-height));
+        overflow: auto;
+        padding: 0 var(--page-side) 0.75rem;
+        border-bottom: 1px solid #e1e5e3;
+        background-color: var(--color-white);
+    }
+
+    .gnb-toggle[aria-expanded="false"]:not([hidden]) + .gnb {
+        display: none;
     }
 
     .gnb-list {
-        justify-content: space-between;
-        gap: 0.5rem;
+        flex-direction: column;
+        gap: 0;
     }
 
     .gnb-link {
-        display: block;
-        padding: 0.625rem 0.25rem; /* 손가락으로 누를 높이 확보 */
+        display: flex;
+        align-items: center;
+        gap: 0.25em;
+        min-height: 44px;
+        padding-inline: 0.5rem;
+    }
+
+    .gnb-link:focus-visible {
+        outline-offset: -2px;
     }
 
     .gnb-link::after {
-        inset-block-start: 0.5rem;
-        inset-inline-start: auto;
-        inset-inline-end: 0;
+        position: static;
+        flex: none;
+        align-self: flex-start;
+        margin-block-start: 0.65em;
     }
 }
