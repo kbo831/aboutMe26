@@ -94,9 +94,9 @@
 .footer-logo {
     position: absolute;
     top: 305px;
-    right: 112px;
-    width: 507px;
-    font-size: 152px;
+    right: 50px;
+    width: 600px;
+    font-size: 200px;
     font-weight: 700;
     line-height: 1;
     text-align: right;
@@ -123,8 +123,7 @@
 
 .btn-top-icon img {
     display: block;
-    width: 38px;
-    height: auto;
+    width: 20px;
 }
 
 @media (max-width: 767px) {
