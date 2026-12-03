@@ -1,4 +1,8 @@
 /* ===== footer ===== */
+.footer-area {
+    position: relative;
+}
+
 .footer {
     position: relative;
     height: var(--footer-height); /* section5 스냅 영역 계산에도 쓴다 */
@@ -21,7 +25,6 @@
 .footer-company {
     display: flex;
     align-items: center;
-    margin-top: 32px;
 }
 
 .footer-company-name {
@@ -38,24 +41,8 @@
     align-items: center;
 }
 
-.footer-address {
-    margin-top: 28px;
-}
-
-.footer-address-item {
-    margin-top: 11px;
-}
-
-.footer-address-item:first-child {
-    margin-top: 0;
-}
-
 .footer-address-item dt {
     width: 175px;
-}
-
-.footer-contact {
-    margin-top: 28px;
 }
 
 .footer-contact-item dt {
@@ -95,8 +82,12 @@
     margin: 0 22px;
 }
 
+.footer-company,
+.footer-address,
+.footer-address-item + .footer-address-item,
+.footer-contact,
 .footer-copyright {
-    margin-top: 35px;
+    margin-block-start: 10px;
 }
 
 /* 우측 : 흰색 로고 */
@@ -117,22 +108,27 @@
 }
 
 /* 우측 : TOP 버튼 */
-.footer .btn-top {
+.footer-area > .btn-top {
     position: absolute;
     top: 42px;
-    right: 43px;
+    inset-inline-end: clamp(16px, 3vw, 43px);
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 126px;
-    height: 126px;
+    width: 80px;
+    height: 80px;
     border-radius: 50%;
     background-color: var(--color-main);
-    font-size: 56px;
-    line-height: 1;
 }
 
 .btn-top-icon img {
     display: block;
     width: 38px;
+    height: auto;
+}
+
+@media (max-width: 767px) {
+    .footer-area > .btn-top {
+        top: 8px;
+    }
 }
