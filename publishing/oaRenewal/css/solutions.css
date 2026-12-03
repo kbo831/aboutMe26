@@ -177,6 +177,7 @@
     grid-auto-flow: column;
     grid-auto-columns: 100%;
     gap: var(--solutions-gap);
+    padding-block-start: 14px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
@@ -205,6 +206,7 @@
     border-radius: clamp(0.625rem, 1vw, 1.25rem) clamp(0.625rem, 1vw, 1.25rem) 0 0;
     padding: clamp(0.875rem, 1.5vw, 1.75rem);
     color: var(--color-white);
+    transition: box-shadow 220ms var(--solutions-ease);
 }
 
 .solutions-card-surface img,
@@ -247,12 +249,14 @@
 }
 
 .solutions-card:focus-visible {
+    z-index: 1;
     outline: none;
 }
 
 .solutions-card:focus-visible .solutions-card-surface {
     outline: 3px solid var(--color-white);
     outline-offset: -6px;
+    box-shadow: 8px -7px 6px rgb(0 0 0 / 34%);
 }
 
 @media (min-width: 768px) {
@@ -271,7 +275,7 @@
 
     .solutions-slider.is-ready .solutions-card-surface {
         height: var(--solutions-card-rest-height);
-        transition: height 320ms var(--solutions-ease);
+        transition: height 320ms var(--solutions-ease), box-shadow 220ms var(--solutions-ease);
     }
 
     .solutions-slider.is-ready .solutions-card:is([aria-current="true"], .is-loop-current, :focus-visible) .solutions-card-surface {
@@ -300,6 +304,16 @@
     }
 }
 
+@media (hover: hover) and (pointer: fine) {
+    .solutions-card:has(.solutions-card-surface:hover) {
+        z-index: 1;
+    }
+
+    .solutions-card-surface:hover {
+        box-shadow: 8px -7px 6px rgb(0 0 0 / 34%);
+    }
+}
+
 @media (min-width: 1024px) {
     .solutions-slides {
         grid-auto-columns: calc((100% - 3 * var(--solutions-gap)) / 4);
@@ -311,6 +325,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .solutions-card-surface,
     .solutions-slider.is-ready .solutions-card-surface,
     .solutions-slider.is-ready .solutions-card-surface::after,
     .solutions-slider.is-ready .solutions-card-surface > :is(h3, p),
