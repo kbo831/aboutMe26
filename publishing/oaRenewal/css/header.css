@@ -30,8 +30,13 @@
 }
 
 .gnb-link {
+    --gnb-link-color: var(--color-black);
+    --gnb-dot-opacity: 0;
+    --gnb-dot-scale: 0.5;
+    --gnb-motion: 180ms cubic-bezier(0.22, 1, 0.36, 1);
     position: relative;
-    color: var(--color-black);
+    display: inline-block;
+    color: var(--gnb-link-color);
     /*
      * 글자 크기 : 375px 화면 15px → 1920px 화면 35px
      * rem을 섞어서 브라우저 글자 크기 설정도 반영된다.
@@ -40,18 +45,47 @@
     font-weight: 700;
     line-height: 1.4;
     white-space: nowrap;
+    transition: color var(--gnb-motion);
 }
 
-/* 현재 메뉴 : 글자 오른쪽 위 초록 점 (크기는 글자에 비례) */
-.gnb-link.is-current::after {
-    content: "";
+.gnb-link::after {
     position: absolute;
-    top: 0;
-    left: calc(100% + 0.03em);
-    width: 0.37em;
-    height: 0.37em;
+    inset-block-start: -0.06em;
+    inset-inline-start: calc(100% + 0.03em);
+    width: 0.42em;
+    height: 0.42em;
     border-radius: 50%;
     background-color: var(--color-main);
+    opacity: var(--gnb-dot-opacity);
+    transform: scale(var(--gnb-dot-scale));
+    transition: opacity var(--gnb-motion), transform var(--gnb-motion);
+    pointer-events: none;
+    content: "";
+}
+
+.gnb-link:is([aria-current="page"], :focus-visible) {
+    --gnb-link-color: var(--color-main);
+    --gnb-dot-opacity: 1;
+    --gnb-dot-scale: 1;
+}
+
+.gnb-link:focus-visible {
+    outline: 2px solid var(--color-main);
+    outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .gnb-link:hover {
+        --gnb-link-color: var(--color-main);
+        --gnb-dot-opacity: 1;
+        --gnb-dot-scale: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gnb-link {
+        --gnb-motion: 0s;
+    }
 }
 
 /* ===== 모바일 : 로고 아래에 메뉴 ===== */
@@ -82,8 +116,9 @@
         padding: 0.625rem 0.25rem; /* 손가락으로 누를 높이 확보 */
     }
 
-    .gnb-link.is-current::after {
-        top: 0.5rem;
-        left: calc(100% - 0.25rem);
+    .gnb-link::after {
+        inset-block-start: 0.5rem;
+        inset-inline-start: auto;
+        inset-inline-end: 0;
     }
 }
