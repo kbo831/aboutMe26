@@ -21,7 +21,7 @@
     }
 
     // 가운데 정렬과 순환 시 화면 밖에도 앞뒤 카드가 이어지도록 둔다.
-    const leadingCards = cards.slice(-2).map(cloneCard);
+    const leadingCards = cards.slice(-4).map(cloneCard);
     const loopCards = cards.slice(0, 4).map(cloneCard);
     const firstOriginal = leadingCards.length;
     const firstLoop = firstOriginal + cards.length;
@@ -33,6 +33,9 @@
     let timer;
     let scrollTimer;
     let destination = null;
+    let loopCurrent = null;
+    let focusAfterScroll = false;
+    const pendingMoves = [];
     let playing = !motion.matches;
     let visible = false;
     let hovered = false;
@@ -63,35 +66,58 @@
         if (announce) status.textContent = `${current + 1} / ${cards.length} · ${cards[current].querySelector("h3").textContent}`;
     }
 
-    function jumpToCurrent() {
-        destination = firstOriginal + current;
-        track.scrollTo({ left: scrollTarget(cards[current]), behavior: "instant" });
+    function clearLoopCurrent() {
+        loopCurrent?.classList.remove("is-loop-current");
+        loopCurrent = null;
+    }
+
+    function finishMove() {
+        updateTabStops();
+        if (focusAfterScroll) {
+            focusAfterScroll = false;
+            cards[current].focus({ preventScroll: true });
+        }
+        const next = pendingMoves.shift();
+        if (next) requestMove(next.step, next.announce, next.focus);
     }
 
     function moveTo(index, announce = true, immediate = false) {
-        const forwardWrap = index === cards.length && !immediate && !motion.matches;
+        const inMotion = !immediate && !motion.matches;
+        const useLoop = inMotion && (index < 0 || index >= cards.length);
         setCurrent((index + cards.length) % cards.length, announce);
-        const visualIndex = forwardWrap ? firstLoop : firstOriginal + current;
+        const visualIndex = firstOriginal + (useLoop ? index : current);
         const target = scrollTarget(visualCards[visualIndex]);
 
-        if (forwardWrap) loopCards[0].classList.add("is-loop-current");
-        else loopCards[0].classList.remove("is-loop-current");
+        clearLoopCurrent();
+        if (useLoop) {
+            loopCurrent = visualCards[visualIndex];
+            loopCurrent.classList.add("is-loop-current");
+        }
 
         if (Math.abs(target - track.scrollLeft) < 2) {
             destination = null;
-            updateTabStops();
+            finishMove();
             return;
         }
 
         destination = visualIndex;
-        const backwardWrap = index < 0;
-        track.scrollTo({ left: target, behavior: immediate || backwardWrap || motion.matches ? "instant" : "smooth" });
+        track.scrollTo({ left: target, behavior: inMotion ? "smooth" : "instant" });
+    }
+
+    function requestMove(step, announce = true, focus = false) {
+        if (destination !== null) {
+            pendingMoves.push({ step, announce, focus });
+            return;
+        }
+        focusAfterScroll = focus;
+        const source = focus ? cards.indexOf(document.activeElement) : -1;
+        moveTo((source < 0 ? current : source) + step, announce);
     }
 
     function syncTimer() {
         window.clearInterval(timer);
         if (playing && visible && !hovered && !document.hidden) {
-            timer = window.setInterval(() => moveTo(current + 1, false), autoplayDelay);
+            timer = window.setInterval(() => requestMove(1, false), autoplayDelay);
         }
     }
 
@@ -104,6 +130,9 @@
 
     function interrupt() {
         destination = null;
+        pendingMoves.length = 0;
+        focusAfterScroll = false;
+        clearLoopCurrent();
         setPlaying(false);
     }
 
@@ -121,12 +150,14 @@
                 if (index !== current) setCurrent(index, true);
             }
             if (visualIndex < firstOriginal || visualIndex >= firstLoop) {
-                loopCards[0].classList.remove("is-loop-current");
-                jumpToCurrent();
+                // 같은 카드 배열을 가진 원본 좌표로, 전환이 끝난 뒤에만 되돌린다.
+                clearLoopCurrent();
+                destination = firstOriginal + current;
+                track.scrollTo({ left: scrollTarget(cards[current]), behavior: "instant" });
             } else {
                 destination = null;
+                finishMove();
             }
-            updateTabStops();
         }, 160);
     }, { passive: true });
 
@@ -149,19 +180,17 @@
     slider.addEventListener("keydown", (event) => {
         if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
         event.preventDefault();
-        const cardIndex = cards.indexOf(event.target);
         setPlaying(false);
-        moveTo((cardIndex < 0 ? current : cardIndex) + (event.key === "ArrowRight" ? 1 : -1));
-        if (cardIndex >= 0) cards[current].focus({ preventScroll: true });
+        requestMove(event.key === "ArrowRight" ? 1 : -1, true, cards.includes(event.target));
     });
 
     slider.querySelector(".solutions-prev").addEventListener("click", () => {
         setPlaying(false);
-        moveTo(current - 1);
+        requestMove(-1);
     });
     slider.querySelector(".solutions-next").addEventListener("click", () => {
         setPlaying(false);
-        moveTo(current + 1);
+        requestMove(1);
     });
     play.addEventListener("click", () => setPlaying(!playing));
     document.addEventListener("visibilitychange", syncTimer);
