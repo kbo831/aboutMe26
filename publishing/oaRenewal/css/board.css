@@ -20,7 +20,7 @@
     max-width: var(--board-content-width);
     height: auto;
     margin-inline: auto;
-    padding: var(--board-top) var(--page-side) clamp(2.5rem, 7vw, 8rem);
+    padding: var(--board-top) var(--page-side) 150px;
     color: var(--board-ink);
 }
 
