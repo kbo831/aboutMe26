@@ -10,9 +10,11 @@
     <link rel="stylesheet" href="./css/header.css">
     <link rel="stylesheet" href="./css/logo.css">
     <link rel="stylesheet" href="./css/hero.css">
+    <link rel="stylesheet" href="./css/technology.css">
     <link rel="stylesheet" href="./css/footer.css">
     <!-- 첫 화면이 깜빡이지 않도록 head에서 바로 실행한다 -->
     <script src="./js/loading.js"></script>
+    <script src="./js/technology.js" defer></script>
 </head>
 <body>
     <!-- ===== loading ===== -->
@@ -90,8 +92,49 @@
 
         <!-- section2 : technology -->
         <section id="section2" class="sec sec2" data-anchor="technology" aria-labelledby="section2-title">
-            <div class="section-inner">
+            <div class="section-inner technology-inner">
                 <h2 id="section2-title" class="sec-title">TECHNOLOGY</h2>
+                <p class="technology-subtitle">IT 트렌드에 맞춘 최적의 기술 환경</p>
+                <ul class="technology-cards">
+                    <li class="technology-card">
+                        <img class="technology-card-image" src="./img/technoloy/cloud.jpg" width="830" height="550" alt="" loading="lazy" decoding="async">
+                        <div class="technology-card-copy">
+                            <h3 id="technology-cloud-title">클라우드 웹기반</h3>
+                            <ul id="technology-cloud-details">
+                                <li>인터넷만 된다면 어디서나 접속</li>
+                                <li>직원별 계정/권한 관리</li>
+                                <li>접속/수정내역 전체기록</li>
+                            </ul>
+                        </div>
+                        <button class="technology-card-trigger" type="button" aria-labelledby="technology-cloud-title" aria-controls="technology-cloud-details" aria-expanded="false"></button>
+                    </li>
+                    <li class="technology-card">
+                        <img class="technology-card-image" src="./img/technoloy/iot.jpg" width="830" height="550" alt="" loading="lazy" decoding="async">
+                        <div class="technology-card-copy">
+                            <h3 id="technology-iot-title">스마트 테크놀러지</h3>
+                            <ul id="technology-iot-details">
+                                <li>사물인터넷 IoT</li>
+                                <li>비대면 기술 / 키오스크</li>
+                                <li>스마트홈 전원제어</li>
+                                <li>AI, 블록체인 보안</li>
+                            </ul>
+                        </div>
+                        <button class="technology-card-trigger" type="button" aria-labelledby="technology-iot-title" aria-controls="technology-iot-details" aria-expanded="false"></button>
+                    </li>
+                    <li class="technology-card">
+                        <img class="technology-card-image" src="./img/technoloy/expension.jpg" width="830" height="550" alt="" loading="lazy" decoding="async">
+                        <div class="technology-card-copy">
+                            <h3 id="technology-expension-title">연동 &amp; 확장성</h3>
+                            <ul id="technology-expension-details">
+                                <li>도어락, 키텍, RMS, ERP, VAN 등 연동</li>
+                                <li>추가 기능 개발 지원</li>
+                                <li>현재 키텍 호환 보장</li>
+                            </ul>
+                        </div>
+                        <button class="technology-card-trigger" type="button" aria-labelledby="technology-expension-title" aria-controls="technology-expension-details" aria-expanded="false"></button>
+                    </li>
+                </ul>
+                <img class="technology-brand" src="./img/technoloy/technology_bg_logo.svg" width="1310" height="316" alt="" loading="lazy" decoding="async">
             </div>
         </section>
         <!-- //section2 -->

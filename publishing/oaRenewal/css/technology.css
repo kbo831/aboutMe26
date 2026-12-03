@@ -1,0 +1,208 @@
+/* ===== section2: technology ===== */
+.sec2 {
+    height: auto;
+    min-height: 100dvh;
+}
+
+.technology-inner {
+    --technology-max-width: 2560px;
+    --technology-side: max(var(--page-side), clamp(0px, calc(4.375vw + 8px), 120px));
+    --technology-radius: clamp(0.875rem, 1.04vw, 1.25rem);
+    --technology-expand: 550ms;
+    --technology-reset: 450ms;
+    --technology-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    container-type: inline-size;
+    width: 100%;
+    max-width: var(--technology-max-width);
+    min-height: 100dvh;
+    height: auto;
+    margin-inline: auto;
+    padding: calc(var(--header-height) + clamp(2rem, 2.65vw, 3.75rem)) var(--technology-side) 0;
+    text-align: center;
+}
+
+.technology-inner .sec-title {
+    padding: 0;
+    line-height: 1.15;
+}
+
+.technology-subtitle {
+    margin-top: clamp(0.75rem, 1.25vw, 1.5rem);
+    font-size: clamp(1rem, 1.3vw, 1.5rem);
+    font-weight: 600;
+}
+
+.technology-cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    gap: clamp(1rem, 2vw, 1.5rem);
+    margin-top: clamp(2rem, 4.5vw, 6rem);
+}
+
+.technology-card {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    min-height: clamp(15rem, 26vw, 30.625rem);
+    overflow: hidden;
+    border-radius: var(--technology-radius);
+    background: #102637;
+    color: var(--color-white);
+}
+
+.technology-card-image,
+.technology-card::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.technology-card-image {
+    z-index: -2;
+    object-fit: cover;
+}
+
+.technology-card:first-child .technology-card-image {
+    object-position: 80% center;
+}
+
+.technology-card::after {
+    z-index: -1;
+    background: rgb(0 0 0 / 68%);
+    content: "";
+}
+
+.technology-card-copy {
+    width: 100%;
+    padding: clamp(1rem, 2vw, 2.5rem);
+    overflow-wrap: anywhere;
+}
+
+.technology-card-copy h3 {
+    margin-bottom: clamp(0.75rem, 1.5vw, 1.75rem);
+    font-size: clamp(1.25rem, 2.1vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.technology-card-copy ul {
+    font-size: clamp(1rem, 1.35vw, 1.625rem);
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.technology-card-trigger {
+    display: none;
+}
+
+.technology-brand {
+    display: block;
+    align-self: flex-start;
+    width: min(calc(100% + var(--technology-side) * 2), 68.23vw, 106.67rem);
+    height: auto;
+    margin-top: auto;
+    margin-inline-start: calc(-1 * var(--technology-side));
+    padding-top: clamp(1rem, 1.56vw, 2.5rem);
+}
+
+@media (min-width: 768px) {
+    .technology-cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+    .technology-cards {
+        width: min(100%, calc(85.714cqw));
+    }
+
+    .technology-cards[data-enhanced] {
+        /* 1920px 기준 행 1488px = 기본 카드 400px × 3 + 간격 144px × 2 */
+        --technology-default-gap: clamp(4rem, 7.5vw, 11.875rem);
+        --technology-default-card: calc((100% - 2 * var(--technology-default-gap)) / 3);
+        --technology-active-max: 830px;
+        --technology-hover-gap: max(1.5rem, calc((100% - 2 * var(--technology-default-card) - var(--technology-active-max)) / 2));
+        --technology-active-card: calc(100% - 2 * var(--technology-hover-gap) - 2 * var(--technology-default-card));
+        --technology-duration: var(--technology-reset);
+        display: flex;
+        gap: var(--technology-default-gap);
+        transition: gap var(--technology-duration) var(--technology-ease);
+    }
+
+    .technology-cards[data-active] {
+        --technology-duration: var(--technology-expand);
+        gap: var(--technology-hover-gap);
+    }
+
+    .technology-cards[data-enhanced] .technology-card {
+        flex: 0 0 var(--technology-default-card);
+        min-height: clamp(19rem, 25.52vw, 30.625rem);
+        transition: flex-basis var(--technology-duration) var(--technology-ease);
+    }
+
+    .technology-cards[data-enhanced] .technology-card.is-active {
+        flex-basis: var(--technology-active-card);
+    }
+
+    .technology-cards[data-enhanced] .technology-card::after {
+        opacity: 0;
+        transition: opacity 300ms ease;
+    }
+
+    .technology-cards[data-enhanced] .technology-card-copy > * {
+        opacity: 0;
+        transform: translateY(0.5rem);
+        transition: opacity 100ms ease, transform 100ms ease;
+    }
+
+    .technology-cards[data-enhanced] .is-active::after,
+    .technology-cards[data-enhanced] .is-active .technology-card-copy > * {
+        opacity: 1;
+        transform: none;
+    }
+
+    .technology-cards[data-enhanced] .is-active h3 {
+        transition: opacity 350ms var(--technology-ease) 120ms,
+                    transform 350ms var(--technology-ease) 120ms;
+    }
+
+    .technology-cards[data-enhanced] .is-active ul {
+        transition: opacity 400ms var(--technology-ease) 170ms,
+                    transform 400ms var(--technology-ease) 170ms;
+    }
+
+    .technology-cards[data-enhanced] .technology-card-trigger {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        border-radius: inherit;
+        background: transparent;
+    }
+
+    .technology-card-trigger:focus-visible {
+        outline: 3px solid var(--color-white);
+        outline-offset: -6px;
+        box-shadow: inset 0 0 0 9px var(--color-main);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .technology-cards[data-enhanced],
+    .technology-cards[data-enhanced] .technology-card,
+    .technology-cards[data-enhanced] .technology-card::after,
+    .technology-cards[data-enhanced] .technology-card .technology-card-copy > * {
+        transition: none;
+        transform: none;
+    }
+}
