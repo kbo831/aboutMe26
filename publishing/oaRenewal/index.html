@@ -13,11 +13,13 @@
     <link rel="stylesheet" href="./css/technology.css">
     <link rel="stylesheet" href="./css/development.css?v=2">
     <link rel="stylesheet" href="./css/solutions.css?v=3">
+    <link rel="stylesheet" href="./css/board.css">
     <link rel="stylesheet" href="./css/footer.css">
     <!-- 첫 화면이 깜빡이지 않도록 head에서 바로 실행한다 -->
     <script src="./js/loading.js"></script>
     <script src="./js/technology.js" defer></script>
     <script src="./js/solutions.js?v=3" defer></script>
+    <script src="./js/board.js" defer></script>
 </head>
 <body>
     <!-- ===== loading ===== -->
@@ -291,10 +293,88 @@
         </section>
         <!-- //section4 -->
 
-        <!-- section5 : news (자유 스크롤) -->
+        <!-- section5 : board (자유 스크롤) -->
         <section id="section5" class="sec sec5 sec-free" data-anchor="news" aria-labelledby="section5-title">
-            <div class="section-inner">
+            <div class="section-inner board-inner">
                 <h2 id="section5-title" class="sr-only">NEWS &amp; REVIEW</h2>
+                <div class="board-heading">
+                    <div class="board-tabs" role="tablist" aria-label="게시판">
+                        <button type="button" id="board-news-tab" class="board-tab" role="tab" aria-selected="true" aria-controls="board-news-panel"><span class="board-tab-label">NEWS</span></button>
+                        <button type="button" id="board-review-tab" class="board-tab" role="tab" aria-selected="false" aria-controls="board-review-panel" tabindex="-1"><span class="board-tab-label">REVIEW</span></button>
+                    </div>
+                    <a class="board-more" href="#" data-board-more="board-news-panel" aria-label="NEWS 더보기">more</a>
+                    <a class="board-more" href="#" data-board-more="board-review-panel" aria-label="REVIEW 더보기" hidden>more</a>
+                </div>
+
+                <div id="board-news-panel" class="board-panel" role="tabpanel" aria-labelledby="board-news-tab">
+                    <ul class="board-posts" role="list">
+                        <li class="board-post-item">
+                            <a class="board-post" href="https://blog.oapms.com/blog/oatech-showroom-2026nov">
+                                <span class="board-post-title">[오아테크 논현 쇼룸위크] 호텔 시스템 도입 전 직접 써보세요.</span>
+                                <time datetime="2026-10-29">2026.10.29</time>
+                            </a>
+                        </li>
+                        <li class="board-post-item">
+                            <a class="board-post" href="https://blog.oapms.com/blog/oatech-tourism-innovation-voucher-2026">
+                                <span class="board-post-title">오아테크, 2026 관광기업혁신바우처 제공기업 선정</span>
+                                <time datetime="2026-05-21">2026.05.21</time>
+                            </a>
+                        </li>
+                        <li class="board-post-item">
+                            <a class="board-post" href="https://blog.oapms.com/blog/oa-help">
+                                <span class="board-post-title">오아테크 헬프센터 3가지 핵심 업데이트 확인하기</span>
+                                <time datetime="2026-01-14">2026.01.14</time>
+                            </a>
+                        </li>
+                        <li class="board-post-item">
+                            <a class="board-post" href="https://blog.oapms.com/blog/oa-showroom-week">
+                                <span class="board-post-title">숙박사업자 필수 참석! 서울 강남 쇼룸에서 최신 PMS 무료 체험하세요</span>
+                                <time datetime="2026-01-05">2026.01.05</time>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div id="board-review-panel" class="board-panel" role="tabpanel" aria-labelledby="board-review-tab" hidden>
+                    <p class="board-review-note">오아테크 공식 홈페이지 고객 후기 요약</p>
+                    <ul class="board-posts" role="list">
+                        <li class="board-post-item">
+                            <div class="board-post board-review-post" tabindex="0" role="group" aria-labelledby="board-review-paju board-review-paju-source">
+                                <span id="board-review-paju" class="board-post-title">도어락과 키오스크 도입 후 백오피스 인력으로 250개 객실을 운영하고, 지원 요청에도 빠르게 대응받았습니다.</span>
+                                <span id="board-review-paju-source" class="board-post-source">파주 P 레지던스 호텔</span>
+                            </div>
+                        </li>
+                        <li class="board-post-item">
+                            <div class="board-post board-review-post" tabindex="0" role="group" aria-labelledby="board-review-jongno board-review-jongno-source">
+                                <span id="board-review-jongno" class="board-post-title">무인화 솔루션을 도입한 뒤 혼자서 호텔을 운영할 수 있게 됐고, 운영비 절감으로 수익이 늘었습니다.</span>
+                                <span id="board-review-jongno-source" class="board-post-source">종로 D 호텔</span>
+                            </div>
+                        </li>
+                        <li class="board-post-item">
+                            <div class="board-post board-review-post" tabindex="0" role="group" aria-labelledby="board-review-sokcho board-review-sokcho-source">
+                                <span id="board-review-sokcho" class="board-post-title">정확한 운영 데이터와 투명한 보고가 수분양자와의 신뢰에 도움이 됐고, 적은 인원으로도 운영할 수 있었습니다.</span>
+                                <span id="board-review-sokcho-source" class="board-post-source">속초 W 생숙</span>
+                            </div>
+                        </li>
+                        <li class="board-post-item">
+                            <div class="board-post board-review-post" tabindex="0" role="group" aria-labelledby="board-review-kondae board-review-kondae-source">
+                                <span id="board-review-kondae" class="board-post-title">현장 방문과 대실 수요가 많은 호텔에서 셀프 체크인을 원활히 운영하고 인건비를 줄였습니다.</span>
+                                <span id="board-review-kondae-source" class="board-post-source">건대 C 호텔</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <a class="board-cta" href="#" aria-labelledby="board-cta-action board-cta-title">
+                    <img class="board-cta-image" src="./img/board/forHappiness_bg.jpg" width="1733" height="537" alt="" loading="lazy" decoding="async">
+                    <div class="board-cta-content">
+                        <p class="board-cta-kicker" lang="en">For a Happy Business</p>
+                        <h3 id="board-cta-title" class="board-cta-title">오아테크와<br>특별한 순간을 함께해요</h3>
+                        <span class="board-cta-action">
+                            <span id="board-cta-action">상담문의</span>
+                            <img class="board-cta-arrow" src="./img/developement/arrow.svg" width="52" height="42" alt="" aria-hidden="true">
+                        </span>
+                    </div>
+                </a>
             </div>
         </section>
         <!-- //section5 -->
