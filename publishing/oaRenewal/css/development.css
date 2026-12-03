@@ -1,0 +1,189 @@
+/* ===== section3: development ===== */
+.sec3 {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.development-inner {
+    --development-max-width: 2560px;
+    --development-grid-width: 120rem;
+    --development-gap: clamp(0.375rem, 0.6vw, 0.875rem);
+    --development-overlay: rgb(10 44 36 / 76%);
+    --development-brochure-bg: #c6dfd1;
+    --development-brochure-text: #0a2c24;
+    --development-overlay-time: 220ms;
+    --development-title-time: 260ms;
+    --development-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    width: 100%;
+    max-width: var(--development-max-width);
+    height: auto;
+    margin-inline: auto;
+    padding: calc(var(--header-height) + clamp(2rem, 2.6vw, 3.75rem)) var(--page-side) clamp(2rem, 4.17vw, 6rem);
+    text-align: center;
+}
+
+.development-inner .sec-title {
+    padding: 0;
+    line-height: 1.15;
+}
+
+.development-subtitle {
+    margin-top: clamp(0.75rem, 1.25vw, 1.5rem);
+    font-size: clamp(1rem, 1.3vw, 1.5rem);
+    font-weight: 600;
+}
+
+.development-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--development-gap);
+    max-width: var(--development-grid-width);
+    margin: clamp(1.5rem, 3.2vw, 3.75rem) auto 0;
+}
+
+.development-card,
+.development-brochure-tile {
+    display: grid;
+    min-width: 0;
+    min-height: 8rem;
+    aspect-ratio: 7 / 6;
+}
+
+.development-card {
+    position: relative;
+    isolation: isolate;
+    align-items: center;
+    background: var(--development-brochure-text);
+    color: var(--color-white);
+}
+
+.development-image,
+.development-card::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.development-image {
+    z-index: -2;
+    object-fit: cover;
+}
+
+.development-image-access {
+    object-position: 62% center;
+}
+
+.development-card::after {
+    z-index: -1;
+    background: var(--development-overlay);
+    content: "";
+}
+
+.development-card-title {
+    padding: 0.75rem;
+    font-size: clamp(1rem, 2.1vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.development-brochure {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-end;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 0;
+    gap: 0.5rem;
+    padding: clamp(0.75rem, 2vw, 2.5rem);
+    background: var(--development-brochure-bg);
+    color: var(--development-brochure-text);
+    text-align: left;
+}
+
+.development-brochure-title {
+    font-size: clamp(1rem, 2.1vw, 2.625rem);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.development-brochure-arrow {
+    flex: none;
+    width: clamp(1.125rem, 2.7vw, 3.25rem);
+    height: auto;
+    filter: brightness(0) saturate(100%) invert(13%) sepia(33%) saturate(1165%) hue-rotate(121deg);
+}
+
+a.development-brochure {
+    transition: background-color var(--development-overlay-time) var(--development-ease),
+                color var(--development-overlay-time) var(--development-ease);
+}
+
+a.development-brochure:focus-visible {
+    background: var(--color-main);
+    color: var(--color-white);
+    outline: 2px solid currentColor;
+    outline-offset: -5px;
+}
+
+a.development-brochure:focus-visible .development-brochure-arrow {
+    filter: none;
+}
+
+@media (min-width: 360px) {
+    .development-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .development-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+    .development-card::after {
+        opacity: 0;
+        transition: opacity var(--development-overlay-time) var(--development-ease);
+    }
+
+    .development-card-title {
+        opacity: 0;
+        transform: translateY(6px);
+        transition: opacity var(--development-title-time) var(--development-ease),
+                    transform var(--development-title-time) var(--development-ease);
+    }
+
+    .development-card:hover::after,
+    .development-card:hover .development-card-title {
+        opacity: 1;
+    }
+
+    .development-card:hover .development-card-title {
+        transform: none;
+    }
+
+    a.development-brochure:hover {
+        background: var(--color-main);
+        color: var(--color-white);
+    }
+
+    a.development-brochure:hover .development-brochure-arrow {
+        filter: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .development-card::after,
+    .development-card-title,
+    a.development-brochure {
+        transition: none;
+    }
+
+    .development-card .development-card-title {
+        transform: none;
+    }
+}
