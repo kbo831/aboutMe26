@@ -14,7 +14,8 @@
 
     function cloneCard(card) {
         const clone = card.cloneNode(true);
-        clone.inert = true;
+        // 복제 카드는 읽기·Tab 순서에서 빼되 마우스 호버는 허용한다.
+        clone.removeAttribute("tabindex");
         clone.setAttribute("aria-hidden", "true");
         return clone;
     }
