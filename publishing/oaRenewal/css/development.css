@@ -138,6 +138,12 @@ a.development-brochure:focus-visible .development-brochure-arrow {
     }
 }
 
+@media (max-width: 1023px) {
+    .development-card-title {
+        font-size: clamp(1rem, 2.6vw, 2.5rem);
+    }
+}
+
 @media (min-width: 1024px) {
     .development-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
