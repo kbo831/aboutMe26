@@ -93,9 +93,10 @@
 /* 우측 : 흰색 로고 */
 .footer-logo {
     position: absolute;
-    top: 305px;
+    bottom: 0;
     right: 50px;
-    width: 600px;
+    width: 750px;
+    max-width: calc(100% - 50px);
     font-size: 200px;
     font-weight: 700;
     line-height: 1;
