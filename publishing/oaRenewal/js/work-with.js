@@ -9,6 +9,7 @@
     const count = slider.querySelector(".work-with-count");
     const status = slider.querySelector(".work-with-status");
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const autoplayDelay = 3000;
     const centered = window.matchMedia("(min-width: 1024px)");
 
     function cloneCard(card) {
@@ -89,7 +90,7 @@
     function syncTimer() {
         window.clearInterval(timer);
         if (playing && visible && !hovered && !document.hidden) {
-            timer = window.setInterval(() => moveTo(current + 1, false), 4500);
+            timer = window.setInterval(() => moveTo(current + 1, false), autoplayDelay);
         }
     }
 
