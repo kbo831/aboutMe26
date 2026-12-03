@@ -12,7 +12,8 @@
     /* 크기 */
     --header-height: clamp(4rem, 5.42vw, 6.5rem); /* 64px ~ 104px */
     --page-side: clamp(1rem, 4.8vw, 5.75rem); /* 좌우 기준 여백, 시안 92px */
-    --footer-height: 521px;
+    --footer-min-height: 521px;
+    --footer-height: var(--footer-min-height);
 
     --color-main-wave: #8fc9a9; /* 로딩 뒤 물결 */
 
