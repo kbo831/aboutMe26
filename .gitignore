@@ -1,0 +1,8 @@
+# OAtech 디자인 참고 시안은 로컬에서 관리한다.
+/docs/design/oatech/**/*.[jJ][pP][gG]
+/docs/design/oatech/**/*.[jJ][pP][eE][gG]
+/docs/design/oatech/**/*.[pP][nN][gG]
+/docs/design/oatech/**/*.[wW][eE][bB][pP]
+/docs/design/oatech/**/*.[sS][vV][gG]
+/docs/design/oatech/**/*.[gG][iI][fF]
+/docs/design/oatech/**/*.[aA][vV][iI][fF]
