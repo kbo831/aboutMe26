@@ -31,7 +31,7 @@
     margin: clamp(1.5rem, 3.2vw, 3.75rem) auto 0;
 }
 
-.development-card,
+.development-card-tile,
 .development-brochure-tile {
     display: grid;
     min-width: 0;
@@ -42,9 +42,16 @@
 .development-card {
     position: relative;
     isolation: isolate;
+    display: grid;
     align-items: center;
     background: var(--development-brochure-text);
     color: var(--color-white);
+    cursor: default;
+}
+
+.development-card:focus-visible {
+    outline: 3px solid var(--color-white);
+    outline-offset: -6px;
 }
 
 .development-image,
@@ -149,12 +156,12 @@ a.development-brochure:focus-visible .development-brochure-arrow {
                     transform var(--development-title-time) var(--development-ease);
     }
 
-    .development-card:hover::after,
-    .development-card:hover .development-card-title {
+    .development-card:is(:hover, :focus-visible)::after,
+    .development-card:is(:hover, :focus-visible) .development-card-title {
         opacity: 1;
     }
 
-    .development-card:hover .development-card-title {
+    .development-card:is(:hover, :focus-visible) .development-card-title {
         transform: none;
     }
 

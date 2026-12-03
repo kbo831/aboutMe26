@@ -205,7 +205,6 @@
     border-radius: clamp(0.625rem, 1vw, 1.25rem);
     padding: clamp(0.875rem, 1.5vw, 1.75rem);
     color: var(--color-white);
-    background: #163b31;
 }
 
 .work-with-card-surface img,
