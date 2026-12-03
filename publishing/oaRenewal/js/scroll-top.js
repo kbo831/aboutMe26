@@ -1,0 +1,19 @@
+(() => {
+    const button = document.querySelector(".btn-top");
+    const target = document.getElementById("section1");
+    if (!button || !target) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    button.addEventListener("click", (event) => {
+        if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+
+        event.preventDefault();
+        if (window.location.hash !== button.hash) {
+            window.history.pushState(window.history.state, "", button.hash);
+        }
+
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth", block: "start" });
+    });
+})();
