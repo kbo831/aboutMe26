@@ -139,8 +139,18 @@ a.development-brochure:focus-visible .development-brochure-arrow {
 }
 
 @media (max-width: 1023px) {
+    .development-card-tile,
+    .development-brochure-tile {
+        aspect-ratio: 2 / 1;
+    }
+
     .development-card-title {
         font-size: clamp(1rem, 2.6vw, 2.5rem);
+    }
+
+    .development-brochure {
+        align-content: center;
+        justify-content: center;
     }
 }
 
