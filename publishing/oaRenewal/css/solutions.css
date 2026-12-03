@@ -177,7 +177,7 @@
     grid-auto-flow: column;
     grid-auto-columns: 100%;
     gap: var(--solutions-gap);
-    padding-block-start: 14px;
+    padding-block-start: 16px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
@@ -256,7 +256,7 @@
 .solutions-card:focus-visible .solutions-card-surface {
     outline: 3px solid var(--color-white);
     outline-offset: -6px;
-    box-shadow: 8px -7px 6px rgb(0 0 0 / 34%);
+    box-shadow: 10px -8px 3px rgb(0 0 0 / 37%);
 }
 
 @media (min-width: 768px) {
@@ -310,7 +310,7 @@
     }
 
     .solutions-card-surface:hover {
-        box-shadow: 8px -7px 6px rgb(0 0 0 / 34%);
+        box-shadow: 10px -8px 3px rgb(0 0 0 / 37%);
     }
 }
 
