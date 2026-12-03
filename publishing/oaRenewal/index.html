@@ -13,13 +13,13 @@
     <link rel="stylesheet" href="./css/technology.css">
     <link rel="stylesheet" href="./css/development.css?v=2">
     <link rel="stylesheet" href="./css/solutions.css?v=3">
-    <link rel="stylesheet" href="./css/board.css">
+    <link rel="stylesheet" href="./css/board.css?v=2">
     <link rel="stylesheet" href="./css/footer.css">
     <!-- 첫 화면이 깜빡이지 않도록 head에서 바로 실행한다 -->
     <script src="./js/loading.js"></script>
     <script src="./js/technology.js" defer></script>
     <script src="./js/solutions.js?v=3" defer></script>
-    <script src="./js/board.js" defer></script>
+    <script src="./js/board.js?v=2" defer></script>
 </head>
 <body>
     <!-- ===== loading ===== -->
@@ -297,16 +297,9 @@
         <section id="section5" class="sec sec5 sec-free" data-anchor="news" aria-labelledby="section5-title">
             <div class="section-inner board-inner">
                 <h2 id="section5-title" class="sr-only">NEWS &amp; REVIEW</h2>
-                <div class="board-heading">
-                    <div class="board-tabs" role="tablist" aria-label="게시판">
-                        <button type="button" id="board-news-tab" class="board-tab" role="tab" aria-selected="true" aria-controls="board-news-panel"><span class="board-tab-label">NEWS</span></button>
-                        <button type="button" id="board-review-tab" class="board-tab" role="tab" aria-selected="false" aria-controls="board-review-panel" tabindex="-1"><span class="board-tab-label">REVIEW</span></button>
-                    </div>
-                    <a class="board-more" href="#" data-board-more="board-news-panel" aria-label="NEWS 더보기">more</a>
-                    <a class="board-more" href="#" data-board-more="board-review-panel" aria-label="REVIEW 더보기" hidden>more</a>
-                </div>
 
-                <div id="board-news-panel" class="board-panel" role="tabpanel" aria-labelledby="board-news-tab">
+                <button type="button" id="board-news-tab" class="board-tab" aria-expanded="true" aria-controls="board-news-panel">NEWS</button>
+                <div id="board-news-panel" class="board-panel" role="region" aria-labelledby="board-news-tab">
                     <ul class="board-posts" role="list">
                         <li class="board-post-item">
                             <a class="board-post" href="https://blog.oapms.com/blog/oatech-showroom-2026nov">
@@ -333,9 +326,11 @@
                             </a>
                         </li>
                     </ul>
+                    <a class="board-more" href="#" aria-label="NEWS more">more</a>
                 </div>
-                <div id="board-review-panel" class="board-panel" role="tabpanel" aria-labelledby="board-review-tab" hidden>
-                    <p class="board-review-note">오아테크 공식 홈페이지 고객 후기 요약</p>
+
+                <button type="button" id="board-review-tab" class="board-tab" aria-expanded="false" aria-controls="board-review-panel">REVIEW</button>
+                <div id="board-review-panel" class="board-panel" role="region" aria-labelledby="board-review-tab" hidden>
                     <ul class="board-posts" role="list">
                         <li class="board-post-item">
                             <div class="board-post board-review-post" tabindex="0" role="group" aria-labelledby="board-review-paju board-review-paju-source">
@@ -362,6 +357,7 @@
                             </div>
                         </li>
                     </ul>
+                    <a class="board-more" href="#" aria-label="REVIEW more">more</a>
                 </div>
 
                 <a class="board-cta" href="#" aria-labelledby="board-cta-action board-cta-title">
