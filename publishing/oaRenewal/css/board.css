@@ -36,7 +36,7 @@
     isolation: isolate;
     grid-row: 1;
     grid-column: 1;
-    margin-bottom: clamp(0.5rem, 0.8vw, 1rem);
+    margin-bottom: calc(clamp(0.5rem, 0.8vw, 1rem) * var(--board-tab-gap-scale, 1));
     padding: 0 0.25rem;
     border: 0;
     background: none;
@@ -162,14 +162,14 @@
 .board-cta {
     --board-cta-overlay: 0.25;
     --board-cta-zoom: 1;
-    --board-cta-arrow-offset: 0px;
+    --board-cta-gap: clamp(2rem, 8vw, 9.5rem);
     position: relative;
     isolation: isolate;
     display: grid;
     align-items: center;
     justify-items: end;
     min-height: clamp(18rem, 28vw, 33.5625rem);
-    margin-top: clamp(2rem, 8vw, 9.5rem);
+    margin-top: calc(var(--board-cta-gap) * var(--board-cta-gap-scale, 1));
     padding: clamp(1.5rem, 4.2vw, 5rem);
     overflow: hidden;
     border-radius: clamp(0.625rem, 1vw, 1.25rem);
@@ -230,31 +230,28 @@
 }
 
 .board-cta-action {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5em;
     margin-top: clamp(0.875rem, 1.45vw, 1.875rem);
     padding-inline-end: 8px;
     font-size: clamp(1rem, 2.05vw, 2rem);
     font-weight: 700;
 }
 
-.board-cta-arrow {
-    width: 1.2em;
-    height: auto;
-    transform: translateX(var(--board-cta-arrow-offset));
-    transition: transform 300ms var(--board-ease);
-}
-
 .board-cta:focus-visible {
     --board-cta-overlay: 0.4;
     --board-cta-zoom: 1.05;
-    --board-cta-arrow-offset: 8px;
     outline: 3px solid var(--color-white);
     outline-offset: -7px;
 }
 
 @media (min-width: 1024px) {
+    .board-inner {
+        --board-tab-gap-scale: 2;
+    }
+
+    .board-cta {
+        --board-cta-gap-scale: 1.5;
+    }
+
     .board-posts {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -293,8 +290,8 @@
     }
 
     .board-cta {
+        --board-cta-gap: clamp(1.5rem, 4.5dvh, 3rem);
         min-height: clamp(18rem, 38dvh, 25rem);
-        margin-top: clamp(1.5rem, 4.5dvh, 3rem);
         padding-block: clamp(1.5rem, 4.8dvh, 3.5rem);
     }
 }
@@ -322,7 +319,6 @@
     .board-cta:hover {
         --board-cta-overlay: 0.4;
         --board-cta-zoom: 1.05;
-        --board-cta-arrow-offset: 8px;
     }
 }
 
@@ -335,13 +331,11 @@
 @media (prefers-reduced-motion: reduce) {
     .board-tab::after,
     .board-cta-image,
-    .board-cta::after,
-    .board-cta-arrow {
+    .board-cta::after {
         transition: none;
     }
 
-    .board-cta-image,
-    .board-cta-arrow {
+    .board-cta-image {
         transform: none;
     }
 }
