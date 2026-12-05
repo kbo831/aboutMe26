@@ -69,7 +69,9 @@ export default {
                             <h4 class="pub-card-title">{{ item.title }}</h4>
                             <figure class="pub-figure">
                                 <component :is="item.designImage ? 'button' : 'div'" class="pub-img" :type="item.designImage ? 'button' : null" :aria-haspopup="item.designImage ? 'dialog' : null" :tabindex="item.designImage && index >= mainCount ? -1 : null" @click="item.designImage && openMain(item, $event)">
-                                    <img v-if="item.designImage" :src="item.designImage" :alt="index >= mainCount ? '' : item.title + ' 시안 이미지 (크게 보기)'">
+                                    <img v-if="item.designImage" :src="item.designImage"
+                                         :style="item.thumbnailScale ? { scale: item.thumbnailScale, transformOrigin: 'top center' } : null"
+                                         :alt="index >= mainCount ? '' : item.title + ' 시안 이미지 (크게 보기)'">
                                     <span v-else class="pub-placeholder">시안 이미지</span>
                                     <span class="pub-badge">{{ item.category }}</span>
                                 </component>

@@ -23,6 +23,7 @@ export default [
     category: "웹", // 슬라이드 이미지에 붙는 종류 뱃지
     description: "오아테크 리뉴얼",
     designImage: `${BASE}/oaTech/OATECH_1920_1080_PC.jpg`,
+    thumbnailScale: 1.12, // 썸네일에는 상단 로딩 화면만 표시
     versions: [
       { label: "HTML", link: "./publishing/oaRenewal/index.html" },
       { label: "Vue", link: "" }, // TODO: 결과물 링크
