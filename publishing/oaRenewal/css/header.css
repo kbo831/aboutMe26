@@ -42,10 +42,10 @@
     display: inline-block;
     color: var(--gnb-link-color);
     /*
-     * 글자 크기 : 375px 화면 15px → 1920px 화면 35px
+     * 글자 크기 : 375px 화면 15px → 1920px 화면 약 29px
      * rem을 섞어서 브라우저 글자 크기 설정도 반영된다.
      */
-    font-size: clamp(0.9375rem, 0.634rem + 1.295vw, 2.1875rem);
+    font-size: clamp(0.9375rem, 0.634rem + 1vw, 2.1875rem);
     font-weight: 700;
     line-height: 1.4;
     white-space: nowrap;
