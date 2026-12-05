@@ -262,6 +262,13 @@
     }
 }
 
+@media (min-width: 480px) and (max-width: 1023px) {
+    .solutions-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        aspect-ratio: 4 / 1;
+    }
+}
+
 @media (min-width: 1024px) {
     .solutions-slider.is-ready .solutions-slides {
         grid-template-columns: none;
