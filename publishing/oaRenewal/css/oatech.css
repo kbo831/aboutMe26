@@ -287,7 +287,7 @@ body {
     align-items: center;
     gap: clamp(0.75rem, 1.5vw, 1.875rem);
     width: min(100%, 28.375rem);
-    margin-bottom: calc(var(--heading-brand-gap) * 1.2);
+    margin-bottom: calc(var(--heading-brand-gap) * 1.2 * var(--tablet-brand-gap-scale, 1));
     color: var(--heading-accent);
     font-size: clamp(0.9375rem, 1.56vw, 1.875rem);
     font-weight: 650;
@@ -340,6 +340,14 @@ body {
 @media (768px <= width < 1024px) {
     .sec {
         --section-title-scale: 1.5;
+    }
+
+    .oa-section-heading {
+        --tablet-brand-gap-scale: 2;
+    }
+
+    .oa-section-heading + :is(.technology-cards, .development-grid, .solutions-slider) {
+        margin-block-start: 3.75rem;
     }
 }
 
