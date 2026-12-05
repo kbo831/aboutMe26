@@ -279,6 +279,24 @@
     }
 }
 
+@media (min-width: 1024px) and (max-height: 1080px) {
+    .sec5.sec-free {
+        min-height: 100dvh;
+    }
+
+    .board-post {
+        min-height: clamp(3.5rem, 6.7dvh, 4.5rem);
+        padding-block: 0.375rem;
+        line-height: 1.35;
+    }
+
+    .board-cta {
+        min-height: clamp(18rem, 38dvh, 25rem);
+        margin-top: clamp(1.5rem, 4.5dvh, 3rem);
+        padding-block: clamp(1.5rem, 4.8dvh, 3.5rem);
+    }
+}
+
 @media (max-width: 767px) {
     .board-cta::before {
         background: rgb(0 0 0 / 48%);
