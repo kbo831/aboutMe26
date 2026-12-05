@@ -22,7 +22,7 @@ export default [
     title: "오아테크",
     category: "웹", // 슬라이드 이미지에 붙는 종류 뱃지
     description: "오아테크 리뉴얼",
-    designImage: encodeURI(`${BASE}/oaTech/오아테크시안_전체디자인시안.jpg`),
+    designImage: `${BASE}/oaTech/OATECH_1920_1080_PC.jpg`,
     versions: [
       { label: "HTML", link: "./publishing/oaRenewal/index.html" },
       { label: "Vue", link: "" }, // TODO: 결과물 링크
