@@ -7,6 +7,9 @@
 .sec1 {
     --u: clamp(0.6px, min(0.0521vw, 0.0926vh), 1px);
 
+    display: grid;
+    height: auto;
+    min-height: var(--section-min-height);
     color: var(--color-white);
     background:
         linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.1)), /* 시안 밝기 */
@@ -19,7 +22,8 @@
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
-    padding: calc(var(--header-height) + var(--u) * 45) var(--page-side) 0;
+    height: auto;
+    padding: var(--header-height) var(--page-side);
 }
 
 /* ===== 제목 : OA + 두 줄 ===== */
@@ -94,8 +98,8 @@
 .hero-feature-consulting { background-color: #df7779; }
 .hero-feature-custom { background-color: #6071d8; }
 
-/* ===== 모바일 · 세로 태블릿 : 콘텐츠 크기를 화면 폭에 맞춘다 ===== */
-@media (max-width: 767px), (max-width: 1199px) and (orientation: portrait) {
+/* ===== 태블릿·모바일 : 가로 가운데 정렬 ===== */
+@media (max-width: 1199px) {
     .sec1 {
         --u: min(0.65px, calc((100vw - 2 * var(--page-side)) / 659));
 
@@ -104,24 +108,26 @@
 
     .sec1 .section-inner {
         align-items: center;
-        justify-content: flex-end;
-        padding-bottom: clamp(2rem, 9vh, 5rem);
+    }
+}
+
+@media (max-width: 1023px) {
+    .sec1 {
+        --u: min(
+            0.65px,
+            calc((100vw - 2 * var(--page-side)) / 659),
+            max(0.25px, calc((var(--section-min-height) - 2 * var(--header-height)) / 389))
+        );
     }
 }
 
 @media (max-width: 767px) {
     .sec1 {
-        --u: min(0.65px, calc((100vw - 2 * var(--page-side)) / 659), max(0.25px, calc((100dvh - 2 * var(--header-height)) / 389)));
-        --hero-hand-line: calc(50dvh + 194.5 * var(--u) - 0.75rem);
+        --hero-hand-line: calc(var(--section-min-height) / 2 + 194.5 * var(--u) - 0.75rem);
         --hero-background-height: calc(var(--hero-hand-line) / 0.42);
 
         /* 원본에서 약 42% 높이에 있는 손 윗선을 카드 하단 부근에 맞춘다. */
         background-position: center, 66% top, center;
         background-size: auto, max(100%, calc(var(--hero-background-height) * 16 / 9)) auto, auto;
-    }
-
-    .sec1 .section-inner {
-        justify-content: center;
-        padding-block: var(--header-height);
     }
 }

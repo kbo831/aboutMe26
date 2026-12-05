@@ -2,7 +2,7 @@
 .sec3 {
     height: auto;
     min-height: 100vh;
-    min-height: 100dvh;
+    min-height: var(--section-min-height);
 }
 
 .development-inner {
