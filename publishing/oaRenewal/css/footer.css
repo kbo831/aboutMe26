@@ -1,12 +1,13 @@
 /* ===== footer ===== */
 .footer-area {
+    --footer-side: max(var(--page-side), calc((100% - var(--board-content-width)) / 2));
     position: relative;
 }
 
 .footer {
     position: relative;
     min-height: var(--footer-min-height);
-    padding: 94px var(--page-side) 175px;
+    padding: 94px var(--footer-side) 175px;
     background-color: var(--color-footer-bg);
     color: var(--color-white);
     font-size: clamp(1rem, 0.55rem + 0.74vw, 1.4375rem);
@@ -100,9 +101,9 @@
 .footer-logo {
     position: absolute;
     bottom: 0;
-    right: 50px;
+    inset-inline-end: var(--footer-side);
     width: 750px;
-    max-width: calc(100% - 50px);
+    max-width: calc(100% - 2 * var(--footer-side));
     font-size: 200px;
     font-weight: 700;
     line-height: 1;
@@ -118,7 +119,7 @@
 .footer-area > .btn-top {
     position: absolute;
     top: 42px;
-    inset-inline-end: clamp(16px, 3vw, 43px);
+    inset-inline-end: var(--footer-side);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -195,7 +196,6 @@
     .footer-area > .btn-top {
         inset-block-start: auto;
         inset-block-end: var(--footer-bottom-space);
-        inset-inline-end: var(--page-side);
         width: var(--footer-top-size);
         height: var(--footer-top-size);
     }
