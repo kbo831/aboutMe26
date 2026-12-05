@@ -126,17 +126,17 @@
 }
 
 @media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
-    .technology-cards {
-        width: min(100%, calc(85.714cqw));
+    .technology-inner {
+        --technology-side: var(--page-side);
     }
 
     .technology-cards[data-enhanced] {
-        /* 1920px 기준 행 1488px = 기본 카드 400px × 3 + 간격 144px × 2 */
-        --technology-default-gap: clamp(4rem, 7.5vw, 11.875rem);
+        /* 1920px 기준 바깥 여백 92px, 기본 카드 간격 96px */
+        --technology-default-gap: clamp(4rem, 5vw, 8rem);
         --technology-default-card: calc((100% - 2 * var(--technology-default-gap)) / 3);
-        --technology-active-max: 830px;
-        --technology-hover-gap: max(1.5rem, calc((100% - 2 * var(--technology-default-card) - var(--technology-active-max)) / 2));
-        --technology-active-card: calc(100% - 2 * var(--technology-hover-gap) - 2 * var(--technology-default-card));
+        --technology-hover-gap: 2.5rem;
+        --technology-active-card: min(830px, 52%);
+        --technology-inactive-card: calc((100% - var(--technology-active-card) - 2 * var(--technology-hover-gap)) / 2);
         --technology-duration: var(--technology-reset);
         display: flex;
         gap: var(--technology-default-gap);
@@ -152,6 +152,10 @@
         flex: 0 0 var(--technology-default-card);
         min-height: var(--technology-card-height, clamp(19rem, 25.52vw, 30.625rem));
         transition: flex-basis var(--technology-duration) var(--technology-ease);
+    }
+
+    .technology-cards[data-active] .technology-card {
+        flex-basis: var(--technology-inactive-card);
     }
 
     .technology-cards[data-enhanced] .technology-card.is-active {
