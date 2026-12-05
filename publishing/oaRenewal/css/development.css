@@ -132,9 +132,13 @@ a.development-brochure:focus-visible .development-brochure-arrow {
     transform: translateX(4px);
 }
 
-@media (min-width: 360px) {
+@media (min-width: 360px) and (width < 1024px) {
     .development-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .development-brochure-arrow {
+        display: none;
     }
 }
 
