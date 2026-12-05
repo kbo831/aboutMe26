@@ -107,7 +107,15 @@
 
 @media (max-width: 1023px) {
     .technology-inner {
+        --technology-brand-width: min(52vw, 24rem);
+        --technology-clearance: max(var(--header-height), 2rem);
         --technology-card-height: clamp(11.5rem, 28dvh, 15rem);
+    }
+
+    .technology-brand {
+        position: static;
+        align-self: flex-start;
+        margin-inline-start: calc(-1 * var(--technology-side));
     }
 }
 
