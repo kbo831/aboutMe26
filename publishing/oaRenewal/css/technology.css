@@ -1,26 +1,31 @@
 /* ===== section2: technology ===== */
 .sec2 {
     height: auto;
-    min-height: 100dvh;
+    min-height: var(--section-min-height);
 }
 
 .technology-inner {
     --technology-max-width: 2560px;
     --technology-side: max(var(--page-side), clamp(0px, calc(4.375vw + 8px), 120px));
+    --technology-brand-width: min(68.23vw, 72dvh, 106.67rem);
+    /* 위아래 공간을 같게 확보해 고정 헤더와 하단 로고를 피한다. */
+    --technology-clearance: max(var(--header-height), calc(var(--technology-brand-width) * 316 / 1310 + 1rem));
     --technology-radius: clamp(0.875rem, 1.04vw, 1.25rem);
     --technology-expand: 550ms;
     --technology-reset: 450ms;
     --technology-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     container-type: inline-size;
     width: 100%;
     max-width: var(--technology-max-width);
-    min-height: 100dvh;
+    min-height: var(--section-min-height);
     height: auto;
     margin-inline: auto;
-    padding: calc(var(--header-height) + clamp(2rem, 2.65vw, 3.75rem)) var(--technology-side) 0;
+    padding: var(--technology-clearance) var(--technology-side);
     text-align: center;
 }
 
@@ -92,13 +97,18 @@
 }
 
 .technology-brand {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: 0;
     display: block;
-    align-self: flex-start;
-    width: min(calc(100% + var(--technology-side) * 2), 68.23vw, 106.67rem);
+    width: var(--technology-brand-width);
     height: auto;
-    margin-top: auto;
-    margin-inline-start: calc(-1 * var(--technology-side));
-    padding-top: clamp(1rem, 1.56vw, 2.5rem);
+}
+
+@media (max-width: 1023px) {
+    .technology-inner {
+        --technology-card-height: clamp(11.5rem, 28dvh, 15rem);
+    }
 }
 
 @media (min-width: 768px) {
@@ -189,15 +199,10 @@
 @media (min-width: 1024px) and (max-height: 1080px) {
     .technology-inner {
         --technology-card-height: clamp(19rem, 41dvh, 27.5rem);
-        padding-top: calc(var(--header-height) + clamp(1.5rem, 3dvh, 3rem));
     }
 
     .technology-cards {
         margin-top: clamp(1.75rem, 4.75dvh, 3.25rem);
-    }
-
-    .technology-brand {
-        max-width: 90dvh;
     }
 }
 

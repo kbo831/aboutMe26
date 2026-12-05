@@ -218,11 +218,18 @@ body {
 
 /* ===== 섹션 높이·스냅 ===== */
 .sec {
+    --section-min-height: 100dvh;
     position: relative;
     height: 100vh; /* dvh 미지원 브라우저용 */
     height: 100dvh;
     scroll-snap-align: start;
     scroll-snap-stop: always;
+}
+
+@media (max-width: 1023px) {
+    .sec {
+        --section-min-height: min(76dvh, 44rem);
+    }
 }
 
 .section-inner {
