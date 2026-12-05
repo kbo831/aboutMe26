@@ -160,6 +160,22 @@ a.development-brochure:focus-visible .development-brochure-arrow {
     }
 }
 
+@media (min-width: 1024px) and (max-height: 1080px) {
+    .development-inner {
+        --development-grid-width: min(120rem, 166dvh);
+        padding-block: calc(var(--header-height) + clamp(1.5rem, 3dvh, 3rem)) clamp(1.5rem, 4.5dvh, 3.5rem);
+    }
+
+    .development-grid {
+        margin-top: clamp(1.5rem, 4dvh, 3rem);
+    }
+
+    .development-card-tile,
+    .development-brochure-tile {
+        aspect-ratio: 4 / 3;
+    }
+}
+
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
     .development-card::after {
         opacity: 0;

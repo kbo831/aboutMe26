@@ -288,6 +288,16 @@
     }
 }
 
+@media (min-width: 1024px) and (max-height: 1080px) {
+    .solutions-inner {
+        padding-block: calc(var(--header-height) + clamp(1.5rem, 4dvh, 3rem)) clamp(1.5rem, 5dvh, 3.5rem);
+    }
+
+    .solutions-slider {
+        margin-top: clamp(1.25rem, 3.35dvh, 2.25rem);
+    }
+}
+
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
     .solutions-slider.is-ready .solutions-card-surface:hover {
         height: 100%;
