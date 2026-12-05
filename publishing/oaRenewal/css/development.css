@@ -141,6 +141,8 @@ a.development-brochure:focus-visible .development-brochure-arrow {
 @media (max-width: 1023px) {
     .development-card-tile,
     .development-brochure-tile {
+        /* 최소 높이가 좁은 그리드 열의 너비를 밀어내지 않도록 한다. */
+        width: 100%;
         aspect-ratio: 2 / 1;
     }
 
