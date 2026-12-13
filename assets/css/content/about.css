@@ -91,6 +91,20 @@ flex-wrap:wrap;
 word-break:keep-all
 }
 
+.info-row.career .desc-title {
+flex:0 0 8em
+}
+
+.info-row.career .desc-title + span {
+flex:1;
+min-width:0;
+overflow-wrap:anywhere
+}
+
+.info-row.career .period {
+display:inline-block
+}
+
 .about-trigger-section {
 width:100%;
 max-width:none;
@@ -195,6 +209,9 @@ display:none
 }
 
 @media screen and (max-width:680px) {
+.info-row.career .desc-title {
+flex-basis:100%
+}
 .about-slide .slide-inner .link {
 justify-content:center
 }

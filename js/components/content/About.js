@@ -46,9 +46,16 @@ export default {
                         <h4 class="con-title">경력</h4>
                         <ul class="desc">
                             <li>
-                                <strong class="desc-title">퍼블리셔</strong>
-                                <span>전략사업팀 · 사원/팀원 2년· UI/UX개발 </span>
-                                <span>(21.05.03 ~ 23.05.12)</span>
+                                <strong class="desc-title">SNS 마케팅</strong>
+                                <span>블로그 글 작성, 쇼츠 영상 촬영·편집 및 SNS 업로드·운영 <span class="period">(26.08 ~ 현재)</span></span>
+                            </li>
+                            <li>
+                                <strong class="desc-title">웹 퍼블리셔</strong>
+                                <span>전략사업팀 · 사원/팀원 2년 · UI/UX개발 <span class="period">(21.05.03 ~ 23.05.12)</span></span>
+                            </li>
+                            <li>
+                                <strong class="desc-title">중국어 전임강사</strong>
+                                <span>대전 시사중국어 <span class="period">(19.04 ~ 20.05)</span></span>
                             </li>
                         </ul>
                     </div>
