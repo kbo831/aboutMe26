@@ -47,7 +47,7 @@ export default {
                         <ul class="desc">
                             <li>
                                 <strong class="desc-title">SNS 마케팅</strong>
-                                <span>블로그 글 작성, 쇼츠 영상 촬영·편집 및 SNS 업로드·운영 <span class="period">(26.08 ~ 현재)</span></span>
+                                <span>블로그 포스팅, SEO 블로그 콘텐츠 작성, 홍보 영상 제작 및 SNS 채널 운영 <span class="period">(26.08 ~ 현재)</span></span>
                             </li>
                             <li>
                                 <strong class="desc-title">웹 퍼블리셔</strong>
@@ -55,7 +55,7 @@ export default {
                             </li>
                             <li>
                                 <strong class="desc-title">중국어 전임강사</strong>
-                                <span>대전 시사중국어 <span class="period">(19.04 ~ 20.05)</span></span>
+                                <span>대전 시사중국어 <span class="period">(19.04 ~ 20.01)</span></span>
                             </li>
                         </ul>
                     </div>

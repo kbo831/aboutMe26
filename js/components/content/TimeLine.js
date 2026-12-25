@@ -79,7 +79,7 @@ export default {
                                     <span class="sr-only">블로그 (새 창 열림)</span>
                                 </a>
                             </span>
-                            <strong class="desc-title">SNS 마케팅 (블로그 글 작성, 쇼츠 영상 촬영·편집 및 SNS 업로드·운영)
+                            <strong class="desc-title">SNS 마케팅 (블로그 포스팅, SEO 블로그 콘텐츠 작성, 홍보 영상 제작 및 SNS 채널 운영)
                                 <span class="date">(26.08 ~ 현재)</span>
                             </strong>
                         </li>
@@ -116,7 +116,7 @@ export default {
                                     <span class="place tultip">대전시사중국어학원</span>
                                     <strong class="desc-title">
                                         중국어 전임강사
-                                        <span class="date">(19.04 ~ 20.05)</span>
+                                        <span class="date">(19.04 ~ 20.01)</span>
                                     </strong>
                                 </li>
                                 <li class="timeline-item">
