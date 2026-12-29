@@ -20,8 +20,8 @@ const single = (id, type, title, path, thumbPath) => {
 };
 
 const groupbuyDesigns = [
-  encodeURI(`${POSTER}/09/공동구매시안_겨울.jpg`),
   encodeURI(`${POSTER}/09/공동구매시안_공통.jpg`),
+  encodeURI(`${POSTER}/09/공동구매시안_겨울.jpg`),
 ];
 
 export default [
@@ -33,7 +33,7 @@ export default [
     title: "유리난간 공동구매",
     thumb: groupbuyDesigns[0],
     images: groupbuyDesigns,
-    labels: ["시안 1 · 겨울", "시안 2 · 공통"],
+    labels: ["시안 1 · 공통", "시안 2 · 겨울"],
   },
   cardNews("prusio", "prusio", 6),
   single("groupbuy", "poster", "유리난간 공동구매", "04/공도구매_A5_600DPI.jpg", "04/thumb.jpg"),
