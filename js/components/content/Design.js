@@ -18,7 +18,7 @@ export default {
 
     const openPopup = (item, e) => {
       opener = e.currentTarget;
-      popup.value = { title: item.category + " " + item.title, images: item.images };
+      popup.value = { title: item.category + " " + item.title, images: item.images, labels: item.labels };
     };
 
     const closePopup = () => {
@@ -40,7 +40,7 @@ export default {
 <div class="dv-block">
         <h3 class="dv-sub">Design</h3>
 
-        <!-- 카드뉴스, 브로슈어, 포스터 : 종류 뱃지가 붙은 가로 롤링 (hover 시 일시정지, 항목이 적으면 정지 상태로 가운데 정렬) -->
+        <!-- 카드뉴스와 홍보물 가로 롤링 (hover 시 일시정지, 항목이 적으면 정지 상태로 가운데 정렬) -->
         <div class="design-wrap">
             <slider-controls v-if="isReady && !isStatic" label="Design" controls="design-track" :playing="playing" @prev="prev" @toggle="toggle" @next="next"></slider-controls>
             <div class="pub-marquee" ref="box" :class="{ 'is-static': isStatic }">

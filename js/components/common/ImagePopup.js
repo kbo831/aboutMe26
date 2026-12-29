@@ -1,7 +1,7 @@
 import { ref, computed, onMounted, onBeforeUnmount } from "vue";
 
-// 이미지 팝업 : item = { title, images: [...] }
-// 이미지가 여러 장이면 슬라이드(PC/태블릿) / 세로 나열(모바일), 한 장이면 크게 보여주고 팝업 안에서 세로 스크롤
+// 이미지 팝업 : item = { title, images: [...], labels?: [...] }
+// 시안 선택 버튼이 있는 경우 모바일에서도 좌우로 넘김
 export default {
   name: "ImagePopup",
   props: {
@@ -64,17 +64,20 @@ export default {
   },
   template: `
 <teleport to="body">
-    <div class="pop-modal" :class="{ 'pop-single': single }" role="dialog" aria-modal="true" :aria-label="item.title" @click="onBackdrop">
+    <div class="pop-modal" :class="{ 'pop-single': single, 'pop-variants': item.labels }" role="dialog" aria-modal="true" :aria-label="item.title" @click="onBackdrop">
         <button type="button" class="pop-close" ref="closeBtn" @click="close"><span class="sr-only">닫기</span></button>
         <div v-if="single" class="pop-single-scroll">
             <img :src="item.images[0]" :alt="item.title">
         </div>
         <template v-else>
+            <div v-if="item.labels" class="pop-choices" role="group" aria-label="시안 선택" @click.stop>
+                <button v-for="(label, i) in item.labels" :key="label" type="button" :aria-pressed="page === i" @click="goPage(i)">{{ label }}</button>
+            </div>
             <div class="pop-viewer">
                 <button type="button" class="pop-nav pop-prev" :disabled="page === 0" @click="goPage(page - 1)"><span class="sr-only">이전 이미지</span></button>
                 <div class="pop-pages" ref="pages" @scroll="onPagesScroll">
                     <div class="pop-page" v-for="(src, i) in item.images" :key="src">
-                        <img :src="src" :alt="item.title + ' ' + (i + 1) + ' / ' + item.images.length" :loading="i === 0 ? 'eager' : 'lazy'">
+                        <img :src="src" :alt="item.title + ' ' + (item.labels?.[i] || (i + 1) + ' / ' + item.images.length)" :loading="i === 0 ? 'eager' : 'lazy'">
                     </div>
                 </div>
                 <button type="button" class="pop-nav pop-next" :disabled="page === item.images.length - 1" @click="goPage(page + 1)"><span class="sr-only">다음 이미지</span></button>
